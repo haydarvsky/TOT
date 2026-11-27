@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#083528">
+<title>مدرّب معتمد ToT — شارك</title>
+<style>
+@font-face{font-family:'SS';font-weight:400;font-display:swap;src:url(tot/fonts/ss-400.woff2) format('woff2')}
+@font-face{font-family:'SS';font-weight:700;font-display:swap;src:url(tot/fonts/ss-700.woff2) format('woff2')}
+@font-face{font-family:'SSP';font-weight:600;font-display:swap;src:url(tot/fonts/ssp-600.woff2) format('woff2')}
+:root{--cream:#FAF6EF;--card:#F3EDE1;--line:#D4C9B3;--orange:#D97706;--green:#083528;--body:#3D514C;--muted:#A1907A;--g2:#1E7A46}
+*{margin:0;padding:0;box-sizing:border-box;font-synthesis:none;-webkit-tap-highlight-color:transparent}
+html,body{min-height:100%;background:var(--green)}
+body{font-family:'SS',serif;color:var(--body);font-size:19px;line-height:1.7;display:flex;flex-direction:column;min-height:100dvh}
+header{color:var(--cream);padding:22px 22px 54px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;width:300px;height:300px;border-radius:50%;border:1.5px dashed rgba(250,246,239,.2);left:-120px;top:-150px}
+.br{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:#E9A94F}
+.br i{width:22px;height:30px;background:currentColor;-webkit-mask:url(tot/img/logo.svg) center/contain no-repeat;mask:url(tot/img/logo.svg) center/contain no-repeat}
+h1{font-family:'SSP';font-weight:600;font-size:34px;line-height:1.4;margin-top:8px}
+header p{color:#B9CBC1;font-size:17px}
+main{flex:1;background:var(--cream);border-radius:28px 28px 0 0;margin-top:-30px;padding:20px 20px 120px;position:relative}
+#prog{display:flex;gap:6px;margin-bottom:18px}
+#prog i{flex:1;height:5px;border-radius:9px;background:var(--line);transition:.3s}
+#prog i.on{background:var(--orange)}
+.scr{display:none;animation:in .45s cubic-bezier(.2,.75,.2,1)}
+.scr.on{display:block}
+@keyframes in{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.q{font-weight:700;font-size:24px;color:var(--green);line-height:1.5;margin-bottom:14px}
+.q small{display:block;font-weight:400;font-size:15.5px;color:var(--muted)}
+input[type=text],textarea{width:100%;font-family:inherit;font-size:20px;color:var(--green);background:#fff;border:2px solid var(--line);border-radius:16px;padding:14px 16px 11px;outline:none;transition:.2s;resize:none}
+input[type=text]:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(217,119,6,.12)}
+.cnt{text-align:left;font-size:14px;color:var(--muted);margin-top:4px}
+.opts{display:grid;gap:10px}
+.opt{font-family:inherit;text-align:right;font-size:19px;line-height:1.55;color:var(--body);background:#fff;border:2px solid var(--line);border-radius:16px;padding:13px 16px 10px;transition:.15s;display:flex;gap:12px;align-items:center}
+.opt::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;transition:.15s}
+.opt.on{border-color:var(--green);background:var(--green);color:#fff;font-weight:700}
+.opt.on::before{border-color:#fff;background:var(--orange);box-shadow:inset 0 0 0 4px var(--green)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{font-family:inherit;font-size:17px;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 16px 4px;color:var(--body)}
+.chip.on{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.emos{display:flex;justify-content:space-between;gap:6px}
+.emos button{flex:1;font-size:34px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 0 6px;transition:.2s;filter:grayscale(.8);opacity:.7}
+.emos button.on{border-color:var(--orange);background:#FDF1DC;filter:none;opacity:1;transform:translateY(-6px) scale(1.08)}
+.crit{background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:10px 14px 8px;margin-bottom:9px}
+.crit b{display:block;color:var(--green);font-size:17.5px}
+.stars{display:flex;gap:4px;direction:rtl}
+.stars button{flex:1;background:none;border:none;font-size:30px;line-height:1.2;color:var(--line);transition:.15s;font-family:inherit}
+.stars button.on{color:var(--orange);transform:scale(1.1)}
+#bar{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(to top,var(--cream) 70%,transparent);padding:18px 20px calc(18px + env(safe-area-inset-bottom));display:flex;gap:10px}
+#bar button{font-family:inherit;font-weight:700;font-size:20px;border-radius:99px;border:none;padding:14px 0 11px}
+#next{flex:1;background:var(--orange);color:#fff;box-shadow:0 12px 24px -10px rgba(217,119,6,.7)}
+#next:disabled{background:var(--line);box-shadow:none}
+#prev{width:60px;background:var(--card);color:var(--green);border:1.5px solid var(--line)!important}
+#err{color:#B4513E;font-size:15.5px;text-align:center;min-height:22px;margin-top:8px}
+#done{text-align:center;padding-top:26px}
+#done .ok{width:110px;height:110px;border-radius:50%;background:var(--g2);margin:0 auto 14px;display:grid;place-items:center;animation:pop .6s cubic-bezier(.2,.75,.2,1)}
+#done .ok svg{width:56px;height:56px;fill:none;stroke:#fff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.1)}}
+#done h2{font-family:'SSP';font-weight:600;font-size:32px;color:var(--green);line-height:1.5}
+#done p{color:var(--muted)}
+#again{margin-top:20px;font-family:inherit;font-weight:700;font-size:19px;background:var(--green);color:#fff;border:none;border-radius:99px;padding:12px 30px 9px}
+footer{position:absolute;bottom:84px;left:0;right:0;text-align:center;font-size:13.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div class="br"><i></i>مدرّب معتمد ToT</div><h1 id="t"></h1><p id="sub"></p></header>
+<main>
+  <div id="prog"></div>
+  <div id="scrs"></div>
+  <div id="done" style="display:none"><div class="ok"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><h2 id="dt"></h2><p id="dp"></p><button id="again" style="display:none">قيّم زميلاً آخر</button></div>
+  <div id="err"></div>
+</main>
+<div id="bar"><button id="prev" aria-label="السابق">→</button><button id="next">التالي</button></div>
+<script src="tot/acts.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const A=QS.get('a')||'taaruf',ACT=ACTS[A]||ACTS.taaruf;
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+let uid=LS.get('tot-uid');if(!uid){uid=Math.random().toString(36).slice(2,10);LS.set('tot-uid',uid)}
+const st={n:LS.get('tot-name')||'',d:{}};
+const F=[{k:'_n',type:'name',q:'اسمك الكريم',ph:'الاسم الأول واسم العائلة'},...ACT.f];
+if(st.n&&A!=='taaruf')F.shift();
+$('#t').textContent=ACT.t;$('#sub').textContent=ACT.sub;
+$('#prog').innerHTML='<i></i>'.repeat(F.length);
+let cur=0;
+function hash(s){let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)}
+function build(){
+  $('#scrs').innerHTML=F.map((f,i)=>{let h=`<div class="scr" data-i="${i}"><div class="q">${esc(f.q)}${f.opt?'<small>اختياري</small>':''}</div>`;
+    if(f.type==='name'||f.type==='text'||f.type==='word')h+=`<input type="text" maxlength="${f.max||(f.type==='word'?14:30)}" placeholder="${esc(f.ph||'')}" autocomplete="${f.type==='name'?'name':'off'}">`+(f.sug?`<div class="chips">${f.sug.map(s=>`<button class="chip">${s}</button>`).join('')}</div>`:'');
+    else if(f.type==='area')h+=`<textarea rows="4" maxlength="${f.max||160}" placeholder="${esc(f.ph||'')}"></textarea><div class="cnt"></div>`;
+    else if(f.type==='one')h+=`<div class="opts">${f.o.map((o,j)=>`<button class="opt" data-v="${j}">${esc(o)}</button>`).join('')}</div>`;
+    else if(f.type==='emo')h+=`<div class="emos">${f.o.map((o,j)=>`<button data-v="${j}">${o}</button>`).join('')}</div>`;
+    else if(f.type==='stars')h+=f.o.map((o,j)=>`<div class="crit" data-c="${j}"><b>${esc(o)}</b><div class="stars">${[1,2,3,4,5].map(v=>`<button data-v="${v}">★</button>`).join('')}</div></div>`).join('');
+    else if(f.type==='who')h+=`<div class="chips" id="who"><span style="color:var(--muted)">جارٍ تحميل الأسماء…</span></div><input type="text" id="whoIn" maxlength="30" placeholder="أو اكتب الاسم" style="margin-top:12px">`;
+    return h+'</div>'}).join('');
+  $$('.scr').forEach((s,i)=>{const f=F[i],set=v=>{if(f.type==='name')st.n=v;else st.d[f.k]=v;upd()};
+    const inp=s.querySelector('input:not(#whoIn),textarea');
+    if(inp){if(f.type==='name')inp.value=st.n;inp.oninput=()=>{let v=inp.value;if(f.type==='word'){v=v.trim().split(/\s+/)[0]||'';}set(v.trim());const c=s.querySelector('.cnt');if(c)c.textContent=ar(inp.value.length)+' / '+ar(inp.maxLength);
+        s.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.textContent===v))};
+      inp.onkeydown=e=>{if(e.key==='Enter'&&inp.tagName==='INPUT'&&valid(i))fwd()}}
+    s.querySelectorAll('.chips:not(#who) .chip').forEach(c=>c.onclick=()=>{inp.value=c.textContent;inp.oninput()});
+    s.querySelectorAll('.opt,.emos button').forEach(o=>o.onclick=()=>{s.querySelectorAll('.opt,.emos button').forEach(x=>x.classList.remove('on'));o.classList.add('on');set(+o.dataset.v);setTimeout(()=>cur===i&&fwd(),380)});
+    s.querySelectorAll('.crit').forEach(c=>{c.querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;c.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.v<=v));const r=st.d[f.k]||f.o.map(()=>0);r[+c.dataset.c]=v;set(r)})});
+    if(f.type==='who'){const wi=s.querySelector('#whoIn');wi.oninput=()=>{$$('#who .chip').forEach(x=>x.classList.remove('on'));set(wi.value.trim())};loadWho(set)}
+  });
+}
+async function loadWho(set){
+  try{const all=await fsAll(),names=[...new Set(all.filter(r=>r.a==='taaruf'&&r.n&&r.n!==st.n).map(r=>r.n))],now=(all.find(r=>r.a==='now')||{}).n;
+    $('#who').innerHTML=names.map(n=>`<button class="chip">${esc(n)}</button>`).join('')||'<span style="color:var(--muted)">اكتب اسم زميلك</span>';
+    $$('#who .chip').forEach(c=>{c.onclick=()=>{$$('#who .chip').forEach(x=>x.classList.remove('on'));c.classList.add('on');$('#whoIn').value='';set(c.textContent)};if(c.textContent===now&&!st.d.p)c.click()});
+  }catch(e){$('#who').innerHTML='<span style="color:var(--muted)">اكتب اسم زميلك</span>'}
+}
+function valid(i){const f=F[i],v=f.type==='name'?st.n:st.d[f.k];if(f.opt)return true;
+  if(f.type==='stars')return Array.isArray(v)&&v.every(x=>x>0);if(f.type==='one'||f.type==='emo')return typeof v==='number';return !!v&&String(v).trim().length>1}
+function show(i){cur=i;$$('.scr').forEach((s,k)=>s.classList.toggle('on',k===i));$$('#prog i').forEach((x,k)=>x.classList.toggle('on',k<=i));
+  $('#prev').style.display=i?'block':'none';$('#next').textContent=i===F.length-1?'أرسل إلى الشاشة':'التالي';upd();$('#err').textContent='';scrollTo(0,0);
+  const inp=$$('.scr')[i].querySelector('input,textarea');inp&&!/who/.test(inp.id)&&setTimeout(()=>inp.focus({preventScroll:true}),350)}
+function upd(){$('#next').disabled=!valid(cur)}
+function fwd(){if(!valid(cur))return;cur<F.length-1?show(cur+1):send()}
+$('#next').onclick=fwd;$('#prev').onclick=()=>show(Math.max(0,cur-1));
+async function send(){
+  const b=$('#next');b.disabled=true;b.textContent='جارٍ الإرسال…';LS.set('tot-name',st.n);
+  const id=`tot-${TOT.SES}-${A}-${uid}`+(ACT.multi?'-'+hash(st.d.p||''):'');
+  try{await fsSet(id,{a:A,u:uid,n:st.n,d:st.d});
+    $('#scrs').style.display=$('#bar').style.display=$('#prog').style.display='none';$('#done').style.display='block';
+    $('#dt').textContent=ACT.done;$('#dp').textContent=st.n?'شكراً يا '+st.n.split(' ')[0]:'';
+    if(ACT.multi){$('#again').style.display='inline-block'}
+  }catch(e){$('#err').textContent='تعذّر الإرسال، تأكّد من الإنترنت ثم أعد المحاولة';b.disabled=false;b.textContent='أرسل إلى الشاشة'}
+}
+$('#again').onclick=()=>{st.d={};F.splice(0,F.length,...ACT.f);$('#prog').innerHTML='<i></i>'.repeat(F.length);build();
+  $('#done').style.display='none';$('#scrs').style.display='block';$('#bar').style.display='flex';$('#prog').style.display='flex';show(0)};
+build();show(0);
+</script>
+</body>
+</html>

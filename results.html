@@ -2466,7 +2466,7 @@ function tick(){
     .catch(()=>{document.getElementById('lv').textContent='تعذَّرَ الاتِّصال - أُعيدُ المحاولة…';});
 }
 document.getElementById('qrbtn').addEventListener('click',()=>{
-  const quizUrl = location.href.split('#')[0].replace(/results\.html.*$/,'') + '?s=' + encodeURIComponent(S);
+  const quizUrl = location.href.split('#')[0].replace(/results\.html.*$/,'') + 'anmat.html?s=' + encodeURIComponent(S);
   const qr = qrcode(0,'M'); qr.addData(quizUrl); qr.make();
   document.getElementById('qrbox').innerHTML = qr.createImgTag(10,8);
   document.getElementById('qru').textContent = quizUrl;

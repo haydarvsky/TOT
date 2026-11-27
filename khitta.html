@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#083528">
+<title>خطة الجلسة في صفحة واحدة — مدرّب معتمد ToT</title>
+<style>
+@font-face{font-family:'SS';font-weight:400;font-display:swap;src:url(tot/fonts/ss-400.woff2) format('woff2')}
+@font-face{font-family:'SS';font-weight:700;font-display:swap;src:url(tot/fonts/ss-700.woff2) format('woff2')}
+@font-face{font-family:'SSP';font-weight:600;font-display:swap;src:url(tot/fonts/ssp-600.woff2) format('woff2')}
+:root{--cream:#FAF6EF;--card:#F3EDE1;--line:#D4C9B3;--orange:#D97706;--green:#083528;--body:#3D514C;--muted:#A1907A;--g2:#1E7A46;--brick:#B4513E}
+*{margin:0;padding:0;box-sizing:border-box;font-synthesis:none}
+body{font-family:'SS',serif;color:var(--body);background:#EDE6D8;font-size:17px;line-height:1.6}
+.sheet{max-width:820px;margin:18px auto 110px;background:var(--cream);border-radius:22px;padding:22px 24px;box-shadow:0 20px 50px -30px rgba(8,53,40,.5)}
+header{display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--green);padding-bottom:10px}
+header i{width:26px;height:36px;background:var(--green);-webkit-mask:url(tot/img/logo.svg) center/contain no-repeat;mask:url(tot/img/logo.svg) center/contain no-repeat;flex:none}
+h1{font-family:'SSP';font-weight:600;font-size:27px;color:var(--green);line-height:1.4;flex:1}
+header small{color:var(--orange);font-weight:700;font-size:14.5px;text-align:left}
+.g{display:grid;gap:10px;margin-top:12px}
+.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
+label{display:block;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:7px 12px 5px;border-inline-start:5px solid var(--c,var(--orange))}
+label b{display:block;font-size:14px;color:var(--c,var(--orange));line-height:1.3}
+input,textarea{width:100%;border:none;outline:none;background:transparent;font-family:inherit;font-size:16.5px;color:var(--green);resize:none;line-height:1.55}
+textarea{field-sizing:content;min-height:1.6em}
+::placeholder{color:#C3B8A4}
+h2{font-weight:700;font-size:17px;color:#fff;background:var(--green);border-radius:99px;padding:3px 16px 1px;display:inline-block;margin-top:14px}
+table{width:100%;border-collapse:separate;border-spacing:0 6px;margin-top:6px}
+td{background:#fff;border-block:1.5px solid var(--line);padding:5px 10px 3px;vertical-align:top}
+td:first-child{border-inline-start:5px solid var(--c);border-radius:0 12px 12px 0;width:104px;font-weight:700;color:var(--c);font-size:16px}
+td:nth-child(2){width:62px;text-align:center}
+td:nth-child(2) input{text-align:center;font-weight:700;font-size:20px;color:var(--c)}
+td:last-child{border-inline-end:1.5px solid var(--line);border-radius:12px 0 0 12px}
+th{font-size:13.5px;color:var(--muted);font-weight:700;text-align:right;padding:0 10px}
+#sum{display:inline-flex;gap:8px;align-items:center;font-weight:700;border-radius:99px;padding:3px 16px 1px;background:var(--brick);color:#fff;font-size:16px;margin-inline-start:8px;transition:.3s}
+#sum.ok{background:var(--g2)}
+#bar{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(to top,#EDE6D8 70%,transparent);padding:16px;display:flex;gap:10px;justify-content:center}
+#bar button{font-family:inherit;font-weight:700;font-size:18px;border:none;border-radius:99px;padding:11px 28px 8px;background:var(--orange);color:#fff;box-shadow:0 12px 24px -12px rgba(217,119,6,.8)}
+#bar button.gh{background:#fff;color:var(--green);border:1.5px solid var(--line);box-shadow:none}
+@media(max-width:640px){.g2,.g4,.g3{grid-template-columns:1fr}.sheet{margin:0 0 100px;border-radius:0;padding:16px 14px}td:first-child{width:78px}}
+@media print{@page{size:A4;margin:9mm}body{background:#fff;font-size:11.5pt}.sheet{box-shadow:none;margin:0;max-width:none;padding:0;border-radius:0}#bar{display:none}input,textarea{font-size:11pt}h2{print-color-adjust:exact;-webkit-print-color-adjust:exact}label,td{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="sheet">
+  <header><i></i><h1>خطة الجلسة في صفحة واحدة</h1><small>مدرّب معتمد ToT<br>أ. حيدر المعاتيق</small></header>
+  <div class="g g2"><label><b>المدرّب</b><input data-k="n" placeholder="اسمك"></label><label><b>عنوان الجلسة</b><input data-k="t" placeholder="المهارة التي ستدرّب عليها"></label></div>
+
+  <h2>١. الجمهور</h2>
+  <div class="g g4" style="--c:var(--g2)"><label><b>مَن هم؟</b><textarea data-k="a1" placeholder="الوظيفة، العدد، الخبرة"></textarea></label><label><b>ماذا يعرفون الآن؟</b><textarea data-k="a2" placeholder="نقطة البداية"></textarea></label><label><b>ماذا يحتاجون أن يفعلوا؟</b><textarea data-k="a3" placeholder="نقطة الوصول"></textarea></label><label><b>ما الذي قد يمنعهم؟</b><textarea data-k="a4" placeholder="خوف، وقت، قناعة"></textarea></label></div>
+
+  <h2>٢. الهدف</h2>
+  <div class="g"><label><b>في نهاية الجلسة سيكون المشارك قادراً على أن… (فعل يُرى + محتوى + معيار + ظرف)</b><textarea data-k="h" placeholder="أن يؤدي المشارك…"></textarea></label></div>
+
+  <h2>٣. خريطة العشرين دقيقة</h2><span id="sum">المجموع: ٢٠</span>
+  <table>
+    <tr><th>الفقرة</th><th>الدقائق</th><th>ماذا أفعل أنا؟</th><th>ماذا يفعل المشاركون؟</th></tr>
+    <tr style="--c:#D97706"><td>الافتتاح</td><td><input class="m" data-k="m1" inputmode="numeric" value="2"></td><td><textarea data-k="d1" placeholder="الخطّاف وجملتي الأولى"></textarea></td><td><textarea data-k="p1"></textarea></td></tr>
+    <tr style="--c:#1E7A46"><td>الشرح والنموذج</td><td><input class="m" data-k="m2" inputmode="numeric" value="5"></td><td><textarea data-k="d2" placeholder="أفكاري الثلاث والنموذج"></textarea></td><td><textarea data-k="p2"></textarea></td></tr>
+    <tr style="--c:#B4513E"><td>التطبيق</td><td><input class="m" data-k="m3" inputmode="numeric" value="9"></td><td><textarea data-k="d3" placeholder="التعليمات: ماذا، مع مَن، كم، الناتج"></textarea></td><td><textarea data-k="p3" placeholder="النشاط"></textarea></td></tr>
+    <tr style="--c:#2E6F8E"><td>التحقق</td><td><input class="m" data-k="m4" inputmode="numeric" value="2"></td><td><textarea data-k="d4" placeholder="سؤال أو مهمة أداء"></textarea></td><td><textarea data-k="p4"></textarea></td></tr>
+    <tr style="--c:#083528"><td>الختام</td><td><input class="m" data-k="m5" inputmode="numeric" value="2"></td><td><textarea data-k="d5" placeholder="تلخيص، ربط بالهدف، دعوة إلى خطوة"></textarea></td><td><textarea data-k="p5"></textarea></td></tr>
+  </table>
+
+  <div class="g g2"><label style="--c:var(--brick)"><b>النقاط الحاكمة: ما لا يجوز أن أنساه</b><textarea data-k="k" placeholder="ثلاث نقاط"></textarea></label><label style="--c:#2E6F8E"><b>الأدوات والمعينات</b><textarea data-k="e" placeholder="ما أحتاجه في القاعة"></textarea></label></div>
+
+  <h2>٤. بعد العرض المصغّر: خطة التعديل</h2>
+  <div class="g g3"><label style="--c:var(--g2)"><b>أستمر في…</b><textarea data-k="s1"></textarea></label><label><b>أبدأ بـ…</b><textarea data-k="s2"></textarea></label><label style="--c:var(--brick)"><b>أتوقف عن…</b><textarea data-k="s3"></textarea></label></div>
+</div>
+<div id="bar"><button onclick="print()">اطبع أو احفظ PDF</button><button class="gh" id="clr">مسح الخطة</button></div>
+<script>
+const K='tot-khitta',ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]),en=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+let D={};try{D=JSON.parse(localStorage.getItem(K)||'{}')}catch(e){}
+const els=[...document.querySelectorAll('[data-k]')];
+function sum(){const t=[...document.querySelectorAll('.m')].reduce((a,i)=>a+(parseInt(en(i.value))||0),0),s=document.getElementById('sum');s.textContent='المجموع: '+ar(t)+(t===20?' ✓':' من ٢٠');s.classList.toggle('ok',t===20)}
+els.forEach(e=>{if(D[e.dataset.k]!=null)e.value=D[e.dataset.k];e.addEventListener('input',()=>{D[e.dataset.k]=e.value;try{localStorage.setItem(K,JSON.stringify(D))}catch(x){}sum()})});
+document.getElementById('clr').onclick=()=>{if(confirm('مسح كل ما كتبته في الخطة؟')){try{localStorage.removeItem(K)}catch(e){}location.reload()}};
+sum();
+</script>
+</body>
+</html>
