@@ -1,0 +1,140 @@
+/* ═══ أسلوب «خمس خطوات»: بسيط، مصوَّر، بخطوط كبيرة — يُحمَّل بعد tot.css و extra.css ═══ */
+:root{--muted:#6F6049;--body:#22362F;--c1:#D97706;--c2:#1E7A46;--c3:#B4513E;--c4:#2E6F8E;--c5:#083528}
+p{font-size:23px}
+h3{font-size:28px}
+.kick{font-size:21px}
+.ttl{font-size:54px;line-height:1.4}
+.ttl.sm{font-size:44px}
+.pill{font-size:20px}
+#bot{font-size:17px}.brand{font-size:19.5px}.brand small{font-size:17.5px}.slot{font-size:18px}.slot .t{font-size:17px}
+.stepz li{font-size:25px;display:block;position:relative;padding-inline-start:54px;min-height:40px}
+.stepz li::before{position:absolute;right:0;top:1px;background:var(--orange)}
+.out{font-size:22px}
+.note{font-size:21px}.note b{font-size:18px}.note small{font-size:17.5px}
+.chipL{font-size:20px}.chipL small{font-size:17px}
+.bars .r{font-size:21px}
+.empty{font-size:21px}
+.timer small{font-size:17.5px}
+.qrcap{font-size:20px}
+.cklist button{font-size:25px;padding-block:17px 14px}
+.act .side .mode{font-size:21px}
+.slide:not(.dark)::after{display:none}
+
+/* ── شريحة بصورة ── */
+.pic{display:grid;grid-template-columns:1fr 500px;gap:44px;align-items:center;padding-top:76px;padding-bottom:58px}
+.pic>.tx{display:flex;flex-direction:column;min-width:0;align-self:stretch;justify-content:center}
+.ph2{width:500px;height:500px;border-radius:34px;overflow:hidden;position:relative;box-shadow:0 30px 60px -30px rgba(8,53,40,.55),0 0 0 10px #fff,0 0 0 11.5px var(--line);transform:rotate(-1.6deg);background:#FAF6EF}
+.ph2 img{width:100%;height:100%;object-fit:cover;display:block}
+.slide.on .ph2{animation:phin 1s var(--ease) both .15s}
+.slide.on .ph2 img{animation:kb 14s ease-out both}
+@keyframes phin{from{opacity:0;transform:rotate(4deg) scale(.86) translateX(-40px)}to{opacity:1;transform:rotate(-1.6deg)}}
+@keyframes kb{from{transform:scale(1.12)}to{transform:scale(1)}}
+.ph2.sm{width:400px;height:400px}
+.pic.sm{grid-template-columns:1fr 400px}
+
+/* رقم الخطوة */
+.stp{display:flex;align-items:center;gap:16px}
+.stp i{font-style:normal;width:78px;height:78px;border-radius:50%;background:var(--c,var(--orange));color:#fff;font-weight:700;font-size:44px;display:grid;place-items:center;padding-top:6px;flex:none;box-shadow:0 0 0 9px color-mix(in srgb,var(--c,var(--orange)) 18%,transparent)}
+.stp b{font-size:21px;color:var(--c,var(--orange));display:block;line-height:1.2}
+.stp h2{font-family:'SSP';font-weight:600;font-size:56px;line-height:1.36;color:var(--green)}
+.stp .mn{margin-inline-start:auto;background:var(--c,var(--orange));color:#fff;font-weight:700;font-size:21px;border-radius:99px;padding:6px 20px 3px;white-space:nowrap}
+.rule{font-size:31px;line-height:1.55;font-weight:700;color:var(--green);margin-top:12px;border-inline-start:7px solid var(--c,var(--orange));padding-inline-start:18px}
+.ways{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ways span{background:#fff;border:2px solid var(--c,var(--orange));color:var(--green);font-weight:700;font-size:23px;border-radius:16px;padding:8px 20px 5px;display:flex;gap:10px;align-items:center}
+.ways span .ic{width:30px;height:30px;color:var(--c,var(--orange))}
+.ways span small{font-weight:500;font-size:18px;color:var(--muted)}
+
+/* قل / لا تقل */
+.say2{display:grid;gap:10px;margin-top:18px}
+.say2>div{border-radius:20px;padding:12px 20px 9px 20px;font-size:23.5px;line-height:1.55;font-weight:500;position:relative;padding-inline-start:104px;min-height:62px;display:flex;align-items:center}
+.say2>div::before{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-weight:700;font-size:18px;border-radius:99px;padding:5px 0 2px;width:78px;text-align:center;color:#fff}
+.say2 .y{background:#E7F2EC;border:2px solid #9DC5AE;color:#0B3F2B}.say2 .y::before{content:"قل";background:var(--g2)}
+.say2 .n{background:#FBEDE9;border:2px solid #E5B4A8;color:#6B2A1D;text-decoration:line-through;text-decoration-color:rgba(180,81,62,.55)}.say2 .n::before{content:"لا تقل";background:var(--brick)}
+.exm{margin-top:14px;background:var(--green);color:var(--cream);border-radius:18px;padding:11px 20px 8px;font-size:21.5px;line-height:1.55;display:flex;gap:12px;align-items:center}
+.exm b{color:var(--gold);white-space:nowrap}
+
+/* ── الخطوات الخمس ── */
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:34px;position:relative}
+.five::before{content:"";position:absolute;top:58px;right:9%;left:9%;height:6px;border-radius:6px;background:var(--line);transform-origin:right}
+.slide.on .five::before{animation:growx 1.6s .3s var(--ease) both}
+.five>div{text-align:center;position:relative;padding:0 8px}
+.five i{font-style:normal;width:116px;height:116px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:62px;display:grid;place-items:center;margin:0 auto;padding-top:8px;box-shadow:0 0 0 10px var(--cream),0 18px 30px -16px var(--c);position:relative}
+.five h3{font-size:30px;margin-top:14px;color:var(--c)}
+.five p{font-size:20px;line-height:1.5;margin-top:2px}
+.five em{font-style:normal;display:inline-block;margin-top:8px;font-weight:700;font-size:19px;border-radius:99px;padding:4px 16px 1px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);border:1.5px solid var(--c)}
+.split{display:grid;grid-template-columns:7fr 11fr 2fr;gap:8px;margin-top:22px}
+.split div{border-radius:14px;padding:8px 14px 5px;font-weight:700;font-size:21px;text-align:center;color:#fff}
+
+/* ── عنّي ── */
+.me{display:grid;grid-template-columns:330px 1fr;gap:44px;align-items:center;padding-top:76px}
+.me .pp{width:330px;height:400px;border-radius:34px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(8,53,40,.6),0 0 0 10px #fff,0 0 0 11.5px var(--line);transform:rotate(1.6deg);background:var(--green)}
+.me .pp img{width:150%;margin:-4% -25% 0;display:block}
+.me h2{font-family:'SSP';font-weight:600;font-size:62px;line-height:1.36;color:var(--green)}
+.me .rl{font-size:25px;font-weight:700;color:var(--orange)}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.tiles div{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:13px 18px 10px;display:grid;grid-template-columns:50px 1fr;column-gap:14px;align-items:center;border-inline-start:7px solid var(--c,var(--orange))}
+.tiles .ic{width:50px;height:50px;color:var(--c,var(--orange));grid-row:span 2}
+.tiles b{font-size:24px;color:var(--green);line-height:1.3}
+.tiles span{font-size:18.5px;color:var(--muted);line-height:1.4}
+
+/* ── الغلاف المصوَّر ── */
+.kcover .tx h1{font-family:'SSP';font-weight:600;font-size:84px;line-height:1.36;color:var(--green);margin-top:6px}
+.kcover .tx h1 em{font-style:normal;color:var(--orange)}
+.kcover .sub{font-size:27px;line-height:1.6;font-weight:500;margin-top:4px}
+.kcover .lg{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.kcover .lg img{height:74px}
+.kcover .lg b{color:var(--muted);font-weight:400;font-size:20px}
+.kcover .lg .logo{width:36px;height:48px;color:var(--green)}
+.kcover .who b{color:var(--green)}.kcover .who span{color:var(--muted)}
+
+/* ── التعارف الحي (فاتح) ── */
+.meet{display:grid;grid-template-columns:300px 1fr;gap:40px;margin-top:20px;flex:1;min-height:0}
+.meet .q{display:flex;flex-direction:column;align-items:center;gap:8px}
+.meet .box{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:18px;display:flex;flex-direction:column;min-height:0;position:relative}
+.meet .wipe{color:var(--line)}
+.cnt span{color:var(--muted)}
+
+/* ── أربع كلمات ── */
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:26px}
+.four div{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:20px 16px 16px;text-align:center;border-top:9px solid var(--c)}
+.four .ic{width:60px;height:60px;color:var(--c);margin:0 auto}
+.four b{display:block;font-size:36px;color:var(--c);line-height:1.3}
+.four span{font-size:20.5px;line-height:1.5;display:block}
+
+/* ── الورقة كاملة ── */
+.model{display:grid;gap:8px;margin-top:14px;flex:1;min-height:0}
+.model .mr{display:grid;grid-template-columns:190px 70px 1fr 1fr;align-items:stretch;background:#fff;border:1.5px solid var(--line);border-radius:16px;overflow:hidden}
+.model .mr>*{padding:8px 16px 5px;font-size:21px;line-height:1.5;display:flex;align-items:center}
+.model .mr>b{background:var(--c);color:#fff;font-size:23px}
+.model .mr>i{font-style:normal;font-weight:700;font-size:30px;color:var(--c);justify-content:center;border-inline-end:1.5px dashed var(--line)}
+.model .mr>span+span{border-inline-start:1.5px dashed var(--line)}
+.model .mh{display:grid;grid-template-columns:190px 70px 1fr 1fr;font-size:17px;font-weight:700;color:var(--muted)}
+.model .mh span{padding:0 16px}
+.goalbar{background:var(--green);color:#fff;border-radius:16px;padding:10px 22px 7px;font-size:23px;line-height:1.55;margin-top:10px}
+.goalbar b{color:var(--gold)}
+
+/* ── الفاصل ── */
+.div h2{font-size:78px}
+.div p{font-size:29px}
+.div .trk i{width:70px}
+
+/* ── ختام ── */
+.recap{display:flex;gap:10px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.recap span{background:rgba(250,246,239,.1);border:1.5px solid rgba(250,246,239,.25);color:var(--cream);font-weight:700;font-size:23px;border-radius:99px;padding:7px 20px 4px 8px;display:flex;align-items:center;gap:10px}
+.recap i{font-style:normal;width:36px;height:36px;border-radius:50%;background:var(--c);display:grid;place-items:center;padding-top:3px;font-size:20px}
+.quote{font-size:44px}
+
+/* ضبط بعد الفحص */
+.act .ttl{font-size:46px}
+.act .stepz{gap:9px;margin-top:12px}
+.act .stepz li{font-size:24px}
+.act .main{padding-bottom:64px}
+.grid.grow{margin-top:14px}
+.tiles.big{gap:14px}
+.tiles.big div{padding:18px 22px 14px;grid-template-columns:58px 1fr}
+.tiles.big .ic{width:58px;height:58px}
+.tiles.big b{font-size:28px}
+.tiles.big span{font-size:23px;color:var(--body);line-height:1.5}
+.model{gap:6px;margin-top:10px}
+.model .mr>*{font-size:20.5px;padding-block:6px 3px}
+.goalbar{font-size:22px;padding-block:8px 5px}
