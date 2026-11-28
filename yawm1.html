@@ -3,22 +3,45 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>مدرّب معتمد ToT — اليوم الأول: تصميم الجلسة</title>
+<title>مدرّب معتمد ToT — اليوم الأول: بناء الجلسة التدريبية</title>
 <link rel="stylesheet" href="tot/tot.css">
 <link rel="stylesheet" href="tot/extra.css">
+<style>
+/* ── خاص بجلسة ٧:٣٠ – ٩:٠٠ ── */
+.cover h1.h2l{font-size:76px;line-height:1.32}
+.hand{display:grid;grid-template-columns:1fr 92px 1fr;gap:0;align-items:stretch;margin-top:22px;flex:1;min-height:0}
+.hand .col{border-radius:24px;padding:18px 22px 16px;border:1.5px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:10px}
+.hand .col.to{background:var(--green);border-color:var(--green)}
+.hand .col>b{font-size:19px;color:var(--orange);letter-spacing:.3px}
+.hand .col.to>b{color:var(--gold)}
+.hand .rw{display:grid;grid-template-columns:50px 1fr;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:11px 16px 8px;flex:1}
+.hand .col.to .rw{background:rgba(250,246,239,.09)}
+.hand .rw .ic{width:50px;height:50px;border-radius:14px;background:var(--c,var(--orange));color:#fff;padding:12px}
+.hand .rw h3{font-size:23px;line-height:1.35;color:var(--green)}
+.hand .rw p{font-size:17px;line-height:1.45;color:var(--muted)}
+.hand .col.to .rw h3{color:var(--cream)}.hand .col.to .rw p{color:#A9BFB4}
+.hand .mid{display:grid;place-items:center}
+.hand .mid svg{width:64px;height:64px;fill:none;stroke:var(--orange);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateX(-9px)}}
+.tiers{display:grid;gap:13px;margin-top:20px;flex:1;min-height:0}
+.tiers>div{display:grid;grid-template-columns:230px 1fr auto;gap:20px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:12px 24px 9px;border-inline-start:9px solid var(--c);width:var(--w,100%);margin-inline-start:auto;margin-inline-end:auto}
+.tiers h3{font-size:27px;color:var(--c);line-height:1.35}
+.tiers p{font-size:20px;line-height:1.5}
+.tiers .pill{font-size:16px;white-space:nowrap}
+</style>
 </head>
-<body data-day="اليوم الأول — تصميم الجلسة">
+<body data-day="اليوم الأول — بناء الجلسة التدريبية">
 <div id="stage">
 
 <!-- ١ الغلاف -->
-<section class="slide dark cover" data-n="الغلاف والتعارف الحي" data-t="٦:٠٠">
+<section class="slide dark cover" data-n="الغلاف والتعارف الحي" data-t="٧:٣٠">
   <div class="glow" style="top:-200px;right:-120px"></div><div class="orb a2"></div>
   <div>
     <div class="colk a"><span class="sdl"><img src="tot/img/sadeem.png" alt="سديم"></span><b>×</b><i class="logo"></i></div>
-    <div class="tag a"><i></i>منصة سديم للتدريب — دورة تدريبية</div>
-    <h1 class="a">مدرّب معتمد<span>ToT</span></h1>
-    <p class="sub a">اليوم الأول: <b style="color:var(--gold)">تصميم الجلسة</b><br>من مجال خبرتك إلى خطة جلسةٍ من عشرين دقيقة</p>
-    <div class="meta a"><span class="pill">الاثنين ٣٠ نوفمبر ٢٠٢٦</span><span class="pill">٦:٠٠ – ٩:٠٠ مساءً</span><span class="pill">يومان، ست ساعات</span></div>
+    <div class="tag a"><i></i>مدرّب معتمد ToT — اليوم الأول</div>
+    <h1 class="h2l a">بناء الجلسة<br>التدريبية</h1>
+    <p class="sub a">من <b style="color:var(--gold)">هدفٍ على ورقة</b> إلى خطة جلسةٍ من عشرين دقيقة</p>
+    <div class="meta a"><span class="pill">الاثنين ٣٠ نوفمبر ٢٠٢٦</span><span class="pill">٧:٣٠ – ٩:٠٠ مساءً</span><span class="pill">تسعون دقيقة، ثلاث محطات</span></div>
     <div class="who a"><div class="ph"><img src="tot/img/haydar.webp" alt=""></div><div><b>أ. حيدر المعاتيق</b><span>مدرّب معتمد</span></div></div>
   </div>
   <div class="livebox a zo">
@@ -27,13 +50,13 @@
       <div class="tx"><h3>امسح وعرّفنا بنفسك</h3><p>بكاميرا تلفونك، نصف دقيقة، ويظهر اسمك هنا</p>
         <div class="cnt"><span class="dotl"></span><b data-live="count" data-a="taaruf">٠</b><span>مشارك معنا الآن</span></div></div>
     </div>
-    <div class="chips" data-live="chips" data-a="taaruf" data-sub="f"></div>
+    <div class="chips" data-live="chips" data-a="taaruf" data-sub="m"></div>
     <button class="wipe" title="مسح مشاركات الجلسة">مسح</button>
   </div>
 </section>
 
 <!-- ٢ نبض القاعة -->
-<section class="slide" data-n="نبض القاعة" data-sec="تعارف" data-t="٦:٠٠ – ٦:٢٠">
+<section class="slide" data-n="نبض القاعة" data-sec="افتتاح" data-t="٧:٣٠">
   <div class="row" style="align-items:flex-end;justify-content:space-between">
     <div><span class="kick a">مَن في القاعة؟</span><h2 class="ttl a">نبض القاعة الآن</h2></div>
     <div class="row a" style="align-items:center;gap:14px"><div class="cnt" style="color:var(--orange)"><b data-live="count" data-a="taaruf">٠</b><span style="color:var(--muted)">مشارك</span></div><div class="qr" data-a="taaruf" style="--q:78px"></div></div>
@@ -42,332 +65,59 @@
     <div class="card a" style="display:flex;flex-direction:column"><h3>أين أنتم من التدريب؟</h3><div class="bars" style="margin-top:16px;--lw:150px" data-live="bars" data-a="taaruf" data-k="e"></div>
       <p class="mut" style="margin-top:auto;font-size:17px">تنوّع الخبرة في القاعة ثروة، وسنستعملها.</p></div>
     <div class="card w a" style="display:flex;flex-direction:column"><h3>المدرّب الناجح في كلمة</h3><div class="cloud" data-live="cloud" data-a="taaruf" data-k="w"></div></div>
-    <div class="card a" style="display:flex;flex-direction:column"><h3>مهارات سندرّب عليها</h3><div class="wall" style="--cols:1;margin-top:10px" data-live="wall" data-a="taaruf" data-k="m" data-sub="f"></div></div>
+    <div class="card a" style="display:flex;flex-direction:column"><h3>مهارات سنبني جلساتها الليلة</h3><div class="wall" style="--cols:1;margin-top:10px" data-live="wall" data-a="taaruf" data-k="m" data-sub="f"></div></div>
   </div>
 </section>
 
 <!-- ٣ سؤال الافتتاح -->
-<section class="slide dark c" data-n="سؤال الافتتاح">
+<section class="slide dark c" data-n="سؤال الافتتاح" data-sec="افتتاح" data-t="٧:٣٠">
   <div class="orb a1"></div><div class="glow" style="bottom:-260px;left:-100px"></div>
-  <p class="big a" style="max-width:1000px">لماذا تمرّ ساعتان في قاعةٍ <em style="color:var(--gold)">كأنهما دقائق</em>،<br>وفي قاعةٍ أخرى <em style="color:#E58A76">كأنهما دهر</em>…<br>والموضوع واحد، والكراسي هي الكراسي؟</p>
-  <div data-s="1" style="margin-top:34px"><span class="pill or" style="font-size:25px;padding:8px 30px 5px">الفرق في المدرّب… وفي تصميم جلسته</span></div>
-  <div class="src">بتصرّف عن «قوة التدريب»، د. سيد حسين الموسوي</div>
+  <p class="big a" style="max-width:1010px">مدرّبٌ هدفُه مكتوبٌ بإتقان،<br>دخل القاعة فتكلّم <em style="color:#E58A76">ثماني عشرة دقيقة</em>،<br>وترك للمشاركين <em style="color:var(--gold)">دقيقتين</em>…<br>فأين ذهب الهدف؟</p>
+  <div data-s="1" style="margin-top:32px"><span class="pill or" style="font-size:25px;padding:8px 30px 5px">الهدف يقول إلى أين، والخطة تقول كيف نصل</span></div>
 </section>
 
-<!-- ٤ الهدف العملي -->
-<section class="slide" data-n="الهدف العملي للدورة">
-  <span class="kick a">وعدُ اليومين</span><h2 class="ttl a">ستخرج بجلسةٍ جاهزة، لا بدفتر ملاحظات</h2>
-  <div class="trio">
-    <div class="a pop"><b data-count="20">٢٠</b><i>دقيقة</i><span>جلسة تصمّمها في مجال خبرتك</span></div>
-    <svg class="arr a" viewBox="0 0 60 24"><path d="M56 12H6M14 4l-8 8 8 8"/></svg>
-    <div class="a pop" style="--c:var(--g2)"><b data-count="5">٥</b><i>دقائق</i><span>تقدّمها أمام زملائك</span></div>
-    <svg class="arr a" viewBox="0 0 60 24"><path d="M56 12H6M14 4l-8 8 8 8"/></svg>
-    <div class="a pop" style="--c:var(--brick)"><b data-count="2">٢</b><i>دقيقتان</i><span>ملاحظات على أدائك</span></div>
-  </div>
-  <div class="grid g4" style="margin-top:auto">
-    <div class="card t a"><div class="ic" data-i="list"></div><h3>خطة جلسة</h3><p>في صفحة واحدة</p></div>
-    <div class="card t a" style="--c:var(--g2)"><div class="ic" data-i="puzzle"></div><h3>نشاط تدريبي</h3><p>مرتبط بهدفك</p></div>
-    <div class="card t a" style="--c:var(--brick)"><div class="ic" data-i="check"></div><h3>أداة تقويم قصيرة</h3><p>تتحقق بها من التعلّم</p></div>
-    <div class="card t a" style="--c:var(--green)"><div class="ic" data-i="chat"></div><h3>ملاحظات على أدائك</h3><p>من المدرّب والزملاء</p></div>
-  </div>
-</section>
-
-<!-- ٥ خريطة الرحلة -->
-<section class="slide" data-n="خريطة الرحلة: سبعة محاور">
-  <span class="kick a">خريطة الرحلة</span><h2 class="ttl a">سبع محطات في يومين</h2>
-  <div class="journey a">
-    <svg viewBox="0 0 1140 340">
-      <path class="jp" pathLength="1" d="M1080 110C995 110 995 230 910 230S825 110 740 110 655 230 570 230 485 110 400 110 315 230 230 230 145 110 60 110"/>
-      <g class="d1"><circle cx="1080" cy="110" r="30"/><circle cx="910" cy="230" r="30"/><circle cx="740" cy="110" r="30"/><circle cx="570" cy="230" r="30"/></g>
-      <g class="d2"><circle cx="400" cy="110" r="30"/><circle cx="230" cy="230" r="30"/><circle cx="60" cy="110" r="30"/></g>
-      <g class="jn"><text x="1080" y="120">١</text><text x="910" y="240">٢</text><text x="740" y="120">٣</text><text x="570" y="240">٤</text><text x="400" y="120">٥</text><text x="230" y="240">٦</text><text x="60" y="120">٧</text></g>
-      <g class="jl"><text x="1080" y="50">دور المدرّب</text><text x="1080" y="74" class="s">وتعلّم الكبار</text><text x="910" y="292">تحليل الاحتياج</text><text x="910" y="316" class="s">التدريبي</text><text x="740" y="50">الأهداف</text><text x="740" y="74" class="s">التدريبية</text><text x="570" y="292">تصميم الجلسة</text><text x="570" y="316" class="s">ومادتها</text><text x="400" y="50">الإلقاء</text><text x="400" y="74" class="s">والتيسير</text><text x="230" y="292">إدارة القاعة</text><text x="60" y="50">التدريب المصغّر</text><text x="60" y="74" class="s">والتقويم</text></g>
-    </svg>
-  </div>
-  <div class="row a" style="justify-content:center;gap:16px;margin-top:auto">
-    <span class="pill or">اليوم الأول: تصميم الجلسة (١ – ٤)</span><span class="pill dk">اليوم الثاني: تقديم الجلسة (٥ – ٧)</span>
+<!-- ٤ ما في يدك وما ستخرج به -->
+<section class="slide" data-n="ما في يدك وما ستخرج به" data-sec="افتتاح" data-t="٧:٣٠">
+  <span class="kick a">قبل الاستراحة وبعدها</span><h2 class="ttl sm a">دخلتَ بثلاثة، وتخرج الليلة بثلاثة</h2>
+  <div class="hand">
+    <div class="col a fr"><b>في يدك الآن</b>
+      <div class="rw"><i class="ic" data-i="star"></i><div><h3>مهارة من مجال خبرتك</h3><p>واحدة محددة، تكفيها عشرون دقيقة</p></div></div>
+      <div class="rw" style="--c:var(--g2)"><i class="ic" data-i="users"></i><div><h3>بطاقة جمهورك</h3><p>مَن هم، وماذا يحتاجون أن يفعلوا</p></div></div>
+      <div class="rw" style="--c:var(--brick)"><i class="ic" data-i="target"></i><div><h3>هدف يُرى ويُقاس</h3><p>راجعتَه مع زميلك</p></div></div>
+    </div>
+    <div class="mid a pop"><svg viewBox="0 0 64 64"><path d="M56 32H10M26 14 8 32l18 18"/></svg></div>
+    <div class="col to a fl"><b>تخرج به الليلة</b>
+      <div class="rw"><i class="ic" data-i="list"></i><div><h3>خطة جلسة في صفحة واحدة</h3><p>فقراتها ودقائقها ونقاطها الحاكمة</p></div></div>
+      <div class="rw" style="--c:var(--gold)"><i class="ic" data-i="puzzle"></i><div><h3>نشاط ومهمة تحقق</h3><p>يجعلانهم يؤدون فعل الهدف أمامك</p></div></div>
+      <div class="rw" style="--c:#E58A76"><i class="ic" data-i="mic"></i><div><h3>خمس دقائق تقدّمها غداً</h3><p>مقطع مختار من جلستك</p></div></div>
+    </div>
   </div>
 </section>
 
-<!-- ٦ جدول اليوم -->
-<section class="slide" data-n="جدول اليوم الأول">
-  <span class="kick a">الاثنين ٣٠ نوفمبر</span><h2 class="ttl sm a">جدول الليلة: من المهارة إلى الخطة</h2>
-  <div class="sched">
-    <div class="it a fr"><span class="tm">٦:٠٠ – ٦:٢٠</span><i class="ic" data-i="users"></i><span>تعارف واختيار مهارة من مجال الخبرة</span><span class="pill">نشاط</span></div>
-    <div class="it a fr"><span class="tm">٦:٢٠ – ٦:٥٠</span><i class="ic" data-i="brain"></i><span>تعلّم الكبار وتحديد الجمهور واحتياجه</span><span class="pill gr">المحوران ١ و٢</span></div>
-    <div class="it a fr"><span class="tm">٦:٥٠ – ٧:٢٠</span><i class="ic" data-i="target"></i><span>كتابة هدف قابل للقياس ومراجعته مع زميل</span><span class="pill gr">المحور ٣</span></div>
-    <div class="it br a fr"><span class="tm">٧:٢٠ – ٧:٣٠</span><i class="ic" data-i="coffee"></i><span>استراحة</span><span></span></div>
-    <div class="it a fr"><span class="tm">٧:٣٠ – ٨:٠٥</span><i class="ic" data-i="layers"></i><span>بناء جلسة تدريبية وتوزيع دقائقها العشرين</span><span class="pill gr">المحور ٤</span></div>
-    <div class="it a fr"><span class="tm">٨:٠٥ – ٨:٣٥</span><i class="ic" data-i="puzzle"></i><span>تصميم نشاط وإعداد مهمة للتحقق من التعلّم</span><span class="pill">نشاط</span></div>
-    <div class="it a fr"><span class="tm">٨:٣٥ – ٩:٠٠</span><i class="ic" data-i="flag"></i><span>مراجعة الخطة واختيار جزء للتقديم غداً</span><span class="pill">نشاط</span></div>
+<!-- ٥ خريطة التسعين دقيقة -->
+<section class="slide" data-n="خريطة التسعين دقيقة" data-sec="افتتاح" data-t="٧:٣٠">
+  <span class="kick a">الليلة: ثلاث محطات</span><h2 class="ttl a">خريطة التسعين دقيقة</h2>
+  <div data-pick="#mapInfo" style="margin-top:6px">
+    <div class="tbar">
+      <div class="sg sel" style="--m:35;--c:#D97706" data-c="#D97706" data-h="المحطة ١ — بناء الجلسة وتوزيع دقائقها (٧:٣٠ – ٨:٠٥)" data-p="هيكل الجلسة من أربعة أسئلة، وخريطة العشرين دقيقة، وكيف تفتتح وتشرح وتختم." data-ex="<b>ناتجك:</b> هيكل جلستك بفقراته ودقائقه، في صفحة واحدة."><b>١</b><span>بناء الجلسة</span></div>
+      <div class="sg" style="--m:30;--c:#1E7A46" data-c="#1E7A46" data-h="المحطة ٢ — تصميم النشاط ومهمة التحقق (٨:٠٥ – ٨:٣٥)" data-p="تختار نشاطاً يخدم هدفك، تكتب تعليماته، ثم مهمةً قصيرة تريك أن الهدف تحقق." data-ex="<b>ناتجك:</b> نشاط تدريبي وأداة تقويم قصيرة."><b>٢</b><span>النشاط والتحقق</span></div>
+      <div class="sg" style="--m:25;--c:#083528" data-c="#083528" data-h="المحطة ٣ — مراجعة الخطة واختيار جزء الغد (٨:٣٥ – ٩:٠٠)" data-p="تفحص خطتك مع زميل بنداً بنداً، ثم تختار خمس دقائق منها وتجرّب جملتك الأولى." data-ex="<b>ناتجك:</b> خطة معتمدة، ومقطع جاهز لمنصّة الغد."><b>٣</b><span>المراجعة وجزء الغد</span></div>
+    </div>
+    <div class="ruler"><span>٧:٣٠</span><span>٨:٠٠</span><span>٨:٣٠</span><span>٩:٠٠</span></div>
   </div>
+  <div class="info a" id="mapInfo" style="margin-top:20px"></div>
+  <p class="a mut" style="margin-top:auto;font-size:18px;text-align:center">في كل محطة: شرح قصير، ثم تعمل أنت على جلستك. أكثر الوقت لقلمك، لا لصوتي.</p>
 </section>
 
-<!-- ٧ نشاط ١ -->
-<section class="slide act" data-n="نشاط ١: اختر مهارتك" data-sec="تعارف" data-t="٦:٠٠ – ٦:٢٠">
-  <div class="side"><span class="lb a">نشاط ١</span><div class="timer a" data-min="6" style="--tz:180px"></div><div class="mode a"><i class="ic" data-i="user"></i>فردي ثم ثنائي</div></div>
-  <div class="main">
-    <span class="kick a">من مجال خبرتك</span><h2 class="ttl a">اختر مهارةً واحدة تدرّب عليها</h2>
-    <ol class="stepz"><li class="a">اكتب ثلاث مهارات تتقنها في عملك.</li><li class="a">مرّرها على المصفاة، واشطب ما لا يعبر.</li><li class="a">اختر واحدة، وعرّف بها جارك في ثلاثين ثانية.</li></ol>
-    <div class="sieve a"><b>المصفاة</b><span>أتقنها فعلاً</span><span>يحتاجها غيري</span><span>تُطبَّق داخل القاعة</span><span>تكفيها عشرون دقيقة</span></div>
-    <div class="out a"><i class="ic" data-i="check"></i><span>الناتج: <b>مهارة واحدة محددة</b>، مثل «قياس ضغط الدم يدوياً» لا «التمريض».</span></div>
-  </div>
-</section>
-
-<!-- ٨ فاصل ١ -->
-<section class="slide dark div" data-n="المحور ١: دور المدرّب وتعلّم الكبار" data-t="٦:٢٠ – ٦:٥٠">
+<!-- ٦ فاصل ١ -->
+<section class="slide dark div" data-n="المحطة ١: بناء الجلسة وتوزيع دقائقها" data-t="٧:٣٠ – ٨:٠٥">
   <div class="n a zo">١</div><div class="orb a2"></div>
-  <span class="ax a">المحور الأول</span><h2 class="a">دور المدرّب<br>وتعلّم الكبار</h2><p class="a">اربط الشرح بخبرات المشاركين، وأشركهم بالنقاش والتجربة.</p>
-  <div class="trk a"><i class="n2"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <span class="ax a">المحطة الأولى</span><h2 class="a">بناء الجلسة<br>وتوزيع دقائقها العشرين</h2><p class="a">رتّب الافتتاح والشرح والتطبيق والختام، وأعطِ كل فقرة دقائقها.</p>
+  <div class="trk a"><i class="n2"></i><i></i><i></i></div>
 </section>
 
-<!-- ٩ تعليم × تدريب -->
-<section class="slide" data-n="التعليم والتدريب" data-sec="المحور ١" data-t="٦:٢٠ – ٦:٥٠">
-  <span class="kick a">أيّ القبّعتين تلبس؟</span><h2 class="ttl sm a">المعلّم ينقل معرفة، والمدرّب يغيّر أداءً</h2>
-  <div class="cmp">
-    <div class="col a fr"><h3><i class="ic" data-i="book"></i>التعليم</h3><ul><li><b>الهدف:</b> عام، لحاجة الفرد والمجتمع</li><li><b>المحتوى:</b> واسع ومتنوّع</li><li><b>المدة:</b> طويلة، بالسنوات</li><li><b>الأسلوب:</b> تلقٍّ في الغالب</li><li><b>الثمرة:</b> بعيدة المدى</li></ul></div>
-    <div class="vs a pop"><b>×</b></div>
-    <div class="col hi a fl"><h3><i class="ic" data-i="zap"></i>التدريب</h3><ul><li><b>الهدف:</b> سلوك محدد يحتاجه العمل</li><li><b>المحتوى:</b> على قدر الحاجة</li><li><b>المدة:</b> قصيرة ومركّزة</li><li><b>الأسلوب:</b> أداء ومشاركة</li><li><b>الثمرة:</b> تظهر قريباً في الميدان</li></ul></div>
-  </div>
-  <div class="src">المقارنة عن «قوة التدريب»، ص ٦٢</div>
-</section>
-
-<!-- ١٠ عقل وقلب ويد -->
-<section class="slide" data-n="التدريب يخاطب ثلاثة" data-sec="المحور ١" data-t="٦:٢٠ – ٦:٥٠">
-  <span class="kick a">علمٌ في بنائه، فنٌّ في أدائه</span><h2 class="ttl a">التدريب يخاطب ثلاثة في الإنسان</h2>
-  <div class="row grow" style="align-items:center;gap:40px;margin-top:10px">
-    <div class="ksa a" data-pick="#ksaInfo">
-      <button class="k1 sel" data-c="#D97706" data-h="العقل: المعارف" data-p="ما يحتاج المشارك أن <b>يعرفه</b> حتى يؤدي المهارة. خذ منها القدر اللازم فقط." data-ex="<b>مثال (الإسعافات):</b> يعدّد خطوات الإنعاش بالترتيب."><i class="ic" data-i="brain"></i>العقل<small>معارف</small></button>
-      <button class="k2" data-c="#1E7A46" data-h="اليد: المهارات" data-p="ما يحتاج أن <b>يفعله</b> بيده أمامك. هنا قلب التدريب، وهنا يذهب أكثر الوقت." data-ex="<b>مثال:</b> يؤدي ثلاثين ضغطة صدرية على الدمية بالإيقاع الصحيح."><i class="ic" data-i="hand"></i>اليد<small>مهارات</small></button>
-      <button class="k3" data-c="#B4513E" data-h="القلب: الاتجاهات" data-p="ما يحتاج أن <b>يقتنع به</b> حتى يطبّق بعد خروجه من القاعة." data-ex="<b>مثال:</b> يبادر إلى المساعدة ولا ينتظر غيره."><i class="ic" data-i="heart"></i>القلب<small>اتجاهات</small></button>
-    </div>
-    <div class="info a fl" id="ksaInfo" style="flex:1"></div>
-  </div>
-  <div class="hint">اضغط كل دائرة</div>
-</section>
-
-<!-- ١١ مبادئ تعلّم الكبار -->
-<section class="slide" data-n="كيف يتعلّم الكبار؟" data-sec="المحور ١" data-t="٦:٢٠ – ٦:٥٠">
-  <span class="kick a">الأندراغوجيا: علم تعليم الكبار</span><h2 class="ttl sm a">الراشد لا يفتح عقله إلا لمن يريه المفتاح</h2>
-  <div class="row grow" style="align-items:center;gap:30px">
-    <div class="orbit a zo" data-pick="#adInfo" style="--R2:430px">
-      <div class="ring"></div><div class="core">ستة مفاتيح<br>لعقل الراشد</div>
-      <button class="nd" data-c="#D97706" data-h="١. لماذا قبل ماذا" data-p="الراشد يسأل: ما الذي سأجنيه؟ فإن لم يجد الجواب في الدقيقة الأولى أغلق الباب." data-ex="<b>في قاعتك:</b> افتتح بمشكلة يعيشها، لا بعنوان الدرس."><i class="ic" data-i="question"></i>لماذا؟</button>
-      <button class="nd" data-c="#1E7A46" data-h="٢. الاستقلالية" data-p="يحب أن يوجّه نفسه بنفسه، ويضيق بمن يعامله كتلميذ." data-ex="<b>في قاعتك:</b> أعطه اختياراً: أيّ الحالتين تريدون أن نبدأ بها؟"><i class="ic" data-i="compass"></i>الاستقلال</button>
-      <button class="nd" data-c="#B4513E" data-h="٣. الخبرة" data-p="يدخل القاعة ومعه سنوات من التجربة، وهي أثمن مورد للتعلّم فيها." data-ex="<b>في قاعتك:</b> اسأل قبل أن تشرح: مَن مرّ بموقف كهذا؟"><i class="ic" data-i="layers"></i>الخبرة</button>
-      <button class="nd" data-c="#083528" data-h="٤. الجاهزية" data-p="يتعلّم حين يحتاج، لا حين يحين موعد الدرس." data-ex="<b>في قاعتك:</b> اربط المهارة بمهمة تنتظره هذا الأسبوع."><i class="ic" data-i="clock"></i>الحاجة</button>
-      <button class="nd" data-c="#2E6F8E" data-h="٥. المشكلة لا المادة" data-p="لا يريد منهجاً كاملاً، يريد حلاً لمشكلة أمامه." data-ex="<b>في قاعتك:</b> نظّم الجلسة حول حالة واقعية، لا حول فصول كتاب."><i class="ic" data-i="puzzle"></i>المشكلة</button>
-      <button class="nd" data-c="#E9A94F" data-h="٦. الدافع الداخلي" data-p="تحرّكه القيمة والإتقان والتقدير، أكثر مما تحرّكه الدرجة والشهادة." data-ex="<b>في قاعتك:</b> أشعره بالتقدّم: «قبل ساعة ما كنت تعرف هذا»."><i class="ic" data-i="heart"></i>الدافع</button>
-    </div>
-    <div class="info a fl" id="adInfo" style="flex:1"></div>
-  </div>
-  <div class="src">مبادئ مالكوم نولز لتعلّم الكبار</div>
-</section>
-
-<!-- ١٢ صغار × كبار -->
-<section class="slide" data-n="الصغار والكبار" data-sec="المحور ١" data-t="٦:٢٠ – ٦:٥٠">
-  <span class="kick a">الطفل والمدير الخمسيني</span><h2 class="ttl sm a">لا تدرّب الكبار بأدوات معلّم الصغار</h2>
-  <div class="vsrows">
-    <div class="hd a"><span>الصغار</span><i></i><span>الكبار</span></div>
-    <div class="rw a"><span>تابعة تنتظر التوجيه</span><i>الشخصية</i><span>مستقلة تريد أن تختار</span></div>
-    <div class="rw a"><span>في طور البناء</span><i>الخبرة</i><span>مصدر للمعرفة في القاعة</span></div>
-    <div class="rw a"><span>على المادة</span><i>التركيز</i><span>على المشكلة</span></div>
-    <div class="rw a"><span>خارجي: ثواب وعقاب</span><i>الدافع</i><span>ذاتي: حاجة وقيمة</span></div>
-    <div class="rw a"><span>رسمي وتنافسي</span><i>الجوّ</i><span>ودّي وتعاوني</span></div>
-  </div>
-  <div class="row a" style="justify-content:center;gap:10px;margin-top:auto;align-items:center"><span class="mut" style="font-size:19px">كلمات تُترك عند الباب:</span><span class="pill" style="text-decoration:line-through">انتبهوا</span><span class="pill" style="text-decoration:line-through">غلط</span><span class="pill" style="text-decoration:line-through">لم تفهم</span></div>
-  <div class="src">«قوة التدريب»، ص ٢١ و١٧٥</div>
-</section>
-
-<!-- ١٣ قاعدة ٢٠/٤٠/٨٠ -->
-<section class="slide dark" data-n="قاعدة ٢٠ / ٤٠ / ٨٠" data-sec="المحور ١" data-t="٦:٢٠ – ٦:٥٠">
-  <div class="glow" style="top:-240px;left:200px"></div>
-  <span class="kick a">من ممارسات جين فيلا التسع</span><h2 class="ttl a">كلما زادت مشاركتهم، بقي الأثر</h2>
-  <div class="rings">
-    <div class="rgx a pop" style="--p:20;--c:#A9BFB4"><div><b data-count="20" data-suf="٪">٢٠٪</b></div><h3>مما نسمع</h3><p><i class="ic" data-i="ear"></i></p></div>
-    <div class="rgx a pop" style="--p:40;--c:#E9A94F"><div><b data-count="40" data-suf="٪">٤٠٪</b></div><h3>مما نسمع ونرى</h3><p><i class="ic" data-i="ear"></i><i class="ic" data-i="eye"></i></p></div>
-    <div class="rgx a pop" style="--p:80;--c:#D97706"><div><b data-count="80" data-suf="٪">٨٠٪</b></div><h3>مما نسمع ونرى ونطبّق</h3><p><i class="ic" data-i="ear"></i><i class="ic" data-i="eye"></i><i class="ic" data-i="hand"></i></p></div>
-  </div>
-  <p class="a" style="text-align:center;color:#A9BFB4;font-size:19px;margin-top:auto">قاعدة إرشادية للمصمّم، لا قياس مخبري: اجعل لكل فكرة شيئاً يُرى وشيئاً يُفعل.</p>
-  <div class="src">«قوة التدريب»، ص ١٧</div>
-</section>
-
-<!-- ١٤ قوانين بايك -->
-<section class="slide" data-n="قوانين بايك الخمسة" data-sec="المحور ١" data-t="٦:٢٠ – ٦:٥٠">
-  <span class="kick a">بوب بايك: التدريب الإبداعي</span><h2 class="ttl sm a">خمسة قوانين، اقلب كل بطاقة لتطبيقها</h2>
-  <div class="grid g5 grow">
-    <div class="flip a"><div class="in"><div class="fc fr"><span class="num">١</span><h3>الكبار أطفال بأجسام كبيرة</h3><small>يحبّون اللعب والتجربة</small></div><div class="fc bk"><b>في جلستك</b>أدخل الحركة واللعب، ولو بطاقة تُرفع أو ورقة تُطوى.</div></div></div>
-    <div class="flip a" style="--c:var(--g2)"><div class="in"><div class="fc fr"><span class="num">٢</span><h3>الناس لا يجادلون ما قالوه بأنفسهم</h3><small>الفكرة النابعة منهم أرسخ</small></div><div class="fc bk"><b>في جلستك</b>لا تُملِ الخلاصة. اطرح سؤالاً يقودهم إليها ودعهم ينطقونها.</div></div></div>
-    <div class="flip a" style="--c:var(--brick)"><div class="in"><div class="fc fr"><span class="num">٣</span><h3>لا تعلّم قبل أن يتغيّر السلوك</h3><small>المعرفة وحدها لا تكفي</small></div><div class="fc bk"><b>في جلستك</b>لا تختم قبل أن ترى كل مشارك يؤدي المهارة مرة واحدة على الأقل.</div></div></div>
-    <div class="flip a" style="--c:#2E6F8E"><div class="in"><div class="fc fr"><span class="num">٤</span><h3>التعلّم على قدر المتعة</h3><small>المرح وقود الانتباه</small></div><div class="fc bk"><b>في جلستك</b>قصة، طرفة، تحدٍّ صغير. المتعة وسيلة، لا استراحة من الدرس.</div></div></div>
-    <div class="flip a" style="--c:var(--green)"><div class="in"><div class="fc fr"><span class="num">٥</span><h3>أن يملكها أبوه ليس كأن يملكها هو</h3><small>المهارة لا تُورَّث بالشرح</small></div><div class="fc bk"><b>في جلستك</b>إتقانك أنت لا يعنيهم. المقياس: هل يستطيع المشارك أن يعلّمها غيره؟</div></div></div>
-  </div>
-  <div class="src">«قوة التدريب»، ص ١٩ – ٢٠</div>
-</section>
-
-<!-- ١٥ اختبار الأنماط -->
-<section class="slide" data-n="نشاط حي: اختبار الأنماط" data-sec="المحور ١" data-t="٦:٢٠ – ٦:٥٠">
-  <div class="row grow" style="align-items:center;gap:50px">
-    <div class="qrcol a zo"><div class="qr" data-href="anmat.html" data-cap="اختبار الأنماط: تسعة أسئلة" style="--q:260px"></div><div class="qrcap">تسعة أسئلة في دقيقتين</div>
-      <a class="btn" data-ses href="results.html" target="_blank" style="margin-top:14px;text-decoration:none">افتح النتائج الحية</a></div>
-    <div style="flex:1">
-      <span class="kick a">جرّبها على نفسك</span><h2 class="ttl a">بأيّ قناةٍ تدخل المعلومة إليك؟</h2>
-      <div class="grid g3" style="margin-top:14px">
-        <div class="card t a"><div class="ic" data-i="eye"></div><h3>بصري</h3><p>الصورة والمخطط واللون</p></div>
-        <div class="card t a" style="--c:var(--g2)"><div class="ic" data-i="ear"></div><h3>سمعي</h3><p>الشرح والقصة والنقاش</p></div>
-        <div class="card t a" style="--c:var(--brick)"><div class="ic" data-i="hand"></div><h3>حسّي</h3><p>التجربة والحركة</p></div>
-      </div>
-      <div class="out a" style="margin-top:22px"><i class="ic" data-i="bulb"></i><span><b>الخلاصة للمدرّب:</b> هذه ميول لا قوالب، ومطابقة الشرح لنمط كل فرد لا يسندها البحث. الذي ينفع الجميع: <b>أرِهم، وأسمعهم، ودعهم يجرّبون.</b></span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ١٦ فاصل ٢ -->
-<section class="slide dark div" data-n="المحور ٢: تحليل الاحتياج التدريبي" data-t="٦:٢٠ – ٦:٥٠">
-  <div class="n a zo">٢</div><div class="orb a2"></div>
-  <span class="ax a">المحور الثاني</span><h2 class="a">تحليل الاحتياج<br>التدريبي</h2><p class="a">حدّد الجمهور ومستواه والمهارة التي يحتاج إليها.</p>
-  <div class="trk a"><i class="d"></i><i class="n2"></i><i></i><i></i><i></i><i></i><i></i></div>
-</section>
-
-<!-- ١٧ الفجوة -->
-<section class="slide" data-n="الاحتياج فجوة والتدريب جسر" data-sec="المحور ٢" data-t="٦:٢٠ – ٦:٥٠">
-  <span class="kick a">الفحص قبل الوصفة</span><h2 class="ttl a">الاحتياج فجوة، والتدريب جسرها</h2>
-  <div class="gap a">
-    <svg viewBox="0 0 1140 330">
-      <path class="cl" d="M0 330V150h300l-30 180z"/><path class="cl" d="M1140 330V110H840l30 220z" style="fill:var(--green)"/>
-      <path class="wv" d="M270 300q35-22 70 0t70 0 70 0 70 0 70 0 70 0 70 0 70 0 40 0"/>
-      <g data-s="1"><path class="br" pathLength="1" d="M300 150C480 60 660 30 840 110"/><path class="br2" pathLength="1" d="M300 150H840" style="display:none"/>
-        <g class="pl"><rect x="430" y="64" width="280" height="50" rx="25"/><text x="570" y="98">التدريب</text></g></g>
-      <text class="t1" x="150" y="210">ما هو كائن</text><text class="t2" x="150" y="244">الأداء الحالي</text>
-      <text class="t1" x="990" y="180" style="fill:#fff">ما يجب أن يكون</text><text class="t2" x="990" y="214" style="fill:#C4D4CB">الأداء المطلوب</text>
-      <text class="t3" x="570" y="200">الفجوة</text>
-    </svg>
-  </div>
-  <div class="row" style="justify-content:center;gap:14px;margin-top:auto" data-s="2">
-    <span class="pill">فجوة معرفة: لا يعرف</span><span class="pill gr">فجوة مهارة: لا يستطيع</span><span class="pill" style="background:#F3DDD7;color:#7E3325;border-color:#E2B9AE">فجوة اتجاه: لا يريد</span>
-    <span class="pill dk">لا تدريب حيث لا احتياج</span>
-  </div>
-  <div class="src">«قوة التدريب»، ص ٩١ – ٩٣</div>
-</section>
-
-<!-- ١٨ المفاتيح الستة -->
-<section class="slide" data-n="المفاتيح الستة لتحليل الاحتياج" data-sec="المحور ٢" data-t="٦:٢٠ – ٦:٥٠">
-  <span class="kick a">قبل أن تكتب شريحة واحدة</span><h2 class="ttl sm a">ستة أسئلة تكشف جمهورك</h2>
-  <div class="row grow" style="gap:26px;margin-top:16px">
-    <div class="keys a" data-pick="#keyInfo">
-      <button data-c="#D97706" data-h="ماذا يحتاجون؟" data-p="المهارة بالتحديد، لا الموضوع العام. ما الذي ينبغي أن يفعلوه ولا يفعلونه الآن؟" data-ex="<b>لجلستك:</b> «يحتاجون إلى قراءة قائمة الدخل» لا «المحاسبة»."><i class="ic" data-i="target"></i>ماذا؟</button>
-      <button data-c="#1E7A46" data-h="لماذا يحتاجونها؟" data-p="ما المشكلة التي تحلّها لهم؟ من هنا يولد افتتاحك." data-ex="<b>لجلستك:</b> «لأنهم يوقّعون على أرقام لا يفهمونها»."><i class="ic" data-i="question"></i>لماذا؟</button>
-      <button data-c="#B4513E" data-h="مَن هم؟" data-p="وظائفهم، خبرتهم، مستواهم الحالي، وما يعرفونه مسبقاً عن الموضوع." data-ex="<b>لجلستك:</b> مبتدئون أم ممارسون؟ جاؤوا راغبين أم مُلزَمين؟"><i class="ic" data-i="users"></i>مَن؟</button>
-      <button data-c="#083528" data-h="أين سيطبّقون؟" data-p="بيئة العمل الحقيقية تحدد أمثلتك وأدواتك." data-ex="<b>لجلستك:</b> مكتب، ميدان، عيادة؟ بأيّ أدوات؟"><i class="ic" data-i="map"></i>أين؟</button>
-      <button data-c="#2E6F8E" data-h="متى يحتاجونها؟" data-p="العاجل يُقدَّم، والمؤجَّل يُختصر. والراشد يتعلّم ما سيستعمله قريباً." data-ex="<b>لجلستك:</b> هل سيستعملها غداً أم بعد شهر؟"><i class="ic" data-i="clock"></i>متى؟</button>
-      <button data-c="#E9A94F" data-h="كم؟" data-p="كم عددهم، وكم من الوقت معك، وكم من العمق يكفي." data-ex="<b>لجلستك:</b> عشرون دقيقة تكفي مهارة واحدة، لا ثلاثاً."><i class="ic" data-i="hash"></i>كم؟</button>
-    </div>
-    <div style="flex:1;display:flex;flex-direction:column;gap:14px">
-      <div class="info a fl" id="keyInfo" style="flex:1"></div>
-      <div class="a row" style="gap:8px;flex-wrap:wrap;align-items:center"><span class="mut" style="font-size:18px">أدواتك:</span><span class="pill gr">مقابلة</span><span class="pill gr">ملاحظة</span><span class="pill gr">استبانة</span><span class="pill gr">تقارير الأداء</span><span class="pill gr">سؤال قبلي</span></div>
-    </div>
-  </div>
-  <div class="src">«قوة التدريب»، ص ١٠٠ – ١٠٦</div>
-</section>
-
-<!-- ١٩ نشاط ٢ -->
-<section class="slide act" data-n="نشاط ٢: بطاقة الجمهور" data-sec="المحور ٢" data-t="٦:٢٠ – ٦:٥٠">
-  <div class="side"><span class="lb a">نشاط ٢</span><div class="timer a" data-min="5" style="--tz:180px"></div><div class="mode a"><i class="ic" data-i="user"></i>فردي</div></div>
-  <div class="main">
-    <span class="kick a">لمن ستدرّب؟</span><h2 class="ttl a">ارسم بطاقة جمهورك</h2>
-    <div class="canvas">
-      <div class="a pop"><i class="ic" data-i="users"></i><b>مَن هم؟</b><span>الوظيفة، العدد، الخبرة</span></div>
-      <div class="a pop" style="--c:var(--g2)"><i class="ic" data-i="book"></i><b>ماذا يعرفون الآن؟</b><span>نقطة البداية</span></div>
-      <div class="a pop" style="--c:var(--brick)"><i class="ic" data-i="hand"></i><b>ماذا يحتاجون أن يفعلوا؟</b><span>نقطة الوصول</span></div>
-      <div class="a pop" style="--c:var(--green)"><i class="ic" data-i="alert"></i><b>ما الذي قد يمنعهم؟</b><span>خوف، وقت، قناعة</span></div>
-    </div>
-    <div class="out a"><i class="ic" data-i="check"></i><span>الناتج: <b>أربعة أسطر</b> تلصقها أعلى خطتك، وتعود إليها عند كل قرار.</span></div>
-  </div>
-</section>
-
-<!-- ٢٠ فاصل ٣ -->
-<section class="slide dark div" data-n="المحور ٣: الأهداف التدريبية" data-t="٦:٥٠ – ٧:٢٠">
-  <div class="n a zo">٣</div><div class="orb a2"></div>
-  <span class="ax a">المحور الثالث</span><h2 class="a">الأهداف التدريبية</h2><p class="a">صُغ هدفاً قابلاً للقياس، وحدّد طريقة قياسه.</p>
-  <div class="trk a"><i class="d"></i><i class="d"></i><i class="n2"></i><i></i><i></i><i></i><i></i></div>
-</section>
-
-<!-- ٢١ تشريح الهدف -->
-<section class="slide" data-n="تشريح الهدف: عناصر ميجر" data-sec="المحور ٣" data-t="٦:٥٠ – ٧:٢٠">
-  <span class="kick a">الهدف الذي لا يُرى ولا يُقاس أمنية</span><h2 class="ttl a">تشريح هدفٍ سليم</h2>
-  <div class="anat a" id="anat">
-    <span class="sg" data-k="p">أن <b>يصوغ</b> المتدرّب <b>ثلاثة أهداف سلوكية</b> لوحدة تدريبية</span>، <span class="sg" data-k="c">مستوفيةً عناصر ميجر</span>، <span class="sg" data-k="z">خلال عشرين دقيقة</span>.
-  </div>
-  <div class="grid g3">
-    <button class="card t abtn a" data-k="p"><div class="ic" data-i="hand"></div><h3>الأداء</h3><p>ماذا سيفعل؟ فعلٌ يُرى، وناتج واحد.</p></button>
-    <button class="card t abtn a" data-k="c" style="--c:var(--g2)"><div class="ic" data-i="scale"></div><h3>المعيار</h3><p>بأيّ إتقان؟ عدد، دقة، زمن، جودة.</p></button>
-    <button class="card t abtn a" data-k="z" style="--c:var(--brick)"><div class="ic" data-i="clock"></div><h3>الظرف</h3><p>في أيّ حال؟ بأدوات، بلا مساعدة، خلال…</p></button>
-  </div>
-  <div class="row a" style="margin-top:auto;justify-content:center"><span class="pill dk" style="font-size:20px">الصيغة: أنْ + فعل يُرى + المتدرّب + المحتوى + المعيار + الظرف</span></div>
-  <div class="src">روبرت ميجر، عن «قوة التدريب» ص ٢٧٩ – ٢٨٠</div>
-</section>
-
-<!-- ٢٢ سلّم بلوم -->
-<section class="slide" data-n="سلّم بلوم" data-sec="المحور ٣" data-t="٦:٥٠ – ٧:٢٠">
-  <span class="kick a">إلى أيّ درجة تصعد بهم؟</span><h2 class="ttl sm a">سلّم بلوم: اختر الدرجة ثم اختر الفعل</h2>
-  <div class="stairs" style="padding-top:34px">
-    <div class="st" style="--c:#A1907A"><b>يتذكّر</b><span>يعدّد، يسمّي، يذكر</span></div>
-    <div class="st" style="--c:#2E6F8E"><b>يفهم</b><span>يشرح، يلخّص، يمثّل</span></div>
-    <div class="st" style="--c:#D97706"><i>هنا جلستك</i><b>يطبّق</b><span>يؤدي، يحسب، يستعمل</span></div>
-    <div class="st" style="--c:#1E7A46"><b>يحلّل</b><span>يقارن، يصنّف، يميّز</span></div>
-    <div class="st" style="--c:#B4513E"><b>يقيّم</b><span>ينقد، يحكم، يبرّر</span></div>
-    <div class="st" style="--c:#083528"><b>يبتكر</b><span>يصمّم، يصوغ، يؤلّف</span></div>
-  </div>
-  <div class="src">تصنيف بلوم المعرفي بمراجعة أندرسون وكراثول ٢٠٠١</div>
-</section>
-
-<!-- ٢٣ أفعال -->
-<section class="slide" data-n="أفعال تُرى وأفعال ضبابية" data-sec="المحور ٣" data-t="٦:٥٠ – ٧:٢٠">
-  <span class="kick a">اختبار الكاميرا</span><h2 class="ttl sm a">لو صوّرتُ المشارك، هل أراه يفعلها؟</h2>
-  <div class="grid g2 grow">
-    <div class="card a fr verbs x"><h3><i class="ic" data-i="moon"></i>أفعال ضبابية لا تُصوَّر</h3><div><span>يعرف</span><span>يفهم</span><span>يدرك</span><span>يلمّ بـ</span><span>يستوعب</span><span>يتذوّق</span><span>يطّلع على</span><span>يكتسب</span></div><p>تحدث داخل الرأس، فلا تستطيع أن تقيسها.</p></div>
-    <div class="card w a fl verbs"><h3><i class="ic" data-i="eye"></i>أفعال تُرى وتُقاس</h3><div><span>يعدّد</span><span>يقارن</span><span>يصنّف</span><span>يحسب</span><span>يرسم</span><span>يصوغ</span><span>يؤدّي</span><span>يشغّل</span><span>يميّز</span><span>يركّب</span></div><p>تظهر في ورقة أو على يد، فتستطيع أن تحكم عليها.</p></div>
-  </div>
-</section>
-
-<!-- ٢٤ أصلح الهدف -->
-<section class="slide" data-n="لعبة: أصلِح الهدف" data-sec="المحور ٣" data-t="٦:٥٠ – ٧:٢٠">
-  <span class="kick a">ما الخلل؟ ثم اقلب البطاقة</span><h2 class="ttl sm a">أصلِح الهدف</h2>
-  <div class="grid g3 grow">
-    <div class="flip fix a" style="--c:var(--g2)"><div class="in"><div class="fc fr"><span class="pill" style="background:#F3DDD7;color:#7E3325;border-color:#E2B9AE">قبل</span><h3>«أن يفهم المشارك الإسعافات الأولية»</h3><small>ما الخلل؟</small></div><div class="fc bk"><b>فعل ضبابي وموضوع واسع</b>أن يؤدي المشارك ثلاثين ضغطة صدرية على الدمية بالعمق والإيقاع الصحيحين.</div></div></div>
-    <div class="flip fix a" style="--c:var(--g2)"><div class="in"><div class="fc fr"><span class="pill" style="background:#F3DDD7;color:#7E3325;border-color:#E2B9AE">قبل</span><h3>«شرح أنواع الخطوط العربية للمشاركين»</h3><small>ما الخلل؟</small></div><div class="fc bk"><b>يصف عمل المدرّب لا ناتج المتعلّم</b>أن يميّز المشارك بين النسخ والرقعة في خمس لوحات من ستّ.</div></div></div>
-    <div class="flip fix a" style="--c:var(--g2)"><div class="in"><div class="fc fr"><span class="pill" style="background:#F3DDD7;color:#7E3325;border-color:#E2B9AE">قبل</span><h3>«أن يعرف المشارك الإكسل ويحبّه ويستعمل الدوالّ»</h3><small>ما الخلل؟</small></div><div class="fc bk"><b>ثلاثة نواتج في عبارة واحدة</b>أن يحسب المشارك مجموع عمود بدالة SUM دون مساعدة.</div></div></div>
-  </div>
-  <div class="src">أخطاء الصياغة عند جرونلند، «قوة التدريب» ص ٢٨١</div>
-</section>
-
-<!-- ٢٥ نشاط ٣ حي -->
-<section class="slide act" data-n="نشاط ٣ حي: جدار الأهداف" data-sec="المحور ٣" data-t="٦:٥٠ – ٧:٢٠">
-  <div class="side"><span class="lb a">نشاط ٣</span><div class="qr a" data-a="hadaf" data-cap="اكتب هدف جلستك" style="--q:170px"></div><b class="a" style="font-size:19px">اكتب هدفك من تلفونك</b><div class="timer a" data-min="8" style="--tz:120px"></div><div class="mode a"><i class="ic" data-i="users"></i>فردي ثم مع زميل</div></div>
-  <div class="main" style="padding-top:78px">
-    <div class="row" style="justify-content:space-between;align-items:flex-end"><h2 class="ttl sm a">جدار الأهداف</h2><div class="cnt a" style="color:var(--orange)"><span class="dotl"></span><b data-live="count" data-a="hadaf" style="font-size:34px">٠</b><span class="mut">هدف</span></div></div>
-    <div class="wall a" style="--cols:2;margin-top:10px" data-live="wall" data-a="hadaf" data-k="h" data-sub="d"></div>
-    <div class="row a" style="gap:8px;margin-top:12px;flex-wrap:wrap"><span class="mut" style="font-size:17px">راجع مع زميلك:</span><span class="pill gr">فعل يُرى؟</span><span class="pill gr">ناتج واحد؟</span><span class="pill gr">معيار؟</span><span class="pill gr">ظرف؟</span><span class="pill gr">يناسب عشرين دقيقة؟</span></div>
-  </div>
-</section>
-
-<!-- ٢٦ استراحة -->
-<section class="slide dark c brk" data-n="استراحة" data-t="٧:٢٠ – ٧:٣٠">
-  <div class="orb a1"></div><div class="orb a2"></div>
-  <i class="ic cup a" data-i="coffee"></i><h2 class="ttl xl a" style="margin-top:8px">استراحة</h2>
-  <div class="timer a" data-min="10" data-label="نعود عند ٧:٣٠" style="--tz:190px;margin-top:14px"></div>
-  <p class="a" style="margin-top:22px;font-size:23px;color:#C4D4CB;max-width:700px">فكّر وأنت تشرب قهوتك: <b style="color:var(--gold)">الوقت في القاعة مجموع أعمار الحاضرين.</b></p>
-</section>
-
-<!-- ٢٧ فاصل ٤ -->
-<section class="slide dark div" data-n="المحور ٤: تصميم الجلسة ومادتها" data-t="٧:٣٠ – ٨:٠٥">
-  <div class="n a zo">٤</div><div class="orb a2"></div>
-  <span class="ax a">المحور الرابع</span><h2 class="a">تصميم الجلسة<br>ومادتها</h2><p class="a">رتّب الافتتاح والشرح والتطبيق والختام، ووزّع الوقت.</p>
-  <div class="trk a"><i class="d"></i><i class="d"></i><i class="d"></i><i class="n2"></i><i></i><i></i><i></i></div>
-</section>
-
-<!-- ٢٨ 4MAT -->
-<section class="slide" data-n="نموذج 4MAT: أربعة أسئلة" data-sec="المحور ٤" data-t="٧:٣٠ – ٨:٠٥">
+<!-- ٧ 4MAT -->
+<section class="slide" data-n="نموذج 4MAT: أربعة أسئلة" data-sec="المحطة ١" data-t="٧:٣٠ – ٨:٠٥">
   <span class="kick a">هيكل جاهز من برنيس مكارثي</span><h2 class="ttl sm a">كل جلسة تجيب عن أربعة أسئلة بالترتيب</h2>
   <div class="row grow" style="align-items:center;gap:36px">
     <div class="mat a zo" data-pick="#matInfo">
@@ -382,8 +132,8 @@
   <div class="src">«قوة التدريب»، ص ٢٢٤ – ٢٢٦</div>
 </section>
 
-<!-- ٢٩ العشرون دقيقة -->
-<section class="slide" data-n="توزيع الدقائق العشرين" data-sec="المحور ٤" data-t="٧:٣٠ – ٨:٠٥">
+<!-- ٨ العشرون دقيقة -->
+<section class="slide" data-n="توزيع الدقائق العشرين" data-sec="المحطة ١" data-t="٧:٣٠ – ٨:٠٥">
   <span class="kick a">وزّع الدقائق قبل أن تدخل القاعة</span><h2 class="ttl a">خريطة العشرين دقيقة</h2>
   <div data-pick="#tbInfo">
     <div class="tbar">
@@ -399,8 +149,8 @@
   <p class="a mut" style="margin-top:auto;font-size:17.5px;text-align:center">توزيع مقترح لا قانون. القاعدة الثابتة: قدّر الزمن بالدقيقة، واجمع الأزمنة قبل أن تعتمد الخطة.</p>
 </section>
 
-<!-- ٣٠ الخطافات -->
-<section class="slide" data-n="الافتتاح: خمسة خطافات" data-sec="المحور ٤" data-t="٧:٣٠ – ٨:٠٥">
+<!-- ٩ الخطافات -->
+<section class="slide" data-n="الافتتاح: خمسة خطافات" data-sec="المحطة ١" data-t="٧:٣٠ – ٨:٠٥">
   <span class="kick a">الدقيقة الأولى تشتري الباقي</span><h2 class="ttl sm a">خمسة خطافات للافتتاح</h2>
   <div class="grid g5 grow">
     <div class="flip a"><div class="in"><div class="fc fr"><i class="ic" data-i="question"></i><h3>سؤال</h3><small>يوقظ الفضول</small></div><div class="fc bk"><b>مثال</b>«كم عميلاً خسرتم لأنه شعر أن أحداً لم يسمعه؟»</div></div></div>
@@ -412,8 +162,8 @@
   <div class="row a" style="justify-content:center;gap:10px;margin-top:14px"><span class="pill dk">ثم أعلن الهدف والنظام، وابدأ في موعدك</span></div>
 </section>
 
-<!-- ٣١ اشرح أرِ طبّق وجّه -->
-<section class="slide" data-n="الشرح: اشرح، أرِهم، طبّقوا، وجّه" data-sec="المحور ٤" data-t="٧:٣٠ – ٨:٠٥">
+<!-- ١٠ اشرح أرِ طبّق وجّه -->
+<section class="slide" data-n="الشرح: اشرح، أرِهم، طبّقوا، وجّه" data-sec="المحطة ١" data-t="٧:٣٠ – ٨:٠٥">
   <span class="kick a">تقنية EDPD لنقل المهارة</span><h2 class="ttl sm a">من لسانك إلى أيديهم في أربع حركات</h2>
   <div class="flow">
     <div class="a pop"><i class="ic" data-i="mic"></i><b>اشرح</b><span>الفكرة في جملتين، ولماذا تهمّهم</span><em>Explain</em></div>
@@ -425,8 +175,8 @@
   <div class="src">«قوة التدريب»، ص ٢٩٣ – ٢٩٤</div>
 </section>
 
-<!-- ٣٢ الختام -->
-<section class="slide" data-n="الختام ومنحنى التذكّر" data-sec="المحور ٤" data-t="٧:٣٠ – ٨:٠٥">
+<!-- ١١ الختام -->
+<section class="slide" data-n="الختام ومنحنى التذكّر" data-sec="المحطة ١" data-t="٧:٣٠ – ٨:٠٥">
   <span class="kick a">ابدأ بقوة واختم بقوة</span><h2 class="ttl sm a">الناس يحفظون البداية والنهاية</h2>
   <div class="row grow" style="gap:30px;align-items:center">
     <div class="curve a" style="flex:1.25">
@@ -443,9 +193,20 @@
   <div class="src">أثر الحداثة وقاعدة «الذروة والنهاية»، «قوة التدريب» ص ١٨٢</div>
 </section>
 
-<!-- ٣٣ نشاط ٤ -->
-<section class="slide act" data-n="نشاط ٤: ابنِ جلستك" data-sec="المحور ٤" data-t="٧:٣٠ – ٨:٠٥">
-  <div class="side"><span class="lb a">نشاط ٤</span><div class="timer a" data-min="15" style="--tz:150px"></div><div class="qr a" data-href="khitta.html" data-cap="خطة الجلسة في صفحة واحدة" style="--q:130px"></div><b class="a" style="font-size:17px">نموذج الخطة على تلفونك</b></div>
+<!-- ١٢ ماذا أحذف -->
+<section class="slide" data-n="غربال المحتوى" data-sec="المحطة ١" data-t="٧:٣٠ – ٨:٠٥">
+  <span class="kick a">عشرون دقيقة لا تتّسع لكل ما تعرف</span><h2 class="ttl sm a">غربال المحتوى: ماذا يبقى وماذا يُحذف؟</h2>
+  <div class="tiers">
+    <div class="a fr" style="--c:#1E7A46;--w:100%"><h3>لا بدّ منه</h3><p>ما لا يتحقق الهدف بدونه. هذه <b>نقاطك الحاكمة</b>، تبقى مهما ضاق الوقت.</p><span class="pill gr">يبقى دائماً</span></div>
+    <div class="a fr" style="--c:#D97706;--w:90%"><h3>يحسُن ذكره</h3><p>يقوّي الفهم: مثال ثانٍ، قصة، تفصيل. يُختصر عند الحاجة.</p><span class="pill">يُختصر</span></div>
+    <div class="a fr" style="--c:#A1907A;--w:80%"><h3>زيادة جميلة</h3><p>صحيح وممتع، لكنه لا يخدم هدف الليلة. مكانه ورقة توزَّع.</p><span class="pill" style="text-decoration:line-through">يُحذف</span></div>
+  </div>
+  <div class="row a" style="justify-content:center;margin-top:16px"><span class="pill dk" style="font-size:20px">إذا ضاق الوقت فاحذف من الشرح، لا من التطبيق</span></div>
+</section>
+
+<!-- ١٣ نشاط ١ -->
+<section class="slide act" data-n="نشاط ١: ابنِ جلستك" data-sec="المحطة ١" data-t="٧:٣٠ – ٨:٠٥">
+  <div class="side"><span class="lb a">نشاط ١</span><div class="timer a" data-min="13" style="--tz:150px"></div><div class="qr a" data-href="khitta.html" data-cap="خطة الجلسة في صفحة واحدة" style="--q:130px"></div><b class="a" style="font-size:17px">نموذج الخطة على تلفونك</b></div>
   <div class="main">
     <span class="kick a">خطة الجلسة في صفحة واحدة</span><h2 class="ttl a">ابنِ جلستك ووزّع دقائقها</h2>
     <ol class="stepz"><li class="a">انسخ هدفك وبطاقة جمهورك إلى أعلى الصفحة.</li><li class="a">اختر خطّافاً للافتتاح واكتب جملته الأولى كما ستقولها.</li><li class="a">حدّد أفكارك الثلاث والنموذج الذي ستعرضه.</li><li class="a">اكتب أمام كل فقرة دقائقها، واجمعها: عشرون بالضبط.</li></ol>
@@ -453,8 +214,15 @@
   </div>
 </section>
 
-<!-- ٣٤ أنواع الأنشطة -->
-<section class="slide" data-n="صندوق الأنشطة" data-sec="تصميم النشاط" data-t="٨:٠٥ – ٨:٣٥">
+<!-- ١٤ فاصل ٢ -->
+<section class="slide dark div" data-n="المحطة ٢: تصميم النشاط ومهمة التحقق" data-t="٨:٠٥ – ٨:٣٥">
+  <div class="n a zo">٢</div><div class="orb a2"></div>
+  <span class="ax a">المحطة الثانية</span><h2 class="a">تصميم النشاط<br>ومهمة التحقق من التعلّم</h2><p class="a">الدقائق التسع الأهم في جلستك: ماذا سيفعلون، وكيف تعرف أنهم تعلّموا؟</p>
+  <div class="trk a"><i class="d"></i><i class="n2"></i><i></i></div>
+</section>
+
+<!-- ١٥ صندوق الأنشطة -->
+<section class="slide" data-n="صندوق الأنشطة" data-sec="المحطة ٢" data-t="٨:٠٥ – ٨:٣٥">
   <span class="kick a">النشاط يخدم الهدف، لا يملأ الوقت</span><h2 class="ttl sm a">صندوق الأنشطة: اختر ما يناسب هدفك</h2>
   <div class="row grow" style="gap:26px;margin-top:16px">
     <div class="keys a" data-pick="#actInfo">
@@ -470,8 +238,8 @@
   <div class="src">«قوة التدريب»، ص ١١٣ – ١٤١</div>
 </section>
 
-<!-- ٣٥ مثلث الاتساق -->
-<section class="slide" data-n="تعليمات النشاط ومثلث الاتساق" data-sec="تصميم النشاط" data-t="٨:٠٥ – ٨:٣٥">
+<!-- ١٦ مثلث الاتساق -->
+<section class="slide" data-n="تعليمات النشاط ومثلث الاتساق" data-sec="المحطة ٢" data-t="٨:٠٥ – ٨:٣٥">
   <span class="kick a">سرّ النشاط الناجح</span><h2 class="ttl sm a">أربع كلمات في التعليمات، وثلاثة أضلاع في التصميم</h2>
   <div class="row grow" style="gap:40px;align-items:center">
     <div style="flex:1;display:grid;gap:11px">
@@ -490,8 +258,8 @@
   </div>
 </section>
 
-<!-- ٣٦ التحقق -->
-<section class="slide dark" data-n="التحقق من التعلّم" data-sec="تصميم النشاط" data-t="٨:٠٥ – ٨:٣٥">
+<!-- ١٧ التحقق -->
+<section class="slide dark" data-n="التحقق من التعلّم" data-sec="المحطة ٢" data-t="٨:٠٥ – ٨:٣٥">
   <div class="glow" style="top:-260px;right:-140px"></div>
   <span class="kick a">كيف تعرف أنهم تعلّموا؟</span>
   <p class="big a" style="font-size:40px">لا تسأل: <span style="text-decoration:line-through;color:#E58A76">هل فهمتم؟</span><br>اسأل: <em style="color:var(--gold)">ماذا فهمتم؟</em></p>
@@ -504,21 +272,41 @@
   <div class="src">«قوة التدريب»، ص ١٥٥</div>
 </section>
 
-<!-- ٣٧ نشاط ٥ -->
-<section class="slide act" data-n="نشاط ٥: صمّم نشاطك ومهمة التحقق" data-sec="تصميم النشاط" data-t="٨:٠٥ – ٨:٣٥">
-  <div class="side"><span class="lb a">نشاط ٥</span><div class="timer a" data-min="12" style="--tz:180px"></div><div class="mode a"><i class="ic" data-i="user"></i>فردي ثم عرض على الجار</div></div>
+<!-- ١٨ نشاط ٢ -->
+<section class="slide act" data-n="نشاط ٢: صمّم نشاطك ومهمة التحقق" data-sec="المحطة ٢" data-t="٨:٠٥ – ٨:٣٥">
+  <div class="side"><span class="lb a">نشاط ٢</span><div class="timer a" data-min="10" style="--tz:150px"></div><div class="qr a" data-a="nashat" data-cap="أرسل نشاطك" style="--q:130px"></div><b class="a" style="font-size:17px;text-align:center">ثم أرسله من تلفونك</b></div>
   <div class="main">
     <span class="kick a">الدقائق التسع الأهم في جلستك</span><h2 class="ttl a">صمّم نشاطك، ثم مهمة التحقق</h2>
-    <ol class="stepz"><li class="a">اختر من الصندوق نشاطاً واحداً يجعلهم <b>يؤدون</b> فعل هدفك.</li><li class="a">اكتب تعليماته بالكلمات الأربع: ماذا، مع مَن، كم، وما الناتج.</li><li class="a">اكتب مهمة تحقق من دقيقتين تريك أن الهدف تحقق.</li><li class="a">اعرضهما على جارك: هل أضلاع المثلث الثلاثة متسقة؟</li></ol>
-    <div class="out a"><i class="ic" data-i="puzzle"></i><span>الناتج: <b>نشاط تدريبي</b> و<b>أداة تقويم قصيرة</b>، وهما اثنان من مخرجاتك الأربعة.</span></div>
+    <ol class="stepz"><li class="a">اختر من الصندوق نشاطاً واحداً يجعلهم <b>يؤدون</b> فعل هدفك.</li><li class="a">اكتب تعليماته بالكلمات الأربع: ماذا، مع مَن، كم، وما الناتج.</li><li class="a">اكتب مهمة تحقق من دقيقتين تريك أن الهدف تحقق.</li><li class="a">امسح الرمز وأرسلهما، ثم اعرضهما على جارك.</li></ol>
+    <div class="out a"><i class="ic" data-i="puzzle"></i><span>الناتج: <b>نشاط تدريبي</b> و<b>أداة تقويم قصيرة</b>، يكتملان بهما مثلث الاتساق.</span></div>
   </div>
 </section>
 
-<!-- ٣٨ قائمة الفحص -->
-<section class="slide" data-n="قائمة فحص الخطة" data-sec="مراجعة الخطة" data-t="٨:٣٥ – ٩:٠٠">
+<!-- ١٩ جدار الأنشطة الحي -->
+<section class="slide" data-n="جدار الأنشطة الحي" data-sec="المحطة ٢" data-t="٨:٠٥ – ٨:٣٥">
+  <div class="row" style="align-items:flex-end;justify-content:space-between">
+    <div><span class="kick a">ماذا صمّمتم؟</span><h2 class="ttl sm a">جدار الأنشطة</h2></div>
+    <div class="row a" style="align-items:center;gap:14px"><div class="cnt" style="color:var(--orange)"><span class="dotl"></span><b data-live="count" data-a="nashat">٠</b><span style="color:var(--muted)">نشاط</span></div><div class="qr" data-a="nashat" style="--q:78px"></div></div>
+  </div>
+  <div class="grid grow" style="grid-template-columns:.8fr 1.6fr">
+    <div class="card a" style="display:flex;flex-direction:column"><h3>أيّ الأنشطة اختارت القاعة؟</h3><div class="bars" style="margin-top:14px;--lw:170px" data-live="bars" data-a="nashat" data-k="t"></div>
+      <p class="mut" style="margin-top:auto;font-size:17px">اضغط أي بطاقة لتكبيرها، واسأل القاعة: هل يؤدّون فيها فعل الهدف؟</p></div>
+    <div class="card w a" style="display:flex;flex-direction:column"><h3>التعليمات، وتحتها مهمة التحقق</h3><div class="wall" style="--cols:2;margin-top:10px" data-live="wall" data-a="nashat" data-k="i" data-sub="v"></div></div>
+  </div>
+</section>
+
+<!-- ٢٠ فاصل ٣ -->
+<section class="slide dark div" data-n="المحطة ٣: مراجعة الخطة واختيار جزء الغد" data-t="٨:٣٥ – ٩:٠٠">
+  <div class="n a zo">٣</div><div class="orb a2"></div>
+  <span class="ax a">المحطة الثالثة</span><h2 class="a">مراجعة الخطة<br>واختيار جزء للتقديم غداً</h2><p class="a">عينٌ ثانية على خطتك، ثم خمس دقائق تختارها لمنصّة الغد.</p>
+  <div class="trk a"><i class="d"></i><i class="d"></i><i class="n2"></i></div>
+</section>
+
+<!-- ٢١ قائمة الفحص -->
+<section class="slide" data-n="قائمة فحص الخطة" data-sec="المحطة ٣" data-t="٨:٣٥ – ٩:٠٠">
   <div class="row" style="justify-content:space-between;align-items:center">
-    <div><span class="kick a">قبل أن تعتمد خطتك</span><h2 class="ttl sm a">افحصها بنداً بنداً</h2></div>
-    <div class="ckring a pop" id="ckring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle class="f" cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><b>٠/٨</b></div>
+    <div><span class="kick a">بدّل خطتك مع جارك</span><h2 class="ttl sm a">افحصا الخطتين بنداً بنداً</h2></div>
+    <div class="row" style="align-items:center;gap:22px"><div class="timer a" data-min="7" style="--tz:104px"></div><div class="ckring a pop" id="ckring"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44"/><circle class="f" cx="50" cy="50" r="44" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><b>٠/٨</b></div></div>
   </div>
   <div class="cklist" id="cklist">
     <button class="a">جمهوري محدد، وأعرف نقطة بدايته</button><button class="a">هدفي واحد، بفعل يُرى ومعيار</button>
@@ -529,8 +317,8 @@
   <div class="hint">اضغط كل بند مع القاعة</div>
 </section>
 
-<!-- ٣٩ واجب الغد -->
-<section class="slide" data-n="واجب الغد: اختر خمس دقائق" data-sec="مراجعة الخطة" data-t="٨:٣٥ – ٩:٠٠">
+<!-- ٢٢ واجب الغد -->
+<section class="slide" data-n="غداً: اختر خمس دقائق" data-sec="المحطة ٣" data-t="٨:٣٥ – ٩:٠٠">
   <span class="kick a">غداً: المنصّة لك</span><h2 class="ttl a">اختر خمس دقائق من جلستك</h2>
   <div class="row grow" style="gap:26px;margin-top:18px">
     <div class="card w a fr" style="flex:1.1;display:flex;flex-direction:column;gap:10px"><h3>ماذا أختار؟</h3>
@@ -541,7 +329,17 @@
   </div>
 </section>
 
-<!-- ٤٠ تذكرة الخروج -->
+<!-- ٢٣ بروفة الجملة الأولى -->
+<section class="slide act" data-n="نشاط ٣: بروفة الجملة الأولى" data-sec="المحطة ٣" data-t="٨:٣٥ – ٩:٠٠">
+  <div class="side"><span class="lb a">نشاط ٣</span><div class="timer a" data-min="4" style="--tz:180px"></div><div class="mode a"><i class="ic" data-i="users"></i>ثنائيات، وقوفاً</div></div>
+  <div class="main">
+    <span class="kick a">جرّبها الليلة قبل أن تقولها غداً</span><h2 class="ttl a">بروفة الجملة الأولى</h2>
+    <ol class="stepz"><li class="a">قِف أمام جارك، وقل افتتاحك كما ستقوله غداً: ثلاثون ثانية.</li><li class="a">الجار يجيب عن سؤال واحد: <b>هل أردتُ أن أسمع الباقي؟</b> ولماذا؟</li><li class="a">عدّل الجملة على الورقة، ثم تبادلا الدورين.</li></ol>
+    <div class="out a"><i class="ic" data-i="mic"></i><span>الناتج: <b>جملة أولى مجرَّبة</b> تدخل بها منصّة الغد وأنت مطمئن.</span></div>
+  </div>
+</section>
+
+<!-- ٢٤ تذكرة الخروج -->
 <section class="slide act" data-n="تذكرة الخروج الحية" data-sec="ختام اليوم" data-t="٨:٣٥ – ٩:٠٠">
   <div class="side"><span class="lb a">تذكرة الخروج</span><div class="qr a" data-a="tazkira" data-cap="تذكرة الخروج" style="--q:190px"></div><b class="a" style="font-size:19px;text-align:center">ثلاثة أسئلة قبل أن تغادر</b>
     <div class="a" style="text-align:center;margin-top:8px"><span style="font-size:17px">متوسط الجاهزية للغد</span><div style="font-size:62px;line-height:1.2" data-live="avg" data-a="tazkira" data-k="z">—</div></div></div>
@@ -551,7 +349,7 @@
   </div>
 </section>
 
-<!-- ٤١ الختام -->
+<!-- ٢٥ الختام -->
 <section class="slide dark c" data-n="ختام اليوم الأول">
   <div class="orb a1"></div><div class="glow" style="bottom:-240px;right:100px"></div>
   <div class="quote a">التدريب الذي لا يغيّر صاحبه<br><em>كمطرٍ على صخر</em></div>
@@ -563,8 +361,6 @@
 </div>
 <script src="tot/qrcode.js"></script><script src="tot/acts.js"></script><script src="tot/deck.js"></script>
 <script>
-/* تشريح الهدف */
-$$('.abtn').forEach(b=>b.onclick=e=>{e.stopPropagation();const on=!b.classList.contains('lit');b.classList.toggle('lit',on);$$('#anat .sg[data-k="'+b.dataset.k+'"]').forEach(s=>s.classList.toggle('lit',on))});
 /* قائمة الفحص */
 const cks=$$('#cklist button');cks.forEach(b=>b.onclick=e=>{e.stopPropagation();b.classList.toggle('ok');const n=cks.filter(x=>x.classList.contains('ok')).length;
   $('#ckring .f').style.strokeDashoffset=100-n/cks.length*100;$('#ckring b').textContent=ar(n)+'/'+ar(cks.length);$('#ckring').classList.toggle('full',n===cks.length)});
