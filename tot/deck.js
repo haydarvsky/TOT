@@ -157,9 +157,9 @@ function demoData(){
   for(let i=0;i<n;i++){const u='u'+i,b={u,n:N[i],ts:i};
     out.push({...b,id:'t'+i,a:'taaruf',d:{f:F[i],m:M[i],e:(i*7)%4,w:W[i]}});
     if(i<H.length)out.push({...b,id:'h'+i,a:'hadaf',d:{h:H[i],d:i%3}});
-    if(i<5){out.push({...b,id:'b'+i,a:'bidaya',d:{m:M[i],b:['السلام عليكم، اليوم بنتكلم عن القوائم المالية','أهلاً بكم، موضوعنا اليوم مهم جداً','بسم الله، خلّونا نبدأ بتعريف التصوير','معكم فلان، وراح أشرح لكم المقابلات','اليوم عندنا درس عن الدوال'][i],w:[0,2,2,3,0][i]}});
-      if(i<3)out.push({...b,id:'e'+i,a:'baad',d:{b:['منو فيكم وقّع على ميزانية وما فهم أرقامها؟','ارفع يدك لو قست ضغطك مرة وطلع الرقم غريب','شوفوا هالصورتين: ليش واحدة تبيع والثانية لا؟'][i],x:'نص الوقت لهم',z:3}})}
-    if(i<8)out.push({...b,id:'n'+i,a:'nashat',d:{t:[0,0,1,0,2,0,1,3][i],i:['كلٌّ يقيس ضغط زميله، في ثنائيات، أربع دقائق، ويسجّل القراءة على البطاقة','اكتبوا منفردين ثلاثة أسئلة سلوكية، ثم بدّلوها مع الجار، خمس دقائق','اقرأوا الحالة في مجموعات من ثلاثة، وقرّروا في ست دقائق: ماذا نفعل أولاً؟','صوّروا المنتج الذي أمامكم ثلاث صور بضوء النافذة، ثنائيات، سبع دقائق'][i%4],v:['يقرأ كل مشارك قراءته وأقارنها بقراءتي','يختار كلٌّ أفضل سؤال عنده ويعلّل في جملة','ترفع كل مجموعة بطاقة قرارها','أعرض ثلاث صور وأسألهم: أيّها استوفى المعايير؟'][i%4]}});
+    if(i<5){out.push({...b,id:'b'+i,a:'bidaya',d:{q1:[0,1,0,0,1][i],q2:[1,2,0,1,2][i],q3:[0,0,1,0,0][i],q4:[0,1,2,1,0][i],q5:[0,0,0,1,0][i],w:[0,2,2,3,0][i],c:[35,50,25,60,40][i]}});
+      if(i<4)out.push({...b,id:'e'+i,a:'baad',d:{q1:1,q2:2,q3:[1,1,1,0][i],q4:1,q5:1,c:[80,85,70,90][i],z:[3,4,3,4][i]}});
+      out.push({...b,id:'n'+i,a:'nashat',d:{t:[0,0,1,0,2][i],w:[1,1,2,1,0][i],m:[3,2,3,1,2][i],n:[0,1,3,1,2][i],v:[2,0,2,1,3][i]}})}
     out.push({...b,id:'z'+i,a:'tazkira',d:{x:['الهدف يُرى ويُقاس','لماذا قبل ماذا','النشاط يخدم الهدف','وزّع الدقائق قبل الدخول'][i%4],q:i%3?'':'كيف أختصر الشرح؟',z:2+i%3}});
     out.push({...b,id:'q'+i,a:'qalaq',d:{c:[0,1,0,2,3,0,1,4,2,0,5,1,0,3][i],z:1+i%4}});
     out.push({...b,id:'m'+i,a:'mawqif',d:{a:[1,1,0,1,2,1][i%6],b:[1,0,1,1][i%4],c:[1,1,0,1,1,2][i%6]}});
@@ -203,8 +203,14 @@ const W={
     $$('.note',e).forEach(n=>n.onclick=()=>{$('#zoomov div').innerHTML=n.innerHTML;$('#zoomov').classList.add('on')})},
   avg(e,rows){const v=rows.map(r=>r.d[e.dataset.k]).filter(x=>typeof x==='number');const o=ACTS[e.dataset.a].f.find(f=>f.k===e.dataset.k).o;
     e.textContent=v.length?o[Math.round(v.reduce((a,b)=>a+b,0)/v.length)]:'—'},
-  pair(e,rows){rows=rows.filter(r=>(r.d.b||'').trim());if(!rows.length)return emptyMsg(e);const af=new Map(rowsOf('baad').map(r=>[r.u,r]));
-    sync(e,rows,r=>{const x=af.get(r.u);return `<b>${esc(r.n)}</b><span class="bf"><i>قبل</i>${esc(r.d.b)}</span>${x&&x.d.b?`<span class="af"><i>بعد</i>${esc(x.d.b)}</span>`:'<span class="af wt"><i>بعد</i>…</span>'}`},'note pr')}
+  stat(e,rows){const v=rows.map(r=>r.d[e.dataset.k]).filter(x=>typeof x==='number'),m=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;
+    e.textContent=m==null?'—':ar(m)+'٪';(e.closest('.gz')||e).style.setProperty('--p',m==null?0:m)},
+  quiz(e,rows){const B=ACTS[e.dataset.a].best,ks=Object.keys(B),v=rows.map(r=>ks.filter(k=>r.d[k]===B[k]).length),m=v.length?v.reduce((a,b)=>a+b,0)/v.length:null;
+    e.textContent=m==null?'—':ar(m.toFixed(1).replace(/\.0$/,''))+' / '+ar(ks.length);(e.closest('.gz')||e).style.setProperty('--p',m==null?0:m/ks.length*100)},
+  qrows(e,rows){const A=ACTS[e.dataset.a],B=A.best,ks=Object.keys(B),pre=rowsOf('bidaya'),n=rows.length;
+    const pc=(R,k)=>R.length?Math.round(R.filter(r=>r.d[k]===B[k]).length/R.length*100):0;
+    if(e.children.length!==ks.length)e.innerHTML=ks.map((k,i)=>`<div class="qr2"><span>${esc(A.f.find(f=>f.k===k).q)}</span><div><u class="b1"><i></i></u><u class="b2"><i></i></u></div><b></b></div>`).join('');
+    [...e.children].forEach((r,i)=>{const k=ks[i],a=pc(pre,k),b=pc(rows,k);$('.b1 i',r).style.width=a+'%';$('.b2 i',r).style.width=(n?b:0)+'%';$('b',r).textContent=n?ar(a)+'٪ ← '+ar(b)+'٪':ar(a)+'٪'})}
 };
 
 /* ── منصّة العروض المصغّرة ── */

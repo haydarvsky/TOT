@@ -40,6 +40,17 @@ input[type=text]:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{font-family:inherit;font-size:17px;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 16px 4px;color:var(--body)}
 .chip.on{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tf .opt{justify-content:center;font-size:26px;font-weight:700;padding:26px 10px 22px}
+.tf .opt::before{display:none}
+.tf .yes{border-color:#9DC5AE;color:#1E7A46}.tf .no{border-color:#E5B4A8;color:#B4513E}
+.tf .yes.on{background:#1E7A46;border-color:#1E7A46;color:#fff}.tf .no.on{background:#B4513E;border-color:#B4513E;color:#fff}
+.sl{text-align:center;padding-top:6px}
+.slv{display:block;font-size:76px;line-height:1.2;color:var(--orange);font-variant-numeric:tabular-nums}
+.sl input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;border-radius:99px;background:linear-gradient(to left,var(--orange) var(--p,50%),#E9E0CF var(--p,50%));outline:none;margin-top:10px;direction:rtl}
+.sl input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:46px;height:46px;border-radius:50%;background:#fff;border:5px solid var(--orange);box-shadow:0 6px 14px -4px rgba(0,0,0,.4)}
+.sl input[type=range]::-moz-range-thumb{width:40px;height:40px;border-radius:50%;background:#fff;border:5px solid var(--orange)}
+.sle{display:flex;justify-content:space-between;font-size:16px;color:var(--muted);margin-top:10px;font-weight:700}
 .emos{display:flex;justify-content:space-between;gap:6px}
 .emos button{flex:1;font-size:34px;background:#fff;border:2px solid var(--line);border-radius:18px;padding:10px 0 6px;transition:.2s;filter:grayscale(.8);opacity:.7}
 .emos button.on{border-color:var(--orange);background:#FDF1DC;filter:none;opacity:1;transform:translateY(-6px) scale(1.08)}
@@ -91,18 +102,21 @@ function build(){
     if(f.type==='name'||f.type==='text'||f.type==='word')h+=`<input type="text" maxlength="${f.max||(f.type==='word'?14:30)}" placeholder="${esc(f.ph||'')}" autocomplete="${f.type==='name'?'name':'off'}">`+(f.sug?`<div class="chips">${f.sug.map(s=>`<button class="chip">${s}</button>`).join('')}</div>`:'');
     else if(f.type==='area')h+=`<textarea rows="4" maxlength="${f.max||160}" placeholder="${esc(f.ph||'')}"></textarea><div class="cnt"></div>`;
     else if(f.type==='one')h+=`<div class="opts">${f.o.map((o,j)=>`<button class="opt" data-v="${j}">${esc(o)}</button>`).join('')}</div>`;
+    else if(f.type==='tf')h+=`<div class="tf"><button class="opt yes" data-v="0">✓ صح</button><button class="opt no" data-v="1">✕ خطأ</button></div>`;
+    else if(f.type==='slider')h+=`<div class="sl"><b class="slv">؟</b><input type="range" min="0" max="100" step="5" value="50"><div class="sle"><span>${esc((f.ends||['٠','١٠٠'])[0])}</span><span>${esc((f.ends||['٠','١٠٠'])[1])}</span></div></div>`;
     else if(f.type==='emo')h+=`<div class="emos">${f.o.map((o,j)=>`<button data-v="${j}">${o}</button>`).join('')}</div>`;
     else if(f.type==='stars')h+=f.o.map((o,j)=>`<div class="crit" data-c="${j}"><b>${esc(o)}</b><div class="stars">${[1,2,3,4,5].map(v=>`<button data-v="${v}">★</button>`).join('')}</div></div>`).join('');
     else if(f.type==='who')h+=`<div class="chips" id="who"><span style="color:var(--muted)">جارٍ تحميل الأسماء…</span></div><input type="text" id="whoIn" maxlength="30" placeholder="أو اكتب الاسم" style="margin-top:12px">`;
     return h+'</div>'}).join('');
   $$('.scr').forEach((s,i)=>{const f=F[i],set=v=>{if(f.type==='name')st.n=v;else st.d[f.k]=v;upd()};
-    const inp=s.querySelector('input:not(#whoIn),textarea');
+    const inp=s.querySelector('input[type=text]:not(#whoIn),textarea');
     if(inp){if(f.type==='name')inp.value=st.n;inp.oninput=()=>{let v=inp.value;if(f.type==='word'){v=v.trim().split(/\s+/)[0]||'';}set(v.trim());const c=s.querySelector('.cnt');if(c)c.textContent=ar(inp.value.length)+' / '+ar(inp.maxLength);
         s.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.textContent===v))};
       inp.onkeydown=e=>{if(e.key==='Enter'&&inp.tagName==='INPUT'&&valid(i))fwd()}}
     s.querySelectorAll('.chips:not(#who) .chip').forEach(c=>c.onclick=()=>{inp.value=c.textContent;inp.oninput()});
     s.querySelectorAll('.opt,.emos button').forEach(o=>o.onclick=()=>{s.querySelectorAll('.opt,.emos button').forEach(x=>x.classList.remove('on'));o.classList.add('on');set(+o.dataset.v);setTimeout(()=>cur===i&&fwd(),380)});
     s.querySelectorAll('.crit').forEach(c=>{c.querySelectorAll('button').forEach(b=>b.onclick=()=>{const v=+b.dataset.v;c.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.v<=v));const r=st.d[f.k]||f.o.map(()=>0);r[+c.dataset.c]=v;set(r)})});
+    const rg=s.querySelector('input[type=range]');if(rg){const sh=()=>{s.querySelector('.slv').textContent=ar(rg.value)+'٪';rg.style.setProperty('--p',rg.value+'%');set(+rg.value)};rg.oninput=sh;rg.onpointerdown=sh;rg.onkeydown=null}
     if(f.type==='who'){const wi=s.querySelector('#whoIn');wi.oninput=()=>{$$('#who .chip').forEach(x=>x.classList.remove('on'));set(wi.value.trim())};loadWho(set)}
   });
 }
@@ -113,10 +127,10 @@ async function loadWho(set){
   }catch(e){$('#who').innerHTML='<span style="color:var(--muted)">اكتب اسم زميلك</span>'}
 }
 function valid(i){const f=F[i],v=f.type==='name'?st.n:st.d[f.k];if(f.opt)return true;
-  if(f.type==='stars')return Array.isArray(v)&&v.every(x=>x>0);if(f.type==='one'||f.type==='emo')return typeof v==='number';return !!v&&String(v).trim().length>1}
+  if(f.type==='stars')return Array.isArray(v)&&v.every(x=>x>0);if(f.type==='one'||f.type==='emo'||f.type==='tf'||f.type==='slider')return typeof v==='number';return !!v&&String(v).trim().length>1}
 function show(i){cur=i;$$('.scr').forEach((s,k)=>s.classList.toggle('on',k===i));$$('#prog i').forEach((x,k)=>x.classList.toggle('on',k<=i));
   $('#prev').style.display=i?'block':'none';$('#next').textContent=i===F.length-1?'أرسل إلى الشاشة':'التالي';upd();$('#err').textContent='';scrollTo(0,0);
-  const inp=$$('.scr')[i].querySelector('input,textarea');inp&&!/who/.test(inp.id)&&setTimeout(()=>inp.focus({preventScroll:true}),350)}
+  const inp=$$('.scr')[i].querySelector('input[type=text],textarea');inp&&!/who/.test(inp.id)&&setTimeout(()=>inp.focus({preventScroll:true}),350)}
 function upd(){$('#next').disabled=!valid(cur)}
 function fwd(){if(!valid(cur))return;cur<F.length-1?show(cur+1):send()}
 $('#next').onclick=fwd;$('#prev').onclick=()=>show(Math.max(0,cur-1));
