@@ -256,8 +256,11 @@ W.radar=function(e,rows){
   $('.rd-i',e).innerHTML=rs.filter(r=>r.d.i).slice(-5).map(r=>`<li>${esc(r.d.i)}</li>`).join('')||'<li class="mut">—</li>';
 };
 /* مسح بيانات الجلسة (زر صغير في الغلاف) */
-$$('.wipe').forEach(b=>b.onclick=async ev=>{ev.stopPropagation();if(!confirm('مسح كل مشاركات هذه الجلسة ('+TOT.SES+')؟'))return;
-  const all=await fsAll();await Promise.all(all.map(d=>fsDel(d.id)));try{localStorage.removeItem(ST.key)}catch(e){}ST.order=[];ST.i=0;liveFetch()});
+$$('.wipe').forEach(b=>b.onclick=async ev=>{ev.stopPropagation();const only=b.dataset.a;
+  if(TOT.DEMO){alert('هذه بيانات تجريبية للعرض فقط، ولا شيء يُمسح منها.');return}
+  if(!confirm(only?'مسح نتائج هذا الاستبيان فقط؟':'مسح كل مشاركات هذه الجلسة ('+TOT.SES+')؟'))return;
+  const all=(await fsAll()).filter(d=>!only||d.a===only);await Promise.all(all.map(d=>fsDel(d.id)));
+  if(!only){try{localStorage.removeItem(ST.key)}catch(e){}ST.order=[];ST.i=0}liveFetch()});
 
 go(Math.min(slides.length-1,Math.max(0,(parseInt(location.hash.slice(1))||1)-1)));
 addEventListener('hashchange',()=>{const n=parseInt(location.hash.slice(1));if(n&&n-1!==cur)go(n-1)});

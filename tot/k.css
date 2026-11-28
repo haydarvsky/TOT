@@ -210,3 +210,16 @@ h3{font-size:28px}
 .grid.g2.grow>.card h3{font-size:24px}
 .pre .q .wipe{font-size:16px;font-weight:700;color:var(--brick);border:1.5px solid #E5B4A8;background:#fff;border-radius:99px;padding:5px 18px 2px;margin-top:10px;opacity:.75;transition:.2s}
 .pre .q .wipe:hover{opacity:1;background:var(--brick);color:#fff}
+
+/* زر مسح لكل استبيان + شريحة النشاط مع نتائجها */
+.wipe.wp{position:static;font-size:16px;font-weight:700;color:var(--brick);border:1.5px solid #E5B4A8;background:#fff;border-radius:99px;padding:5px 18px 2px;opacity:.85;transition:.2s;white-space:nowrap}
+.wipe.wp:hover{opacity:1;background:var(--brick);color:#fff}
+.act .side .wipe.wp{margin-top:2px;background:rgba(255,255,255,.94)}
+.act .side .cnt span:last-child{font-size:18px}
+.res4{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:12px;margin-top:12px;flex:1;min-height:0}
+.res4 .card{padding:10px 16px 8px;border-radius:18px;overflow:hidden}
+.res4 .card h3{font-size:21px}
+.res4 .bars.sm{--lw:150px;gap:4px;margin-top:4px}
+.res4 .bars.sm .r{font-size:17.5px;gap:8px;grid-template-columns:var(--lw) 1fr 26px}
+.res4 .bars.sm .r .tr{height:14px}
+.res4 .bars.sm .r .v{font-size:17.5px}
