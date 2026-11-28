@@ -208,3 +208,5 @@ h3{font-size:28px}
 .bars.sm .r{font-size:19px}.bars.sm .r .tr{height:18px}.bars.sm .r .v{font-size:19px}
 .grid.g2.grow>.card{padding:14px 20px}
 .grid.g2.grow>.card h3{font-size:24px}
+.pre .q .wipe{font-size:16px;font-weight:700;color:var(--brick);border:1.5px solid #E5B4A8;background:#fff;border-radius:99px;padding:5px 18px 2px;margin-top:10px;opacity:.75;transition:.2s}
+.pre .q .wipe:hover{opacity:1;background:var(--brick);color:#fff}
