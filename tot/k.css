@@ -150,3 +150,31 @@ h3{font-size:28px}
 .ksa3 i{font-style:normal;width:58px;height:58px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:32px;display:grid;place-items:center;padding-top:4px;margin-top:12px}
 .ksa3 strong{font-size:28px;color:var(--c);margin-top:6px}
 .ksa3 small{font-size:20px;color:var(--body)}
+
+/* صورة المدرّب: قوس بإطار ذهبي */
+.me{grid-template-columns:400px 1fr;gap:56px;padding-top:70px;padding-bottom:56px}
+.pf{position:relative;width:380px;height:500px;justify-self:center}
+.pf::before{content:"";position:absolute;inset:-70px -60px -40px;border-radius:50%;background:radial-gradient(closest-side,rgba(8,53,40,.16),transparent 72%);z-index:-1}
+.pf::after{content:"";position:absolute;inset:-13px;border-radius:203px 203px 34px 34px;border:1.5px solid var(--gold);pointer-events:none}
+.fr2{position:absolute;inset:0;border-radius:190px 190px 22px 22px;overflow:hidden;background:#0A2E1F;box-shadow:0 34px 60px -28px rgba(8,53,40,.75)}
+.fr2 img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;display:block}
+.fr2::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(6,42,32,.55),transparent 34%)}
+.bdg{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);background:var(--green);color:var(--cream);font-weight:700;font-size:21px;border-radius:99px;padding:8px 24px 5px 20px;display:flex;align-items:center;gap:10px;white-space:nowrap;border:1.5px solid var(--gold);box-shadow:0 14px 24px -14px rgba(8,53,40,.8)}
+.bdg .logo{width:18px;height:24px;color:var(--gold)}
+.slide.on .fr2{animation:pfin 1.1s var(--ease) both .1s}
+.slide.on .fr2 img{animation:kb 9s ease-out both}
+.slide.on .pf::after{animation:ringin 1s var(--ease) both .55s}
+.slide.on .bdg{animation:bdgin .7s var(--ease) both .9s}
+@keyframes pfin{from{opacity:0;clip-path:inset(100% 0 0 0 round 190px 190px 22px 22px);transform:translateY(30px)}to{opacity:1;clip-path:inset(0 0 0 0 round 190px 190px 22px 22px);transform:none}}
+@keyframes ringin{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+@keyframes bdgin{from{opacity:0;transform:translateX(-50%) translateY(14px)}to{opacity:1;transform:translateX(-50%)}}
+
+/* قبل وبعد */
+.meet .q .bars .r{font-size:17.5px;grid-template-columns:var(--lw) 1fr 26px;gap:8px}
+.meet .q .bars .r .tr{height:16px}.meet .q .bars .r .v{font-size:18px}
+.note.pr{cursor:default}
+.note.pr span{display:block;border-radius:12px;padding:7px 12px 4px;margin-top:6px;font-size:19.5px;line-height:1.5}
+.note.pr span i{font-style:normal;font-weight:700;font-size:15px;border-radius:99px;padding:2px 10px 0;margin-inline-end:8px;color:#fff}
+.note.pr .bf{background:#F4EEE3;color:var(--muted)}.note.pr .bf i{background:var(--muted)}
+.note.pr .af{background:#E7F2EC;color:#0B3F2B;font-weight:700}.note.pr .af i{background:var(--g2)}
+.note.pr .af.wt{background:transparent;border:1.5px dashed var(--line);color:var(--muted);font-weight:400}.note.pr .af.wt i{background:var(--line)}

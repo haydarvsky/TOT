@@ -157,6 +157,8 @@ function demoData(){
   for(let i=0;i<n;i++){const u='u'+i,b={u,n:N[i],ts:i};
     out.push({...b,id:'t'+i,a:'taaruf',d:{f:F[i],m:M[i],e:(i*7)%4,w:W[i]}});
     if(i<H.length)out.push({...b,id:'h'+i,a:'hadaf',d:{h:H[i],d:i%3}});
+    if(i<5){out.push({...b,id:'b'+i,a:'bidaya',d:{m:M[i],b:['السلام عليكم، اليوم بنتكلم عن القوائم المالية','أهلاً بكم، موضوعنا اليوم مهم جداً','بسم الله، خلّونا نبدأ بتعريف التصوير','معكم فلان، وراح أشرح لكم المقابلات','اليوم عندنا درس عن الدوال'][i],w:[0,2,2,3,0][i]}});
+      if(i<3)out.push({...b,id:'e'+i,a:'baad',d:{b:['منو فيكم وقّع على ميزانية وما فهم أرقامها؟','ارفع يدك لو قست ضغطك مرة وطلع الرقم غريب','شوفوا هالصورتين: ليش واحدة تبيع والثانية لا؟'][i],x:'نص الوقت لهم',z:3}})}
     if(i<8)out.push({...b,id:'n'+i,a:'nashat',d:{t:[0,0,1,0,2,0,1,3][i],i:['كلٌّ يقيس ضغط زميله، في ثنائيات، أربع دقائق، ويسجّل القراءة على البطاقة','اكتبوا منفردين ثلاثة أسئلة سلوكية، ثم بدّلوها مع الجار، خمس دقائق','اقرأوا الحالة في مجموعات من ثلاثة، وقرّروا في ست دقائق: ماذا نفعل أولاً؟','صوّروا المنتج الذي أمامكم ثلاث صور بضوء النافذة، ثنائيات، سبع دقائق'][i%4],v:['يقرأ كل مشارك قراءته وأقارنها بقراءتي','يختار كلٌّ أفضل سؤال عنده ويعلّل في جملة','ترفع كل مجموعة بطاقة قرارها','أعرض ثلاث صور وأسألهم: أيّها استوفى المعايير؟'][i%4]}});
     out.push({...b,id:'z'+i,a:'tazkira',d:{x:['الهدف يُرى ويُقاس','لماذا قبل ماذا','النشاط يخدم الهدف','وزّع الدقائق قبل الدخول'][i%4],q:i%3?'':'كيف أختصر الشرح؟',z:2+i%3}});
     out.push({...b,id:'q'+i,a:'qalaq',d:{c:[0,1,0,2,3,0,1,4,2,0,5,1,0,3][i],z:1+i%4}});
@@ -200,14 +202,16 @@ const W={
     sync(e,rows,r=>`<b>${e.dataset.anon?'':esc(r.n)}</b>${esc(r.d[k])}${k2&&r.d[k2]!=null&&r.d[k2]!==''?`<small>${esc(typeof r.d[k2]==='number'?(ACTS[e.dataset.a].f.find(f=>f.k===k2).o[r.d[k2]]||''):r.d[k2])}</small>`:''}`,'note');
     $$('.note',e).forEach(n=>n.onclick=()=>{$('#zoomov div').innerHTML=n.innerHTML;$('#zoomov').classList.add('on')})},
   avg(e,rows){const v=rows.map(r=>r.d[e.dataset.k]).filter(x=>typeof x==='number');const o=ACTS[e.dataset.a].f.find(f=>f.k===e.dataset.k).o;
-    e.textContent=v.length?o[Math.round(v.reduce((a,b)=>a+b,0)/v.length)]:'—'}
+    e.textContent=v.length?o[Math.round(v.reduce((a,b)=>a+b,0)/v.length)]:'—'},
+  pair(e,rows){rows=rows.filter(r=>(r.d.b||'').trim());if(!rows.length)return emptyMsg(e);const af=new Map(rowsOf('baad').map(r=>[r.u,r]));
+    sync(e,rows,r=>{const x=af.get(r.u);return `<b>${esc(r.n)}</b><span class="bf"><i>قبل</i>${esc(r.d.b)}</span>${x&&x.d.b?`<span class="af"><i>بعد</i>${esc(x.d.b)}</span>`:'<span class="af wt"><i>بعد</i>…</span>'}`},'note pr')}
 };
 
 /* ── منصّة العروض المصغّرة ── */
 const ST={key:'tot-stage-'+TOT.SES,order:[],i:0};
 try{Object.assign(ST,JSON.parse(localStorage.getItem(ST.key)||'{}'))}catch(e){}
 const stSave=()=>{try{localStorage.setItem(ST.key,JSON.stringify({order:ST.order,i:ST.i}))}catch(e){}};
-function roster(){const m=new Map();rowsOf('taaruf').forEach(r=>m.set(r.n,r));return m}
+function roster(){const m=new Map();rowsOf('taaruf').concat(rowsOf('bidaya')).forEach(r=>m.set(r.n,r));return m}
 function stAnnounce(){const n=ST.order[ST.i];if(n&&!TOT.DEMO)fsSet('tot-now-'+TOT.SES,{a:'now',n,d:{i:ST.i}}).catch(()=>{})}
 W.stage=function(e){
   const R=roster();[...R.keys()].forEach(n=>{if(!ST.order.includes(n))ST.order.push(n)});
