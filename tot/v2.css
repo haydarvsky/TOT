@@ -269,3 +269,8 @@ ul.ck li{font-size:22px}.rdr ul.ck li{font-size:20px}
 .dark .bars .r .v{color:var(--gold)}
 .dark .timer small{color:#C9D7E4}
 .rdr ul.ck{gap:5px}.rdr ul.ck li{font-size:18.5px}
+
+/* خطة المقدّم من اختيارات الأمس */
+.sg-plan{display:grid;gap:5px;margin-top:8px;max-width:640px}
+.sg-plan span{font-size:17.5px;line-height:1.45;color:#D6E2EE;background:rgba(11,27,59,.55);border:1px solid rgba(63,208,230,.3);border-radius:8px;padding:4px 12px 2px;text-align:right}
+.sg-plan i{font-style:normal;font-weight:700;color:var(--gold);margin-inline-end:8px}

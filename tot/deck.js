@@ -157,9 +157,10 @@ function demoData(){
   for(let i=0;i<n;i++){const u='u'+i,b={u,n:N[i],ts:i};
     out.push({...b,id:'t'+i,a:'taaruf',d:{f:F[i],m:M[i],e:(i*7)%4,w:W[i]}});
     if(i<H.length)out.push({...b,id:'h'+i,a:'hadaf',d:{h:H[i],d:i%3}});
-    if(i<5){out.push({...b,id:'b'+i,a:'bidaya',d:{q1:[0,1,0,0,1][i],q2:[1,2,0,1,2][i],q3:[0,0,1,0,0][i],q4:[0,1,2,1,0][i],q5:[0,0,0,1,0][i],w:[0,2,2,3,0][i],c:[35,50,25,60,40][i]}});
-      if(i<4)out.push({...b,id:'e'+i,a:'baad',d:{q1:1,q2:2,q3:[1,1,1,0][i],q4:1,q5:1,c:[80,85,70,90][i],z:[3,4,3,4][i]}});
-      out.push({...b,id:'n'+i,a:'nashat',d:{t:[0,0,1,0,2][i],w:[1,1,2,1,0][i],m:[3,2,3,1,2][i],n:[0,1,3,1,2][i],v:[2,0,2,1,3][i]}})}
+    if(i<5){const T=TOPICS[i],wr=(o,k)=>(o.b+k)%3;
+      out.push({...b,id:'b'+i,a:'bidaya',d:{tp:i,m:T.t,h:[wr(T.hook,1),T.hook.b,wr(T.hook,2),wr(T.hook,1),T.hook.b][i],q2:[1,2,0,1,2][i],a:[T.act.b,wr(T.act,1),wr(T.act,2),T.act.b,wr(T.act,1)][i],v:[wr(T.chk,1),wr(T.chk,2),T.chk.b,wr(T.chk,1),wr(T.chk,2)][i],q5:[0,0,0,1,0][i],w:[0,2,2,3,0][i],c:[35,50,25,60,40][i]}});
+      if(i<4)out.push({...b,id:'e'+i,a:'baad',d:{tp:i,m:T.t,h:T.hook.b,q2:2,a:T.act.b,v:[T.chk.b,T.chk.b,T.chk.b,wr(T.chk,1)][i],q5:1,c:[80,85,70,90][i],z:[3,4,3,4][i]}});
+      out.push({...b,id:'n'+i,a:'nashat',d:{tp:i,m:T.t,t:[0,0,1,0,2][i],w:[1,1,2,1,0][i],m2:0,n:[0,1,3,1,2][i],v:[2,0,2,1,3][i]}})}
     out.push({...b,id:'z'+i,a:'tazkira',d:{x:['الهدف يُرى ويُقاس','لماذا قبل ماذا','النشاط يخدم الهدف','وزّع الدقائق قبل الدخول'][i%4],q:i%3?'':'كيف أختصر الشرح؟',z:2+i%3}});
     out.push({...b,id:'q'+i,a:'qalaq',d:{c:[0,1,0,2,3,0,1,4,2,0,5,1,0,3][i],z:1+i%4}});
     out.push({...b,id:'m'+i,a:'mawqif',d:{a:[1,1,0,1,2,1][i%6],b:[1,0,1,1][i%4],c:[1,1,0,1,1,2][i%6]}});
@@ -188,6 +189,7 @@ function sync(box,rows,html,cls){ /* إضافة/تحديث/حذف عناصر ب�
     if(!c){c=document.createElement('div');c.className=cls;c.dataset.id=r.id;box.prepend(c)}
     if(c._h!==h){c.innerHTML=h;c._h=h;c.style.setProperty('--c',hue(r.n||r.id))}});
 }
+const qRight=(a,r,k)=>{const A=ACTS[a],f=A.f.find(x=>x.k===k);if(f&&f.by){const T=TOPICS[r.d.tp];return !!T&&r.d[k]===T[f.by].b}return r.d[k]===A.best[k]};
 const W={
   count(e,rows){const v=ar(new Set(rows.map(r=>r.u||r.id)).size);if(e.textContent!==v){e.textContent=v;e.classList.add('bump');setTimeout(()=>e.classList.remove('bump'),320)}},
   chips(e,rows){if(!rows.length)return emptyMsg(e,'بانتظار أول مشارك');const k=e.dataset.sub;
@@ -205,12 +207,14 @@ const W={
     e.textContent=v.length?o[Math.round(v.reduce((a,b)=>a+b,0)/v.length)]:'—'},
   stat(e,rows){const v=rows.map(r=>r.d[e.dataset.k]).filter(x=>typeof x==='number'),m=v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null;
     e.textContent=m==null?'—':ar(m)+'٪';(e.closest('.gz')||e).style.setProperty('--p',m==null?0:m)},
-  quiz(e,rows){const B=ACTS[e.dataset.a].best,ks=Object.keys(B),v=rows.map(r=>ks.filter(k=>r.d[k]===B[k]).length),m=v.length?v.reduce((a,b)=>a+b,0)/v.length:null;
+  quiz(e,rows){const A=ACTS[e.dataset.a],ks=A.score,v=rows.map(r=>ks.filter(k=>qRight(e.dataset.a,r,k)).length),m=v.length?v.reduce((a,b)=>a+b,0)/v.length:null;
     e.textContent=m==null?'—':ar(m.toFixed(1).replace(/\.0$/,''))+' / '+ar(ks.length);(e.closest('.gz')||e).style.setProperty('--p',m==null?0:m/ks.length*100)},
-  qrows(e,rows){const A=ACTS[e.dataset.a],B=A.best,ks=Object.keys(B),pre=rowsOf('bidaya'),n=rows.length;
-    const pc=(R,k)=>R.length?Math.round(R.filter(r=>r.d[k]===B[k]).length/R.length*100):0;
-    if(e.children.length!==ks.length)e.innerHTML=ks.map((k,i)=>`<div class="qr2"><span>${esc(A.f.find(f=>f.k===k).q)}</span><div><u class="b1"><i></i></u><u class="b2"><i></i></u></div><b></b></div>`).join('');
-    [...e.children].forEach((r,i)=>{const k=ks[i],a=pc(pre,k),b=pc(rows,k);$('.b1 i',r).style.width=a+'%';$('.b2 i',r).style.width=(n?b:0)+'%';$('b',r).textContent=n?ar(a)+'٪ ← '+ar(b)+'٪':ar(a)+'٪'})}
+  qrows(e,rows){const A=ACTS[e.dataset.a],ks=A.score,pre=rowsOf('bidaya'),n=rows.length;
+    const pc=(a,R,k)=>R.length?Math.round(R.filter(r=>qRight(a,r,k)).length/R.length*100):0;
+    if(e.children.length!==ks.length)e.innerHTML=ks.map(k=>{const f=A.f.find(f=>f.k===k);return `<div class="qr2"><span>${esc(f.lb||f.q)}</span><div><u class="b1"><i></i></u><u class="b2"><i></i></u></div><b></b></div>`}).join('');
+    [...e.children].forEach((r,i)=>{const k=ks[i],a=pc('bidaya',pre,k),b=pc(e.dataset.a,rows,k);$('.b1 i',r).style.width=a+'%';$('.b2 i',r).style.width=(n?b:0)+'%';$('b',r).textContent=n?ar(a)+'٪ ← '+ar(b)+'٪':ar(a)+'٪'})},
+  topics(e,rows){rows=rows.filter(r=>TOPICS[r.d.tp]);if(!rows.length)return emptyMsg(e,'بانتظار أول اختيار');
+    sync(e,rows,r=>`<span class="av">${esc((r.n||'؟').trim()[0])}</span><b>${esc(r.n)}</b><small>${esc(TOPICS[r.d.tp].t)}</small>`,'tprow')}
 };
 
 /* ── منصّة العروض المصغّرة ── */
@@ -224,6 +228,8 @@ W.stage=function(e){
   ST.order=ST.order.filter(n=>R.has(n));if(ST.i>=ST.order.length)ST.i=Math.max(0,ST.order.length-1);
   const nm=ST.order[ST.i],r=R.get(nm),fb=rowsOf('rajia').filter(x=>x.d.p===nm).length;
   $('.sg-name',e).textContent=nm||'بانتظار المشاركين';$('.sg-skill',e).textContent=r?r.d.m||r.d.f||'':'يظهر هنا من يسجّل في نشاط التعارف';
+  {const pl=$('.sg-plan',e);if(pl){const x=rowsOf('baad').concat(rowsOf('bidaya')).find(y=>y.n===nm),T=x&&TOPICS[x.d.tp];
+    pl.innerHTML=T?[['البداية',T.hook.o[x.d.h]],['النشاط',T.act.o[x.d.a]],['التأكد',T.chk.o[x.d.v]]].filter(z=>z[1]).map(z=>`<span><i>${z[0]}</i>${esc(z[1])}</span>`).join(''):''}}
   $('.sg-pos',e).textContent=ST.order.length?ar(ST.i+1)+' من '+ar(ST.order.length):'';
   $('.sg-fb',e).textContent=ar(fb);
   const sig=ST.order.join('|')+ST.i;if(e._s!==sig){e._s=sig;

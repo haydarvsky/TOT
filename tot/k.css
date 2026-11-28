@@ -223,3 +223,15 @@ h3{font-size:28px}
 .res4 .bars.sm .r{font-size:17.5px;gap:8px;grid-template-columns:var(--lw) 1fr 26px}
 .res4 .bars.sm .r .tr{height:14px}
 .res4 .bars.sm .r .v{font-size:17.5px}
+
+/* جلسات الغد */
+.tpl{display:grid;gap:6px;margin-top:8px;overflow:hidden;align-content:start;flex:1;min-height:0}
+.tprow{display:grid;grid-template-columns:30px auto 1fr;gap:10px;align-items:center;font-size:19px;animation:pop .5s var(--ease) both}
+.tprow .av{width:30px;height:30px;border-radius:50%;background:var(--c,var(--orange));color:#fff;display:grid;place-items:center;font-size:15px;font-weight:700;padding-top:2px}
+.tprow b{color:var(--green);white-space:nowrap}
+.tprow small{font-size:18px;color:var(--muted);text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pre .box h3{font-size:23px}
+.pre .box .bars.sm{gap:3px;margin-top:4px}
+.pre .box .bars.sm .r{font-size:17.5px}.pre .box .bars.sm .r .tr{height:14px}
+.tpl{gap:3px;margin-top:4px}
+.tprow{font-size:17.5px;grid-template-columns:26px auto 1fr}.tprow .av{width:26px;height:26px;font-size:13.5px}.tprow small{font-size:16.5px}
