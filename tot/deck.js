@@ -59,7 +59,7 @@ function icons(root=document){$$('.ic[data-i]',root).forEach(e=>{if(!e.firstChil
 /* ── الهيكل ── */
 const stage=$('#stage'),slides=$$('.slide');
 stage.insertAdjacentHTML('beforeend',`
-<div class="chrome" id="top"><div class="brand"><i class="logo"></i>مدرّب معتمد ToT<small>${document.body.dataset.day||''}</small></div><div class="slot"><span id="sec"></span><span class="t" id="tm"></span></div></div>
+<div class="chrome" id="top"><div class="brand"><span class="sdm"><img src="tot/img/sadeem-mark.png" alt="سديم"></span><b class="x">×</b><i class="logo"></i>مدرّب معتمد ToT<small>${document.body.dataset.day||''}</small></div><div class="slot"><span id="sec"></span><span class="t" id="tm"></span></div></div>
 <div class="chrome" id="bot"><span>أ. حيدر المعاتيق — منصة سديم للتدريب</span><div id="nav"><button id="bp" aria-label="السابق"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button><span id="count"></span><button id="bn" aria-label="التالي"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button></div></div>
 <div id="prog"></div><div id="help">→ ← تنقّل &nbsp; G الفهرس &nbsp; F ملء الشاشة &nbsp; T المؤقّت</div>
 <div id="qrov"><div class="q"></div><b></b><span></span></div><div id="zoomov"><div></div></div>`);

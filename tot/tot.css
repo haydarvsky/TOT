@@ -322,3 +322,25 @@ ul.ck.x li::before{background-color:var(--brick);background-image:url("data:imag
 .grid.grow>.flip{max-height:380px;height:100%;align-self:center}
 .cmp .col li{font-size:22px}
 .div .n{top:210px;-webkit-text-stroke-width:3px}
+
+/* ═══ جوّ سديم مع هوية حيدر ═══ */
+:root{--s1:#23B6D1;--s2:#1663A6;--s3:#2A2F86;--s4:#451478}
+.slide.dark{background:radial-gradient(700px 520px at 6% 0%,rgba(35,182,209,.24),transparent 60%),radial-gradient(900px 720px at 0% 112%,rgba(69,20,120,.78),transparent 60%),radial-gradient(1200px 700px at 80% -10%,#0E4A39 0%,#083528 42%,#0B1F3F 76%,#1B1552 100%)}
+.slide.dark::before{content:"";position:absolute;inset:0;background:url(img/stars.svg) 0 0/430px;z-index:-1;animation:twk 5s ease-in-out infinite alternate;pointer-events:none}
+@keyframes twk{from{opacity:.4}to{opacity:1}}
+.slide.dark::after{content:"";position:absolute;width:820px;height:820px;left:-400px;bottom:-430px;background:url(img/nebula.svg) center/contain no-repeat;opacity:.42;z-index:-1;animation:spin 160s linear infinite;pointer-events:none}
+.slide:not(.dark)::after{content:"";position:absolute;width:620px;height:620px;left:-300px;bottom:-320px;background:url(img/nebula-faint.svg) center/contain no-repeat;z-index:-1;animation:spin 200s linear infinite;pointer-events:none}
+.slide.act:not(.dark)::after{left:auto;right:-280px;top:-330px;bottom:auto;opacity:0}
+#prog{background:linear-gradient(to left,#D97706,#23B6D1 45%,#1663A6 70%,#451478)}
+.sdm{background:#fff;border-radius:11px;height:42px;padding:4px 7px 3px;display:block;box-shadow:0 6px 14px -8px rgba(0,0,0,.5);flex:none}
+.sdm img{height:34px;width:auto;display:block}
+.brand b.x{font-weight:400;color:var(--muted);font-size:15px}
+.colk{display:flex;align-items:center;gap:16px;margin-bottom:10px}
+.colk .sdl{background:#fff;border-radius:20px;height:112px;padding:10px 16px 6px;box-shadow:0 18px 30px -18px rgba(0,0,0,.7)}
+.colk .sdl img{height:96px;width:auto;display:block}
+.colk b{color:rgba(255,255,255,.5);font-weight:400;font-size:22px}
+.colk .logo{width:44px;height:58px;color:var(--gold)}
+.cover{padding-top:66px}
+.cover h1{font-size:80px}
+.div .n{-webkit-text-stroke-color:rgba(63,208,230,.5)}
+.act .side{background:linear-gradient(165deg,#D97706 55%,#8A3A6E 130%)}

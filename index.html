@@ -33,8 +33,10 @@ section{padding:72px 0}
 .pill{display:inline-block;border-radius:99px;padding:4px 16px 2px;font-weight:700;font-size:16px;background:rgba(250,246,239,.1);color:var(--cream);border:1px solid rgba(250,246,239,.22)}
 
 /* hero */
-.hero{background:radial-gradient(1100px 700px at 85% -10%,#0E4A39,var(--green) 50%,#062A20);color:#D9E4DD;padding:70px 0 90px;position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;border:1.5px dashed rgba(250,246,239,.16);left:-200px;bottom:-240px;animation:spin 80s linear infinite}
+.hero{background:url(tot/img/stars.svg) 0 0/420px,radial-gradient(700px 520px at 6% 0%,rgba(35,182,209,.26),transparent 60%),radial-gradient(900px 700px at 0% 110%,rgba(69,20,120,.8),transparent 60%),radial-gradient(1100px 700px at 85% -10%,#0E4A39,#083528 44%,#0B1F3F 76%,#1B1552);color:#D9E4DD;padding:70px 0 90px;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;width:760px;height:760px;background:url(tot/img/nebula.svg) center/contain no-repeat;opacity:.42;left:-360px;bottom:-400px;animation:spin 160s linear infinite}
+.colk{display:flex;align-items:center;gap:14px;margin-bottom:14px}.colk span{background:#fff;border-radius:18px;height:104px;padding:9px 14px 5px;box-shadow:0 18px 30px -18px rgba(0,0,0,.7)}.colk span img{height:100%;display:block}.colk b{color:rgba(255,255,255,.5);font-weight:400;font-size:20px}.colk i{width:40px;height:54px;background:var(--gold);-webkit-mask:url(tot/img/logo.svg) center/contain no-repeat;mask:url(tot/img/logo.svg) center/contain no-repeat}
+.dark{background:url(tot/img/stars.svg) 0 0/420px,linear-gradient(135deg,#083528,#0B1F3F 62%,#2B1763)!important}
 .hero::after{content:"";position:absolute;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,rgba(217,119,6,.3),transparent 65%);right:-160px;top:-260px}
 @keyframes spin{to{transform:rotate(360deg)}}
 .hg{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;position:relative;z-index:2}
@@ -104,7 +106,8 @@ footer a{color:var(--orange);font-weight:700}
 
 <div class="hero"><div class="w hg">
   <div>
-    <div class="tag rv"><i></i>منصة سديم للتدريب</div>
+    <div class="colk rv"><span><img src="tot/img/sadeem.png" alt="سديم"></span><b>×</b><i></i></div>
+    <div class="tag rv">منصة سديم للتدريب — منصة المعرفة المتجددة</div>
     <h1 class="rv" style="--i:1">مدرّب معتمد<span>ToT</span></h1>
     <p class="l rv" style="--i:2">دورة تدريبية في يومين: تدخلها بخبرتك في مجالك، وتخرج منها بجلسة تدريبية صمّمتها بيدك وقدّمتها أمام زملائك.</p>
     <div class="meta rv" style="--i:3"><span class="pill">٣٠ نوفمبر و١ ديسمبر ٢٠٢٦</span><span class="pill">٦:٠٠ – ٩:٠٠ مساءً</span><span class="pill">ست ساعات</span></div>
@@ -113,7 +116,7 @@ footer a{color:var(--orange);font-weight:700}
       <a class="btn gh" href="yawm2.html"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>عرض اليوم الثاني</a>
     </div>
   </div>
-  <div class="ph rv" style="--i:2"><div><img src="tot/img/haydar.webp" alt="أ. حيدر المعاتيق"></div><b>أ. حيدر المعاتيق</b><small>مدرّب معتمد من ٤ جهات</small></div>
+  <div class="ph rv" style="--i:2"><div><img src="tot/img/haydar.webp" alt="أ. حيدر المعاتيق"></div><b>أ. حيدر المعاتيق</b><small>مدرّب معتمد</small></div>
 </div></div>
 
 <section><div class="w" style="text-align:center">
@@ -194,7 +197,7 @@ footer a{color:var(--orange);font-weight:700}
   </div>
 </div></section>
 
-<footer>أ. حيدر المعاتيق — <a href="https://www.instagram.com/haydar.almaateeq" style="direction:ltr;display:inline-block">@haydar.almaateeq</a><br>ورش أخرى: <a href="tahdir.html">التحضير الذكي للمعلّمين</a> — <a href="lawha.html">لوحة القاعة</a></footer>
+<footer><img src="tot/img/sadeem-word.png" alt="سديم" style="height:30px;display:block;margin:0 auto 10px">أ. حيدر المعاتيق — <a href="https://www.instagram.com/haydar.almaateeq" style="direction:ltr;display:inline-block">@haydar.almaateeq</a><br>ورش أخرى: <a href="tahdir.html">التحضير الذكي للمعلّمين</a> — <a href="lawha.html">لوحة القاعة</a></footer>
 
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
