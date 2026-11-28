@@ -6,9 +6,10 @@
 <title>مدرّب معتمد ToT — اليوم الأول: بناء الجلسة التدريبية</title>
 <link rel="stylesheet" href="tot/tot.css">
 <link rel="stylesheet" href="tot/extra.css">
+<link rel="stylesheet" href="tot/v2.css">
 <style>
 /* ── خاص بجلسة ٧:٣٠ – ٩:٠٠ ── */
-.cover h1.h2l{font-size:76px;line-height:1.32}
+[data-sec="افتتاح"]{--sc:#1663A6}[data-sec="المحطة ١"]{--sc:#D97706}[data-sec="المحطة ٢"]{--sc:#1E7A46}[data-sec="المحطة ٣"]{--sc:#083528}[data-sec="ختام اليوم"]{--sc:#B4513E}
 .hand{display:grid;grid-template-columns:1fr 92px 1fr;gap:0;align-items:stretch;margin-top:22px;flex:1;min-height:0}
 .hand .col{border-radius:24px;padding:18px 22px 16px;border:1.5px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:10px}
 .hand .col.to{background:var(--green);border-color:var(--green)}
@@ -17,16 +18,16 @@
 .hand .rw{display:grid;grid-template-columns:50px 1fr;gap:14px;align-items:center;background:#fff;border-radius:16px;padding:11px 16px 8px;flex:1}
 .hand .col.to .rw{background:rgba(250,246,239,.09)}
 .hand .rw .ic{width:50px;height:50px;border-radius:14px;background:var(--c,var(--orange));color:#fff;padding:12px}
-.hand .rw h3{font-size:23px;line-height:1.35;color:var(--green)}
-.hand .rw p{font-size:17px;line-height:1.45;color:var(--muted)}
+.hand .rw h3{font-size:25px;line-height:1.35;color:var(--green)}
+.hand .rw p{font-size:19.5px;line-height:1.45;color:var(--muted)}
 .hand .col.to .rw h3{color:var(--cream)}.hand .col.to .rw p{color:#A9BFB4}
 .hand .mid{display:grid;place-items:center}
 .hand .mid svg{width:64px;height:64px;fill:none;stroke:var(--orange);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateX(-9px)}}
 .tiers{display:grid;gap:13px;margin-top:20px;flex:1;min-height:0}
 .tiers>div{display:grid;grid-template-columns:230px 1fr auto;gap:20px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:12px 24px 9px;border-inline-start:9px solid var(--c);width:var(--w,100%);margin-inline-start:auto;margin-inline-end:auto}
-.tiers h3{font-size:27px;color:var(--c);line-height:1.35}
-.tiers p{font-size:20px;line-height:1.5}
+.tiers h3{font-size:29px;color:var(--c);line-height:1.35}
+.tiers p{font-size:22px;line-height:1.5}
 .tiers .pill{font-size:16px;white-space:nowrap}
 </style>
 </head>
@@ -39,7 +40,7 @@
   <div>
     <div class="colk a"><span class="sdl"><img src="tot/img/sadeem.png" alt="سديم"></span><b>×</b><i class="logo"></i></div>
     <div class="tag a"><i></i>مدرّب معتمد ToT — اليوم الأول</div>
-    <h1 class="h2l a">بناء الجلسة<br>التدريبية</h1>
+    <h1 class="h2l a">بناء الجلسة<br><em>التدريبية</em></h1>
     <p class="sub a">من <b style="color:var(--gold)">هدفٍ على ورقة</b> إلى خطة جلسةٍ من عشرين دقيقة</p>
     <div class="meta a"><span class="pill">الاثنين ٣٠ نوفمبر ٢٠٢٦</span><span class="pill">٧:٣٠ – ٩:٠٠ مساءً</span><span class="pill">تسعون دقيقة، ثلاث محطات</span></div>
     <div class="who a"><div class="ph"><img src="tot/img/haydar.webp" alt=""></div><div><b>أ. حيدر المعاتيق</b><span>مدرّب معتمد</span></div></div>
@@ -204,6 +205,20 @@
   <div class="row a" style="justify-content:center;margin-top:16px"><span class="pill dk" style="font-size:20px">إذا ضاق الوقت فاحذف من الشرح، لا من التطبيق</span></div>
 </section>
 
+<!-- جلسة نموذجية ١ -->
+<section class="slide" data-n="جلسة نموذجية: الخريطة ممتلئة" data-sec="المحطة ١" data-t="٧:٣٠ – ٨:٠٥">
+  <span class="tagx a">جلسة نموذجية ترافقنا الليلة</span><h2 class="ttl sm a">«بريدٌ يُفهم من أول قراءة»: الخريطة ممتلئة</h2>
+  <div class="goalbar a"><b>الهدف:</b> أن يكتب المشارك بريداً رسمياً من خمسة أسطر، يستوفي العناصر الأربعة، خلال خمس دقائق.</div>
+  <div class="model">
+    <div class="mh a"><span>الفقرة</span><span>الدقائق</span><span>ماذا أفعل أنا؟</span><span>ماذا يفعل المشاركون؟</span></div>
+    <div class="mr a fr" style="--c:#D97706"><b>الافتتاح</b><i>٢</i><span>أعرض بريداً غامضاً حقيقياً وأسأل: «ماذا يريد صاحبه؟»، ثم أعلن الهدف.</span><span>يحاولون استخراج الطلب، فيختلفون.</span></div>
+    <div class="mr a fr" style="--c:#1E7A46"><b>الشرح والنموذج</b><i>٥</i><span>ثلاث أفكار: عنوان يحمل الطلب، الطلب في السطر الأول، موعد وخطوة تالية. ثم أعيد كتابة البريد أمامهم.</span><span>يتابعون التحويل: قبل وبعد.</span></div>
+    <div class="mr a fr" style="--c:#B4513E"><b>التطبيق</b><i>٩</i><span>أوزّع على كل مشارك بريداً غامضاً، وأتجوّل وأوجّه.</span><span>يعيد كلٌّ كتابته في خمسة أسطر، ثم يبدّله مع جاره.</span></div>
+    <div class="mr a fr" style="--c:#2E6F8E"><b>التحقق</b><i>٢</i><span>أعرض قائمة الرصد ذات البنود الأربعة.</span><span>الجار يضع علامة أمام كل بند مستوفى.</span></div>
+    <div class="mr a fr" style="--c:#083528"><b>الختام</b><i>٢</i><span>ألخّص الأفكار الثلاث، وأدعو: «أول بريد ترسله غداً اكتبه هكذا».</span><span>يختار كلٌّ بريداً حقيقياً سيرسله غداً.</span></div>
+  </div>
+</section>
+
 <!-- ١٣ نشاط ١ -->
 <section class="slide act" data-n="نشاط ١: ابنِ جلستك" data-sec="المحطة ١" data-t="٧:٣٠ – ٨:٠٥">
   <div class="side"><span class="lb a">نشاط ١</span><div class="timer a" data-min="13" style="--tz:150px"></div><div class="qr a" data-href="khitta.html" data-cap="خطة الجلسة في صفحة واحدة" style="--q:130px"></div><b class="a" style="font-size:17px">نموذج الخطة على تلفونك</b></div>
@@ -270,6 +285,20 @@
     <div class="card t a" style="--c:#E58A76"><div class="ic" data-i="list" style="background:var(--brick)"></div><h3>قائمة رصد</h3><p>ثلاثة معايير تضع أمامها علامة.</p></div>
   </div>
   <div class="src">«قوة التدريب»، ص ١٥٥</div>
+</section>
+
+<!-- جلسة نموذجية ٢ -->
+<section class="slide" data-n="جلسة نموذجية: النشاط ومهمة التحقق" data-sec="المحطة ٢" data-t="٨:٠٥ – ٨:٣٥">
+  <span class="tagx a">الجلسة النموذجية: «بريدٌ يُفهم من أول قراءة»</span><h2 class="ttl sm a">نشاطها ومهمة التحقق فيها</h2>
+  <div class="duo">
+    <div class="card w t a fr" style="--c:#B4513E"><h3><i class="ic" data-i="pen"></i>النشاط: أعد الكتابة</h3>
+      <div class="say">«أمام كلٍّ منكم بريد غامض. أعيدوا كتابته منفردين في خمسة أسطر، خلال خمس دقائق، ثم بدّلوه مع الجار.»</div>
+      <div class="chk4" style="margin-top:auto"><span><b>ماذا؟</b> يعيد كتابة بريد</span><span><b>مع مَن؟</b> فردي ثم الجار</span><span><b>كم؟</b> خمس دقائق ثم أربع</span><span><b>الناتج؟</b> بريد من خمسة أسطر</span></div></div>
+    <div class="card w t a fl" style="--c:#2E6F8E"><h3><i class="ic" data-i="list"></i>التحقق: قائمة رصد</h3>
+      <div class="chk4"><span>العنوان يحمل الطلب</span><span>الطلب في السطر الأول</span><span>موعد محدد</span><span>خطوة تالية واحدة</span></div>
+      <div class="say" style="margin-top:auto">الجار يضع العلامات في دقيقتين، وأنا أمرّ وأعدّ: كم بريداً استوفى الأربعة؟</div></div>
+  </div>
+  <div class="row a" style="justify-content:center;margin-top:16px"><span class="pill dk" style="font-size:19px">الهدف يقول «يكتب»، والنشاط يجعلهم يكتبون، والتحقق يفحص ما كتبوا</span></div>
 </section>
 
 <!-- ١٨ نشاط ٢ -->
