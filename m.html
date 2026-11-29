@@ -37,6 +37,7 @@ input[type=text]:focus,textarea:focus{border-color:var(--orange);box-shadow:0 0 
 .opt::before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;transition:.15s}
 .opt.on{border-color:var(--green);background:var(--green);color:#fff;font-weight:700}
 .opt.on::before{border-color:#fff;background:var(--orange);box-shadow:inset 0 0 0 4px var(--green)}
+.opt .lg{width:40px;height:40px;border-radius:11px;background:#fff;padding:6px;flex:none;border:1.5px solid var(--line);font-style:normal;display:grid;place-items:center;color:var(--muted);font-weight:700;line-height:1}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{font-family:inherit;font-size:17px;border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:6px 16px 4px;color:var(--body)}
 .chip.on{background:var(--orange);border-color:var(--orange);color:#fff;font-weight:700}
@@ -110,7 +111,7 @@ function build(){
     let h=`<div class="scr" data-i="${i}"><div class="q">${esc(q)}${f.opt?'<small>اختياري</small>':''}</div>`;
     if(f.type==='name'||f.type==='text'||f.type==='word')h+=`<input type="text" maxlength="${f.max||(f.type==='word'?14:30)}" placeholder="${esc(f.ph||'')}" autocomplete="${f.type==='name'?'name':'off'}">`+(f.sug?`<div class="chips">${f.sug.map(s=>`<button class="chip">${s}</button>`).join('')}</div>`:'');
     else if(f.type==='area')h+=`<textarea rows="4" maxlength="${f.max||160}" placeholder="${esc(f.ph||'')}"></textarea><div class="cnt"></div>`;
-    else if(f.type==='one'||f.type==='topic')h+=`<div class="opts">${o.map((o,j)=>`<button class="opt" data-v="${j}">${esc(o)}</button>`).join('')}</div>`;
+    else if(f.type==='one'||f.type==='topic')h+=`<div class="opts">${o.map((o,j)=>`<button class="opt" data-v="${j}">${f.ic?(f.ic[j]?`<img class="lg" src="tot/img/ai/${f.ic[j]}.svg" alt="">`:`<i class="lg">…</i>`):''}${esc(o)}</button>`).join('')}</div>`;
     else if(f.type==='tf')h+=`<div class="tf"><button class="opt yes" data-v="0">✓ صح</button><button class="opt no" data-v="1">✕ خطأ</button></div>`;
     else if(f.type==='slider')h+=`<div class="sl"><b class="slv">؟</b><input type="range" min="0" max="100" step="5" value="50"><div class="sle"><span>${esc((f.ends||['٠','١٠٠'])[0])}</span><span>${esc((f.ends||['٠','١٠٠'])[1])}</span></div></div>`;
     else if(f.type==='emo')h+=`<div class="emos">${f.o.map((o,j)=>`<button data-v="${j}">${o}</button>`).join('')}</div>`;

@@ -164,7 +164,7 @@ function demoData(){
       out.push({...b,id:'n'+i,a:'nashat',d:{tp:i,m:T.t,t:[0,0,1,0,2][i],w:[1,1,2,1,0][i],m2:0,n:[0,1,3,1,2][i],v:[2,0,2,1,3][i]}})}
     if(i<5){const T=TOPICS[i],el=Math.floor((Date.now()-demoT0)/2600);
       out.push({...b,id:'k'+i,a:'haqiba',d:{m:T.t,p:[0,1,2,3,4].map(j=>+(j<Math.min(5,el-i+[3,2,4,1,3][i]))),f:7}});
-      out.push({...b,id:'a1'+i,a:'ai1',d:{u:[0,1,2,1,3][i],w:[2,0,2,4,1][i],q1:[0,1,0,0,1][i],q2:[0,1,0,1,0][i],q3:[0,1,1,0,1][i],c:[20,45,30,35,60][i]}});
+      out.push({...b,id:'a1'+i,a:'ai1',d:{p:[1,0,1,2,3][i],u:[0,1,2,1,3][i],w:[2,0,2,4,1][i],q1:[0,1,0,0,1][i],q2:[0,1,0,1,0][i],q3:[0,1,1,0,1][i],c:[20,45,30,35,60][i]}});
       if(i<4)out.push({...b,id:'a2'+i,a:'ai2',d:{q1:1,q2:0,q3:[1,1,1,0][i],c:[80,90,75,85][i],z:[3,4,3,4][i]}})}
     out.push({...b,id:'z'+i,a:'tazkira',d:{x:['الهدف يُرى ويُقاس','لماذا قبل ماذا','النشاط يخدم الهدف','وزّع الدقائق قبل الدخول'][i%4],q:i%3?'':'كيف أختصر الشرح؟',z:2+i%3}});
     out.push({...b,id:'q'+i,a:'qalaq',d:{c:[0,1,0,2,3,0,1,4,2,0,5,1,0,3][i],z:1+i%4}});
@@ -200,7 +200,7 @@ const W={
   chips(e,rows){if(!rows.length)return emptyMsg(e,'بانتظار أول مشارك');const k=e.dataset.sub;
     sync(e,rows,r=>`<span class="av">${esc((r.n||'؟').trim()[0])}</span>${esc(r.n)}${k&&r.d[k]?` <small>${esc(r.d[k])}</small>`:''}`,'chipL')},
   bars(e,rows){const fld=ACTS[e.dataset.a].f.find(f=>f.k===e.dataset.k),o=fld.o,cnt=o.map((_,i)=>rows.filter(r=>r.d[fld.k]===i).length),mx=Math.max(1,...cnt),best=e.dataset.best;
-    if(e.children.length!==o.length)e.innerHTML=o.map((t,i)=>`<div class="r" style="--c:${PAL[i%PAL.length]}"><span class="nm">${esc(t)}</span><span class="tr"><i></i></span><span class="v"></span></div>`).join('');
+    if(e.children.length!==o.length)e.innerHTML=o.map((t,i)=>`<div class="r" style="--c:${PAL[i%PAL.length]}"><span class="nm">${fld.ic?(fld.ic[i]?`<img class="lg" src="tot/img/ai/${fld.ic[i]}.svg" alt="">`:`<i class="lg">…</i>`):''}${esc(t)}</span><span class="tr"><i></i></span><span class="v"></span></div>`).join('');
     [...e.children].forEach((r,i)=>{$('i',r).style.width=(cnt[i]/mx*100)+'%';$('.v',r).textContent=ar(cnt[i]);r.classList.toggle('best',best!=null&&+best===i&&e.classList.contains('reveal'))})},
   cloud(e,rows){const k=e.dataset.k,m={};rows.forEach(r=>{const w=(r.d[k]||'').trim();if(w)m[w]=(m[w]||0)+1});const ws=Object.entries(m).sort((a,b)=>b[1]-a[1]).slice(0,26);
     if(!ws.length)return emptyMsg(e);const mx=ws[0][1],sig=JSON.stringify(ws);if(e._s===sig)return;e._s=sig;
