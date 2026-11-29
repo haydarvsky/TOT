@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#083528">
+<title>حقيبة نموذجية كاملة — درّس التشبيه بطريقة «مثال، اكتشاف، إنتاج»</title>
+<style>
+@font-face{font-family:'SS';font-weight:400;font-display:swap;src:url(tot/fonts/ss-400.woff2) format('woff2')}
+@font-face{font-family:'SS';font-weight:700;font-display:swap;src:url(tot/fonts/ss-700.woff2) format('woff2')}
+@font-face{font-family:'SSP';font-weight:600;font-display:swap;src:url(tot/fonts/ssp-600.woff2) format('woff2')}
+:root{--cream:#FAF6EF;--card:#F3EDE1;--line:#D4C9B3;--orange:#D97706;--green:#083528;--body:#22362F;--muted:#6F6049;--g2:#1E7A46;--brick:#B4513E;--gold:#E9A94F;
+  --c1:#D97706;--c2:#1E7A46;--c3:#B4513E;--c4:#2E6F8E;--c5:#083528}
+*{margin:0;padding:0;box-sizing:border-box;font-synthesis:none;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+html,body{background:var(--green)}
+body{font-family:'SS',serif;color:var(--body);font-size:18px;line-height:1.75}
+.wrap{max-width:860px;margin:0 auto}
+header{color:var(--cream);padding:20px 20px 54px;background:url(tot/img/stars.svg) 0 0/300px,radial-gradient(420px 300px at 0% 120%,rgba(69,20,120,.85),transparent 65%),linear-gradient(200deg,#083528 40%,#0B1F3F)}
+.br{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--gold)}
+.br i{width:22px;height:30px;background:currentColor;-webkit-mask:url(tot/img/logo.svg) center/contain no-repeat;mask:url(tot/img/logo.svg) center/contain no-repeat}
+.br .sd{background:#fff;border-radius:9px;height:34px;padding:3px 6px 2px;margin-inline-start:auto}.br .sd img{height:100%;display:block}
+h1{font-family:'SSP';font-weight:600;font-size:36px;line-height:1.45;margin-top:8px}
+header p{color:#C9D8CF;font-size:17.5px}
+main{background:var(--cream);border-radius:28px 28px 0 0;margin-top:-30px;padding:14px 16px 70px}
+nav{position:sticky;top:0;z-index:5;background:linear-gradient(var(--cream) 84%,transparent);padding:8px 0 16px;display:flex;gap:7px}
+nav a{flex:1;height:40px;border-radius:12px;border:2px solid var(--c);color:var(--c);background:#fff;display:grid;place-items:center;font-weight:700;font-size:17px;text-decoration:none;padding-top:3px}
+nav a.cd{flex:1.6;font-size:15.5px}
+section{scroll-margin-top:70px;margin-top:18px}
+.hd{display:flex;align-items:center;gap:12px}
+.hd i{font-style:normal;width:54px;height:54px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:30px;display:grid;place-items:center;padding-top:4px;flex:none}
+.hd h2{font-family:'SSP';font-weight:600;font-size:30px;color:var(--green);line-height:1.4}
+.hd small{display:block;font-family:'SS';font-size:16px;color:var(--muted);font-weight:400}
+.paper{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:18px 18px 14px;margin-top:10px;border-top:9px solid var(--c);box-shadow:0 18px 34px -28px rgba(8,53,40,.6)}
+.paper h3{font-size:21px;color:var(--c);margin-top:14px;line-height:1.5}
+.paper h3:first-child{margin-top:0}
+.paper>p{margin-top:4px}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:16.5px}
+th{background:var(--c);color:#fff;font-weight:700;padding:6px 10px 3px;text-align:right;font-size:15px}
+td{border:1.5px solid var(--line);padding:7px 10px 4px;vertical-align:top;line-height:1.65}
+td.s{font-weight:700;color:var(--green);white-space:nowrap}td.m{text-align:center;font-weight:700;color:var(--c);font-size:19px}
+ol,ul{padding-inline-start:24px;margin-top:4px}
+li{margin-top:3px}
+.blank{display:inline-block;min-width:150px;border-bottom:2px dotted var(--muted);height:1.2em;vertical-align:bottom}
+.lines i{display:block;border-bottom:2px dotted var(--line);height:34px}
+.goal{background:var(--green);color:#fff;border-radius:14px;padding:9px 16px 6px;margin-top:8px}
+.goal b{color:var(--gold)}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:6px 12px;margin-top:8px}
+.kv b{color:var(--c);font-size:16px}
+.fx{margin-top:10px;background:#FDF1DC;border:1.5px dashed var(--orange);border-radius:16px;padding:10px 16px 7px;font-size:16.5px}
+.fx b{color:#8A4B04;display:block}
+.fx li{margin-top:2px}
+details{margin-top:10px;background:#F6F1E6;border:1.5px dashed var(--line);border-radius:16px;padding:8px 16px 6px;font-size:15.5px}
+summary{font-weight:700;color:var(--c4);cursor:pointer;font-size:16.5px}
+details pre{white-space:pre-wrap;font-family:inherit;line-height:1.75;margin-top:6px;color:#3A4B43}
+.q{border:1.5px solid var(--line);border-radius:14px;padding:8px 14px 6px;margin-top:8px}
+.q b{color:var(--green)}
+.q span{display:block;padding-inline-start:8px}
+.q span.ok{color:var(--g2);font-weight:700}
+.q span.ok::after{content:" ✓"}
+.sl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.sl div{border:1.5px solid var(--line);border-radius:14px;overflow:hidden;background:var(--cream);display:flex;flex-direction:column}
+.sl u{display:block;aspect-ratio:16/9;background:var(--card) center/cover;text-decoration:none;position:relative}
+.sl u em{position:absolute;inset:auto 8px 6px auto;background:var(--c3);color:#fff;font-style:normal;font-weight:700;border-radius:99px;font-size:13px;padding:2px 10px 0}
+.sl b{display:block;padding:6px 10px 0;color:var(--green);font-size:16.5px;line-height:1.4}
+.sl span{display:block;padding:0 10px 4px;font-size:14.5px;color:var(--body);line-height:1.5}
+.sl small{display:block;margin-top:auto;padding:5px 10px 4px;font-size:13.5px;color:var(--muted);border-top:1.5px dashed var(--line);line-height:1.5}
+.pic{width:100%;max-width:340px;border-radius:18px;display:block;margin:10px auto 0;box-shadow:0 0 0 6px #fff,0 0 0 7.5px var(--line)}
+.note{font-size:15.5px;color:var(--muted);margin-top:6px}
+#bar{position:fixed;bottom:0;left:0;right:0;background:linear-gradient(to top,var(--cream) 70%,transparent);padding:16px;display:flex;gap:10px;justify-content:center;z-index:6}
+#bar a,#bar button{font-family:inherit;font-weight:700;font-size:17px;border:none;border-radius:99px;padding:10px 24px 7px;background:var(--orange);color:#fff;text-decoration:none;box-shadow:0 12px 24px -12px rgba(217,119,6,.8);cursor:pointer}
+#bar button{background:#fff;color:var(--green);border:1.5px solid var(--line);box-shadow:none}
+footer{text-align:center;font-size:14px;color:var(--muted);margin-top:26px}
+@media(max-width:600px){.sl{grid-template-columns:1fr 1fr}.kv{grid-template-columns:1fr}table{font-size:15px}td,th{padding-inline:7px}h1{font-size:30px}}
+@media print{@page{size:A4;margin:12mm}html,body{background:#fff}header{background:var(--green);print-color-adjust:exact;-webkit-print-color-adjust:exact;padding-bottom:20px}main{margin:0;border-radius:0;padding:10px 0}nav,#bar,details{display:none}section{break-before:page}section:first-of-type{break-before:auto}.paper{box-shadow:none;break-inside:auto}th,.goal,.hd i{print-color-adjust:exact;-webkit-print-color-adjust:exact}tr,.q,.sl div{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="br"><i></i>مدرّب معتمد ToT — حقيبة نموذجية<span class="sd"><img src="tot/img/sadeem-mark.png" alt="سديم"></span></div>
+  <h1>درّس التشبيه بطريقة<br>«مثال، اكتشاف، إنتاج»</h1><p>حقيبة كاملة لجلسة من عشرين دقيقة، صُنعت بالطريقة نفسها: بطاقة، ثم خمسة أوامر، ثم فحص وتعديل.</p></div></header>
+<main><div class="wrap">
+<nav><a class="cd" href="#card" style="--c:var(--muted)">البطاقة</a><a href="#p1" style="--c:var(--c1)">١</a><a href="#p2" style="--c:var(--c2)">٢</a><a href="#p3" style="--c:var(--c3)">٣</a><a href="#p4" style="--c:var(--c4)">٤</a><a href="#p5" style="--c:var(--c5)">٥</a></nav>
+
+<!-- البطاقة -->
+<section id="card" style="--c:var(--muted)">
+  <div class="hd"><i style="background:var(--muted)">٠</i><h2>بطاقة الجلسة<small>ورقة الخمس خطوات كما كُتبت في اليوم الأول</small></h2></div>
+  <div class="paper">
+    <div class="kv"><b>العنوان</b><span>درّس التشبيه بطريقة «مثال، اكتشاف، إنتاج»</span>
+      <b>الجمهور</b><span>ثمانية معلمين ومعلمات للغة العربية في المرحلة الثانوية، اعتادوا أن يبدؤوا درس البلاغة بالتعريف.</span>
+      <b>المدة</b><span>٢٠ دقيقة</span></div>
+    <div class="goal"><b>الهدف:</b> في نهاية الجلسة يستطيع المعلّم أن يكتب بطاقة افتتاح لدرس التشبيه، فيها ثلاثة أمثلة من كلام طلابه وسؤال واحد يقودهم إلى اكتشاف الأركان.</div>
+    <table><tr><th>الخطوة</th><th>د</th><th>ماذا أفعل أنا؟</th><th>ماذا يفعل الحضور؟</th></tr>
+      <tr><td class="s">١. اجذبهم</td><td class="m">٢</td><td>أسأل: «منو قال اليوم لأحد: إنت أسد؟»، ثم أقول الهدف.</td><td>يرفعون أيديهم ويذكرون تشبيهات قالوها.</td></tr>
+      <tr><td class="s">٢. اشرح وأرِهم</td><td class="m">٥</td><td>ثلاث حركات: مثال من حياتهم، هم يكتشفون الأركان، هم ينتجون. وأطبّقها على «السيارة مثل الصاروخ».</td><td>يجيبون عن أسئلتي فيستخرجون الأركان.</td></tr>
+      <tr><td class="s">٣. خلّهم يجرّبون</td><td class="m">٩</td><td>أوزّع ورقة النشاط وأتجوّل بين الثنائيات.</td><td>كل اثنين يكتبان ثلاثة أمثلة وسؤال الاكتشاف.</td></tr>
+      <tr><td class="s">٤. تأكّد</td><td class="m">٢</td><td>أراقب بقائمة فحص من ثلاث نقاط.</td><td>كل ثنائي يقرأ مثالاً واحداً وسؤاله.</td></tr>
+      <tr><td class="s">٥. اختم</td><td class="m">٢</td><td>«البلاغة في كلام طلابك قبل كتابهم.»</td><td>يكتب كلٌّ الحصة التي سيجرّب فيها.</td></tr></table>
+  </div>
+</section>
+
+<!-- ١ -->
+<section id="p1" style="--c:var(--c1)">
+  <div class="hd"><i>١</i><h2>دليل المدرّب<small>لك أنت: صفحة واحدة تقدّم منها الجلسة</small></h2></div>
+  <div class="paper">
+    <h3>الجدول الزمني</h3>
+    <table><tr><th>الخطوة</th><th>د</th><th>ماذا أقول بالنص</th><th>ماذا يفعل الحضور</th><th>الأدوات</th></tr>
+      <tr><td class="s">اجذبهم</td><td class="m">٢</td><td>«منو قال اليوم لأحد: إنت أسد، أو: أسرع من البرق؟ مبروك، استعملتَ التشبيه قبل لا تدرّسه. بعد عشرين دقيقة تطلع ببطاقة افتتاح جاهزة لدرس التشبيه.»</td><td>يرفعون أيديهم، ويذكر اثنان مثالاً.</td><td>شريحة ١</td></tr>
+      <tr><td class="s">اشرح وأرِهم</td><td class="m">٥</td><td>«الطريقة ثلاث حركات: مثال، اكتشاف، إنتاج. شوفوا: "السيارة مثل الصاروخ". شنو شبّهنا؟ وبشنو؟ وشنو الكلمة اللي ربطت بينهم؟ وليش شبّهناها بالصاروخ؟ لاحظوا: ما قلت لكم ولا ركن، وأنتم طلّعتوها.»</td><td>يجيبون، فيستخرجون المشبّه والمشبّه به والأداة ووجه الشبه.</td><td>شرائح ٢ – ٤، سبورة</td></tr>
+      <tr><td class="s">خلّهم يجرّبون</td><td class="m">٩</td><td>«كل اثنين مع بعض: اكتبوا ثلاثة تشبيهات من كلام طلابكم أو من إعلان يعرفونه، وسؤالاً واحداً يكشف الأركان. تسع دقايق، وعلى الورقة.»</td><td>يكتبون بطاقة الافتتاح، وأنا أتجوّل وأسأل: «هل هذا المثال يقوله طالب فعلاً؟»</td><td>شريحة ٥، ورقة النشاط، مؤقّت</td></tr>
+      <tr><td class="s">تأكّد</td><td class="m">٢</td><td>«كل ثنائي يقرأ مثالاً واحداً وسؤاله.»</td><td>يقرؤون، وأضع علامة على قائمة الفحص.</td><td>قائمة الفحص</td></tr>
+      <tr><td class="s">اختم</td><td class="m">٢</td><td>«البلاغة موجودة في كلام طلابك قبل كتابهم. حصة باچر: ابدأ بمثال من كلامهم، وخلّهم هم يطلّعون القاعدة.»</td><td>يكتب كلٌّ في المذكّرة الحصة التي سيجرّب فيها.</td><td>شريحة ٦</td></tr></table>
+    <h3>تجهيز القاعة</h3>
+    <ul><li>ورقة النشاط مطبوعة بعدد الثنائيات، مع نسخة احتياط.</li><li>مذكّرة المتدرّب لكل مشارك، وأقلام.</li><li>العرض مفتوح على الشريحة الأولى، والمؤقّت ظاهر.</li><li>قائمة الفحص مطبوعة في يدي.</li><li>الطاولات مرتّبة لثنائيات.</li></ul>
+    <h3>أسئلة أتوقعها</h3>
+    <ol><li><b>«وإذا ما عرف الطلاب يطلّعون الأركان؟»</b><br>أعطهم مثالاً ثانياً أسهل، واسأل: «شنو شبّهنا؟ وبشنو؟». الجواب الجاهز يأتي بعد المحاولة الثانية.</li>
+      <li><b>«المنهج طويل، والطريقة تاخذ وقت.»</b><br>الافتتاح بالمثال يأخذ خمس دقائق، ويختصر وقت الشرح بعده لأن القاعدة تصير مفهومة.</li>
+      <li><b>«تصلح لغير التشبيه؟»</b><br>نعم: الاستعارة والكناية والطباق، بالحركات الثلاث نفسها.</li></ol>
+    <h3>إذا ضاق الوقت إلى عشر دقائق</h3>
+    <p>أكتفي بالمثال الحي، وأجعل النشاط مثالاً واحداً وسؤالاً واحداً في أربع دقائق، وأدمج التأكد مع الختام.</p>
+  </div>
+  <div class="fx"><b>ما عدّلناه بعد الفحص</b><ul><li>المساعد كتب «ماذا أقول» بفصحى رسمية، فطلبنا: «أعد كتابته بلهجة كويتية بسيطة».</li><li>أضاف دقيقة سادسة للمراجعة فصار المجموع ٢٢، فأعدناه إلى عشرين.</li></ul></div>
+  <details><summary>الأمر الذي كتبناه</summary><pre>أنت مصمّم تدريب خبير، وتساعدني في تجهيز حقيبة تدريبية لجلسة قصيرة أقدّمها حضورياً.
+[بطاقة الجلسة كما هي في الأعلى]
+المطلوب الآن: دليل المدرّب لهذه الجلسة، في صفحة واحدة.
+١. جدول من خمسة صفوف: الخطوة، الدقائق، ماذا أقول (بالنص كما سأنطقه)، ماذا يفعل الحضور، الأدوات.
+٢. قائمة تجهيز القاعة، في خمس نقاط على الأكثر.
+٣. ثلاثة أسئلة أتوقعها من الحضور، ولكل سؤال جواب في سطرين.
+٤. خطة بديلة في سطرين إذا بقيت عشر دقائق فقط.</pre></details>
+</section>
+
+<!-- ٢ -->
+<section id="p2" style="--c:var(--c2)">
+  <div class="hd"><i>٢</i><h2>مذكّرة المتدرّب<small>لهم: صفحتان يكتبون فيهما أثناء الجلسة</small></h2></div>
+  <div class="paper">
+    <h3>درّس التشبيه بطريقة «مثال، اكتشاف، إنتاج»</h3>
+    <p><b>ستستطيع أن</b> تكتب بطاقة افتتاح لدرس التشبيه: ثلاثة أمثلة من كلام طلابك، وسؤال واحد يكشفون به الأركان.</p>
+    <h3>الحركات الثلاث</h3>
+    <ol><li><b>مثال من حياتهم.</b> ابدأ بجملة يقولها الطالب أو يراها كل يوم.<br><span class="note">مثال: «السيارة مثل الصاروخ».</span></li>
+      <li><b>هم يكتشفون.</b> اسأل أسئلة تقودهم إلى الأركان، واكتب القاعدة بعد أن يستخرجوها.<br><span class="note">مثال: «شنو شبّهنا؟ وبشنو؟ وليش؟»</span></li>
+      <li><b>هم ينتجون.</b> كل طالب يكتب تشبيهاً من عنده.<br><span class="note">مثال: «شبّه شيئاً في الصف بشيء خارج المدرسة».</span></li></ol>
+    <h3>جرّب مع المدرّب: «السيارة مثل الصاروخ»</h3>
+    <table><tr><th>المشبّه</th><th>المشبّه به</th><th>الأداة</th><th>وجه الشبه</th></tr><tr><td>&nbsp;</td><td></td><td></td><td></td></tr></table>
+    <h3>بطاقة افتتاح درسي</h3>
+    <p>ثلاثة أمثلة من كلام طلابي:</p><div class="lines"><i></i><i></i><i></i></div>
+    <p style="margin-top:8px">سؤال الاكتشاف:</p><div class="lines"><i></i></div>
+    <p style="margin-top:8px">مهمة الإنتاج:</p><div class="lines"><i></i></div>
+    <h3>خطوتي غداً</h3>
+    <p>سأجرّب الطريقة في حصة <span class="blank"></span> يوم <span class="blank"></span></p>
+    <h3>راجع نفسك في البيت</h3>
+    <ol><li>هل بدأتَ الحصة بمثال قبل التعريف؟</li><li>مَن قال الأركان أولاً: أنت أم الطلاب؟</li><li>كم طالباً كتب تشبيهاً من عنده؟</li></ol>
+  </div>
+  <div class="fx"><b>ما عدّلناه بعد الفحص</b><ul><li>الجواب الأول جاء أربع صفحات شرح، فطلبنا: «صفحتان، واترك بياضاً للكتابة».</li><li>مثاله كان «الجندي كالأسد في المعركة»، فبدّلناه بمثال يقوله الطالب في يومه.</li></ul></div>
+</section>
+
+<!-- ٣ -->
+<section id="p3" style="--c:var(--c3)">
+  <div class="hd"><i>٣</i><h2>العرض والصور<small>للشاشة: ست شرائح، في كل واحدة سطر وصورة</small></h2></div>
+  <div class="paper">
+    <h3>مخطّط الشرائح الست</h3>
+    <div class="sl">
+      <div><u style="background-image:url(tot/img/h/ex.webp)"><em>١</em></u><b>قلتَها اليوم؟</b><span>«إنت أسد… أسرع من البرق»</span><small>أقول: أسأل السؤال، ثم أذكر الهدف.</small></div>
+      <div><u><em>٢</em></u><b>الحركة ١: مثال من حياتهم</b><span>ابدأ بجملة يعرفونها</span><small>الصورة: لوحة إعلان في شارع. أقول: المثال قبل التعريف.</small></div>
+      <div><u><em>٣</em></u><b>الحركة ٢: هم يكتشفون</b><span>اسأل: شنو شُبّه بشنو؟</span><small>الصورة: طلاب يشيرون إلى السبورة. أقول: أطبّق على «السيارة مثل الصاروخ».</small></div>
+      <div><u><em>٤</em></u><b>الحركة ٣: هم ينتجون</b><span>كل طالب يكتب تشبيهاً</span><small>الصورة: طالب يكتب على بطاقة. أقول: الإنتاج دليل الفهم.</small></div>
+      <div><u><em>٥</em></u><b>دوركم: بطاقة افتتاح</b><span>ثلاثة أمثلة وسؤال · مع جارك · ٩ دقائق · على الورقة</span><small>الصورة: مؤقّت. أقول: التعليمات الأربع، ثم أشغّل المؤقّت.</small></div>
+      <div><u><em>٦</em></u><b>حصة باچر</b><span>ابدأ بمثال من كلامهم</span><small>الصورة: معلّم عند باب الصف. أقول: جملة الختام.</small></div>
+    </div>
+    <h3>وصف صورة الشريحة الأولى</h3>
+    <p><b>الموضوع:</b> معلّم لغة عربية كويتي يشير إلى سبورة فيها سيارة وصاروخ بينهما سهم، وطلاب ثانوية يرفعون أيديهم.<br><b>الأسلوب:</b> رسم مسطّح بسيط، خطوط رفيعة، ألوان قليلة.<br><b>الخلفية:</b> كريمية فارغة، بلا ظلال، وبلا أي كتابة.</p>
+    <img class="pic" src="tot/img/h/ex.webp" alt="الصورة المولَّدة من الوصف">
+    <p class="note" style="text-align:center">الصورة كما خرجت من مولّد الصور بهذا الوصف.</p>
+  </div>
+  <div class="fx"><b>ما عدّلناه بعد الفحص</b><ul><li>المساعد وضع في كل شريحة خمس نقاط، فطلبنا: «سطر واحد على الشاشة، والباقي في ملاحظات المتحدّث».</li><li>اقترح عشر شرائح، فأعدناها إلى ست.</li></ul></div>
+</section>
+
+<!-- ٤ -->
+<section id="p4" style="--c:var(--c4)">
+  <div class="hd"><i>٤</i><h2>ورقة النشاط<small>للطاولة: ما يشتغل عليه كل ثنائي تسع دقائق</small></h2></div>
+  <div class="paper">
+    <h3>بطاقة افتتاح درس التشبيه</h3>
+    <div class="kv"><b>ماذا؟</b><span>اكتبا ثلاثة تشبيهات من كلام طلابكما أو من إعلان يعرفونه، وسؤالاً واحداً يكشف الأركان.</span>
+      <b>مع مَن؟</b><span>مع جارك.</span><b>كم دقيقة؟</b><span>تسع دقائق.</span><b>ما الناتج؟</b><span>هذه الورقة مكتملة، ويقرأ كل ثنائي منها مثالاً وسؤاله.</span></div>
+    <table><tr><th>المثال من حياة الطالب</th><th>المشبّه</th><th>المشبّه به</th><th>الأداة</th><th>وجه الشبه</th></tr>
+      <tr><td><b>محلول:</b> «أخوي الصغير مثل الظل، وين ما أروح يلحقني»</td><td>الأخ الصغير</td><td>الظل</td><td>مثل</td><td>الملازمة</td></tr>
+      <tr><td>١.&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>٢.&nbsp;</td><td></td><td></td><td></td><td></td></tr><tr><td>٣.&nbsp;</td><td></td><td></td><td></td><td></td></tr></table>
+    <p style="margin-top:10px"><b>سؤال الاكتشاف</b> (يقود إلى الأركان ولا يذكرها):</p><div class="lines"><i></i></div>
+    <p style="margin-top:8px"><b>مهمة الإنتاج</b> (ماذا سيكتب الطالب من عنده؟):</p><div class="lines"><i></i></div>
+    <h3>النسخة القصيرة (أربع دقائق)</h3>
+    <p>مثال واحد من كلام طلابك، وسؤال واحد يكشف به الطلاب المشبّه والمشبّه به.</p>
+  </div>
+  <div class="fx"><b>ما عدّلناه بعد الفحص</b><ul><li>النشاط الأول كان يحتاج ربع ساعة، فطلبنا نسخة تكفيها تسع دقائق.</li><li>المثال المحلول كان بيتاً من الشعر، فبدّلناه بجملة من كلام البيت.</li></ul></div>
+</section>
+
+<!-- ٥ -->
+<section id="p5" style="--c:var(--c5)">
+  <div class="hd"><i>٥</i><h2>أدوات التقييم<small>للدليل: ما يثبت أن المعلّمين تعلّموا</small></h2></div>
+  <div class="paper">
+    <h3>الاختبار القبلي والبعدي (الأسئلة نفسها)</h3>
+    <div class="q"><b>١. أيّ افتتاح يطبّق طريقة «مثال، اكتشاف، إنتاج»؟</b><span>أ) أكتب تعريف التشبيه على السبورة.</span><span class="ok">ب) أعرض جملة من إعلان يعرفه الطلاب، وأسأل: ماذا شُبّه بماذا؟</span><span>ج) أطلب منهم فتح الكتاب على صفحة الدرس.</span></div>
+    <div class="q"><b>٢. في جملة «السيارة مثل الصاروخ»، ما الركن المحذوف؟</b><span>أ) الأداة.</span><span>ب) المشبّه به.</span><span class="ok">ج) وجه الشبه.</span></div>
+    <div class="q"><b>٣. أيّ سؤال يقود الطالب إلى الاكتشاف؟</b><span class="ok">أ) «ما الشيء المشترك بين السيارة والصاروخ؟»</span><span>ب) «ما تعريف التشبيه؟»</span><span>ج) «مَن يحفظ الأركان الأربعة؟»</span></div>
+    <div class="q"><b>٤. متى أكتب القاعدة على السبورة؟</b><span>أ) في أول الحصة.</span><span>ب) في آخر الحصة واجباً منزلياً.</span><span class="ok">ج) بعد أن يستخرج الطلاب الأركان من الأمثلة.</span></div>
+    <div class="q"><b>٥. أيّ نشاط يحقق حركة «الإنتاج»؟</b><span>أ) يحفظ الطالب ثلاثة أبيات فيها تشبيه.</span><span class="ok">ب) يكتب كل طالب تشبيهاً يصف به شيئاً في الصف.</span><span>ج) يضع الطالب خطاً تحت أداة التشبيه.</span></div>
+    <p class="note">مفتاح الإجابة: ١ ب، ٢ ج، ٣ أ، ٤ ج، ٥ ب.</p>
+    <h3>قائمة الفحص في خطوة «تأكّد»</h3>
+    <table><tr><th>أراقب في بطاقة كل ثنائي</th><th>نعم</th><th>يحتاج تعديلاً</th></tr>
+      <tr><td>الأمثلة الثلاثة من كلام الطلاب أو مما يرونه كل يوم.</td><td></td><td></td></tr>
+      <tr><td>السؤال يقود إلى الأركان ولا يذكرها.</td><td></td><td></td></tr>
+      <tr><td>في البطاقة مهمة ينتج فيها الطالب تشبيهاً من عنده.</td><td></td><td></td></tr></table>
+    <h3>استبيان الرضا (من ١ إلى ٥)</h3>
+    <ol><li>الطريقة واضحة وأستطيع تطبيقها.</li><li>الأمثلة قريبة من واقع طلابي.</li><li>وقت النشاط كان كافياً.</li><li>سأجرّب الطريقة في حصة هذا الأسبوع.</li></ol>
+    <p style="margin-top:6px"><b>سؤال مفتوح:</b> ما الذي قد يمنعك من تطبيقها غداً؟</p>
+  </div>
+  <div class="fx"><b>ما عدّلناه بعد الفحص</b><ul><li>المساعد ذكر نسبة مئوية عن نفور الطلاب من البلاغة بلا مصدر، فحذفناها.</li><li>أحد الأسئلة كان يقيس حفظ التعريف، فبدّلناه بسؤال تطبيق.</li><li>راجعنا المفتاح سؤالاً سؤالاً، ووزّعنا الإجابات الصحيحة على الحروف الثلاثة.</li></ul></div>
+</section>
+
+<footer>مثال تعليمي من إعداد أ. حيدر المعاتيق — منصة سديم للتدريب</footer>
+</div></main>
+<div id="bar"><a href="masna.html">اصنع حقيبتك في مصنع الأوامر</a><button onclick="print()">اطبع الحقيبة</button></div>
+<script>{const s=new URLSearchParams(location.search).get('s');if(s)document.querySelector('#bar a').href='masna.html?s='+encodeURIComponent(s.replace(/[^\w-]/g,''))}</script>
+</body>
+</html>
