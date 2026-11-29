@@ -1,0 +1,120 @@
+/* ═══ اليوم الثاني «حقيبتك في خمس قطع» — يُحمَّل بعد k.css ═══ */
+.ttl em,.div h2 em{font-style:normal;color:var(--orange)}
+
+/* اكتب / لا تكتب */
+.say2.wr>div{font-size:21.5px;padding-inline-start:118px;line-height:1.6}
+.say2.wr>div::before{width:92px}
+.say2.wr .y::before{content:"اكتب"}
+.say2.wr .n::before{content:"لا تكتب"}
+.stp .mn{font-size:20px}
+
+/* الجسر: من الورقة إلى الحقيبة */
+.brg{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:24px}
+.brg>div{background:#fff;border:1.5px solid var(--line);border-radius:24px;padding:14px 10px 16px;text-align:center;border-bottom:10px solid var(--c);display:flex;flex-direction:column;align-items:center}
+.brg small{font-size:17px;font-weight:700;color:var(--muted);line-height:1.3}
+.brg span{font-size:21px;font-weight:700;color:var(--green);line-height:1.45;min-height:62px;display:grid;place-items:center}
+.brg u{display:block;width:4px;height:30px;background:var(--c);margin:6px 0 0;position:relative;text-decoration:none;border-radius:4px}
+.brg u::after{content:"";position:absolute;bottom:-3px;left:50%;width:15px;height:15px;border-right:4px solid var(--c);border-bottom:4px solid var(--c);transform:translateX(-50%) rotate(45deg)}
+.brg i{font-style:normal;width:60px;height:60px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:34px;display:grid;place-items:center;padding-top:5px;margin-top:14px}
+.brg strong{font-size:25px;color:var(--c);margin-top:6px;line-height:1.35}
+
+/* المساعد: يتقنه / يبقى لك */
+.hv{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.hv>div{border-radius:20px;padding:12px 18px 10px;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 8%,#fff)}
+.hv b{display:block;font-size:22px;color:var(--c);line-height:1.4}
+.hv li{list-style:none;font-size:21.5px;line-height:1.6;color:var(--green);font-weight:500;padding-inline-start:20px;position:relative}
+.hv li::before{content:"";position:absolute;right:0;top:13px;width:9px;height:9px;border-radius:50%;background:var(--c)}
+.motto{margin-top:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.motto span{background:var(--green);color:var(--cream);font-weight:700;font-size:23px;border-radius:99px;padding:7px 22px 4px}
+.motto span:nth-child(3){background:var(--orange)}
+.motto i{font-style:normal;color:var(--muted);font-weight:700;font-size:22px}
+
+/* العدّة */
+.four small{display:block;direction:ltr;font-weight:700;font-size:19px;color:var(--green);margin-top:6px;background:var(--cream);border-radius:99px;padding:4px 10px 1px;border:1.5px solid var(--line)}
+.four.q4 b{font-size:31px}
+.four.q4 em{font-style:normal;display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:30px;margin:0 auto 4px;padding-top:4px}
+
+/* مقارنة الطلبين */
+.cmp{display:grid;grid-template-columns:380px 1fr;gap:22px;margin-top:20px;flex:1;min-height:0;align-items:stretch}
+.cmp>div{border-radius:24px;padding:16px 22px 14px;display:flex;flex-direction:column;position:relative}
+.cmp h3{font-size:23px;display:flex;align-items:center;gap:10px}
+.cmp h3 i{font-style:normal;color:#fff;font-size:17px;border-radius:99px;padding:4px 16px 1px}
+.cmp .bad{background:#FBEDE9;border:2px solid #E5B4A8}.cmp .bad h3{color:var(--brick)}.cmp .bad h3 i{background:var(--brick)}
+.cmp .good{background:#E7F2EC;border:2px solid #9DC5AE}.cmp .good h3{color:var(--g2)}.cmp .good h3 i{background:var(--g2)}
+.cmp .msg{background:#fff;border-radius:18px 18px 4px 18px;padding:12px 18px 9px;font-size:23px;line-height:1.6;color:var(--green);margin-top:12px;box-shadow:0 10px 20px -16px rgba(8,53,40,.6)}
+.cmp .res{margin-top:auto;font-size:20.5px;line-height:1.55;font-weight:700;padding-top:12px}
+.cmp .bad .res{color:#6B2A1D}.cmp .good .res{color:#0B3F2B}
+.cmp .ln{display:grid;grid-template-columns:122px 1fr;gap:12px;align-items:center;margin-top:8px}
+.cmp .ln em{font-style:normal;background:var(--c);color:#fff;font-weight:700;font-size:18px;border-radius:99px;padding:5px 0 2px;text-align:center}
+.cmp .ln span{background:#fff;border-radius:14px;padding:8px 16px 5px;font-size:21px;line-height:1.55;color:var(--green);border-inline-start:6px solid var(--c)}
+
+/* اطلب ← افحص ← عدّل */
+.loop3{display:grid;grid-template-columns:repeat(3,1fr);gap:46px;margin-top:28px}
+.loop3>div{background:#fff;border:1.5px solid var(--line);border-radius:26px;padding:18px 18px 16px;text-align:center;position:relative;border-top:10px solid var(--c)}
+.loop3 .ic{width:62px;height:62px;color:var(--c);margin:0 auto}
+.loop3 b{display:block;font-size:40px;color:var(--c);line-height:1.3}
+.loop3 span{display:block;font-size:21.5px;line-height:1.6;color:var(--body)}
+.loop3 span q{quotes:none;display:inline-block;background:var(--cream);border:1.5px solid var(--line);border-radius:99px;padding:2px 14px 0;margin:3px 2px 0;font-weight:700;color:var(--green);font-size:19.5px}
+.loop3>div:not(:last-child)::after{content:"";position:absolute;left:-33px;top:50%;width:18px;height:18px;border-left:5px solid var(--orange);border-bottom:5px solid var(--orange);transform:rotate(45deg);margin-top:-9px}
+
+/* لوحة الحقائب الحيّة */
+.kit{display:grid;gap:8px;align-content:start;min-height:0}
+.kitrow{display:grid;grid-template-columns:44px 1fr auto 62px;gap:14px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:8px 14px 6px;cursor:pointer;transition:.25s;animation:pop .5s var(--ease) both}
+.kitrow .av{width:44px;height:44px;border-radius:50%;background:var(--c,var(--orange));color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700;padding-top:3px}
+.kitrow .kn{min-width:0}
+.kitrow b{display:block;font-size:23px;color:var(--green);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kitrow small{display:block;font-size:17.5px;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kp{display:flex;gap:7px}
+.kp i{font-style:normal;width:40px;height:40px;border-radius:12px;border:2px dashed var(--line);color:var(--line);display:grid;place-items:center;font-weight:700;font-size:20px;padding-top:3px;transition:.4s var(--ease)}
+.kp i.ok{background:var(--c);border:2px solid var(--c);color:#fff;transform:scale(1.06)}
+.kitrow em{font-style:normal;font-weight:700;font-size:22px;color:var(--muted);text-align:left}
+.kitrow em.full{color:var(--g2)}
+.kitrow.now{border-color:var(--orange);box-shadow:0 0 0 3px var(--orange),0 18px 30px -18px rgba(217,119,6,.8);transform:scale(1.015)}
+.kit.mini{gap:5px}
+.kit.mini .kitrow{grid-template-columns:32px 1fr auto 46px;padding:4px 10px 2px;border-radius:14px;gap:10px}
+.kit.mini .av{width:32px;height:32px;font-size:16px}
+.kit.mini b{font-size:19px}.kit.mini small{display:none}
+.kit.mini .kp{gap:5px}.kit.mini .kp i{width:30px;height:30px;border-radius:9px;font-size:16px}
+.kit.mini em{font-size:18px}
+.kith{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:10px;font-weight:700;font-size:19px;color:var(--muted)}
+.kith b{color:var(--g2);font-size:24px}
+.act .stepz.tight{gap:7px;margin-top:8px}
+.act .stepz.tight li{font-size:22.5px}
+.act .main.kb{padding-top:80px;padding-bottom:58px}
+
+/* معرض الحقائب */
+.gal2{display:grid;grid-template-columns:400px 1fr;gap:26px;margin-top:16px;flex:1;min-height:0}
+.gal2 .how{background:var(--green);color:var(--cream);border-radius:26px;padding:18px 22px 16px;display:flex;flex-direction:column;gap:10px;align-items:center}
+.gal2 .how .timer .tk{stroke:rgba(255,255,255,.2)}.gal2 .how .timer .fg{stroke:var(--gold)}.gal2 .how .timer .tx{color:#fff}.gal2 .how .timer small{color:#B9CBC1}
+.gal2 .how ol{list-style:none;display:grid;gap:8px;width:100%}
+.gal2 .how li{font-size:20.5px;line-height:1.5;background:rgba(250,246,239,.09);border-radius:14px;padding:8px 14px 5px}
+.gal2 .how li b{color:var(--gold);display:block;font-size:18px}
+.gal2 .box{background:var(--card);border:1.5px solid var(--line);border-radius:26px;padding:16px;display:flex;flex-direction:column;min-height:0}
+
+/* صور العرض مولَّدة */
+.thumbs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:22px;display:block;box-shadow:0 0 0 6px #fff,0 0 0 7.5px var(--line),0 20px 30px -22px rgba(8,53,40,.6)}
+.pic.wide{grid-template-columns:1fr 520px}
+.three{display:grid;gap:10px;margin-top:16px}
+.three div{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center}
+.three b{background:var(--c);color:#fff;border-radius:99px;font-size:21px;padding:7px 0 4px;text-align:center}
+.three span{background:#fff;border:1.5px solid var(--line);border-inline-start:6px solid var(--c);border-radius:14px;padding:8px 16px 5px;font-size:21.5px;line-height:1.55;color:var(--green)}
+
+/* بعد الليلة */
+.nx{display:grid;gap:10px;margin-top:16px}
+.nx>div{display:grid;grid-template-columns:58px 1fr;gap:14px;align-items:center;background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:10px 16px 7px}
+.nx i{font-style:normal;width:58px;height:58px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:32px;display:grid;place-items:center;padding-top:5px}
+.nx b{display:block;font-size:24px;color:var(--green);line-height:1.35}
+.nx span{font-size:20px;line-height:1.5;color:var(--body)}
+
+/* استراحة */
+.brk .cup{width:70px;height:70px;color:var(--gold)}
+.brk .ttl{color:var(--cream);font-size:76px}
+
+/* ضبط بعد الفحص */
+.pic.wide{grid-template-columns:1fr 470px}
+.pic.wide .thumbs{width:470px;gap:16px}
+.gal2 .how{padding:14px 20px 12px;gap:8px}
+.gal2 .how li{font-size:19.5px;padding:6px 14px 4px}
+.ba .box .exm{font-size:19px;padding:8px 16px 5px;margin-top:6px}
+.ba .box .qrows{gap:6px}

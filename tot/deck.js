@@ -1,5 +1,6 @@
 /* ═══ دورة ToT — محرّك العرض: تنقّل، خطوات كشف، مؤقّتات، كيو آر، بثّ حيّ ═══ */
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const KC=['#D97706','#1E7A46','#B4513E','#2E6F8E','#083528'];
 const PAL=['#D97706','#1E7A46','#B4513E','#083528','#E9A94F','#2E6F8E'];
 
 /* ── الأيقونات ── */
@@ -161,6 +162,10 @@ function demoData(){
       out.push({...b,id:'b'+i,a:'bidaya',d:{tp:i,m:T.t,h:[wr(T.hook,1),T.hook.b,wr(T.hook,2),wr(T.hook,1),T.hook.b][i],q2:[1,2,0,1,2][i],a:[T.act.b,wr(T.act,1),wr(T.act,2),T.act.b,wr(T.act,1)][i],v:[wr(T.chk,1),wr(T.chk,2),T.chk.b,wr(T.chk,1),wr(T.chk,2)][i],q5:[0,0,0,1,0][i],w:[0,2,2,3,0][i],c:[35,50,25,60,40][i]}});
       if(i<4)out.push({...b,id:'e'+i,a:'baad',d:{tp:i,m:T.t,h:T.hook.b,q2:2,a:T.act.b,v:[T.chk.b,T.chk.b,T.chk.b,wr(T.chk,1)][i],q5:1,c:[80,85,70,90][i],z:[3,4,3,4][i]}});
       out.push({...b,id:'n'+i,a:'nashat',d:{tp:i,m:T.t,t:[0,0,1,0,2][i],w:[1,1,2,1,0][i],m2:0,n:[0,1,3,1,2][i],v:[2,0,2,1,3][i]}})}
+    if(i<5){const T=TOPICS[i],el=Math.floor((Date.now()-demoT0)/2600);
+      out.push({...b,id:'k'+i,a:'haqiba',d:{m:T.t,p:[0,1,2,3,4].map(j=>+(j<Math.min(5,el-i+[3,2,4,1,3][i]))),f:7}});
+      out.push({...b,id:'a1'+i,a:'ai1',d:{u:[0,1,2,1,3][i],w:[2,0,2,4,1][i],q1:[0,1,0,0,1][i],q2:[0,1,0,1,0][i],q3:[0,1,1,0,1][i],c:[20,45,30,35,60][i]}});
+      if(i<4)out.push({...b,id:'a2'+i,a:'ai2',d:{q1:1,q2:0,q3:[1,1,1,0][i],c:[80,90,75,85][i],z:[3,4,3,4][i]}})}
     out.push({...b,id:'z'+i,a:'tazkira',d:{x:['الهدف يُرى ويُقاس','لماذا قبل ماذا','النشاط يخدم الهدف','وزّع الدقائق قبل الدخول'][i%4],q:i%3?'':'كيف أختصر الشرح؟',z:2+i%3}});
     out.push({...b,id:'q'+i,a:'qalaq',d:{c:[0,1,0,2,3,0,1,4,2,0,5,1,0,3][i],z:1+i%4}});
     out.push({...b,id:'m'+i,a:'mawqif',d:{a:[1,1,0,1,2,1][i%6],b:[1,0,1,1][i%4],c:[1,1,0,1,1,2][i%6]}});
@@ -209,10 +214,15 @@ const W={
     e.textContent=m==null?'—':ar(m)+'٪';(e.closest('.gz')||e).style.setProperty('--p',m==null?0:m)},
   quiz(e,rows){const A=ACTS[e.dataset.a],ks=A.score,v=rows.map(r=>ks.filter(k=>qRight(e.dataset.a,r,k)).length),m=v.length?v.reduce((a,b)=>a+b,0)/v.length:null;
     e.textContent=m==null?'—':ar(m.toFixed(1).replace(/\.0$/,''))+' / '+ar(ks.length);(e.closest('.gz')||e).style.setProperty('--p',m==null?0:m/ks.length*100)},
-  qrows(e,rows){const A=ACTS[e.dataset.a],ks=A.score,pre=rowsOf('bidaya'),n=rows.length;
+  qrows(e,rows){const A=ACTS[e.dataset.a],ks=A.score,PA=e.dataset.pre||'bidaya',pre=rowsOf(PA),n=rows.length;
     const pc=(a,R,k)=>R.length?Math.round(R.filter(r=>qRight(a,r,k)).length/R.length*100):0;
     if(e.children.length!==ks.length)e.innerHTML=ks.map(k=>{const f=A.f.find(f=>f.k===k);return `<div class="qr2"><span>${esc(f.lb||f.q)}</span><div><u class="b1"><i></i></u><u class="b2"><i></i></u></div><b></b></div>`}).join('');
-    [...e.children].forEach((r,i)=>{const k=ks[i],a=pc('bidaya',pre,k),b=pc(e.dataset.a,rows,k);$('.b1 i',r).style.width=a+'%';$('.b2 i',r).style.width=(n?b:0)+'%';$('b',r).textContent=n?ar(a)+'٪ ← '+ar(b)+'٪':ar(a)+'٪'})},
+    [...e.children].forEach((r,i)=>{const k=ks[i],a=pc(PA,pre,k),b=pc(e.dataset.a,rows,k);$('.b1 i',r).style.width=a+'%';$('.b2 i',r).style.width=(n?b:0)+'%';$('b',r).textContent=n?ar(a)+'٪ ← '+ar(b)+'٪':ar(a)+'٪'})},
+  kit(e,rows){rows=rows.filter(r=>r.n&&r.d&&Array.isArray(r.d.p));const tot=$('.kit-n',e.closest('.slide'));
+    if(tot){const d=rows.reduce((s,r)=>s+r.d.p.filter(Boolean).length,0);tot.textContent=ar(d)+' / '+ar(Math.max(1,rows.length)*5)}
+    if(!rows.length)return emptyMsg(e,'تظهر الحقائب مع أول بطاقة');
+    sync(e,rows,r=>`<span class="av">${esc(r.n.trim()[0])}</span><div class="kn"><b>${esc(r.n)}</b><small>${esc(r.d.m||'')}</small></div><div class="kp">${r.d.p.map((x,i)=>`<i class="${x?'ok':''}" style="--c:${KC[i]}">${ar(i+1)}</i>`).join('')}</div><em class="${r.d.p.every(Boolean)?'full':''}">${ar(r.d.p.filter(Boolean).length)}/٥</em>`,'kitrow');
+    $$('.kitrow',e).forEach(x=>x.onclick=ev=>{ev.stopPropagation();const on=x.classList.contains('now');$$('.kitrow',e).forEach(y=>y.classList.remove('now'));x.classList.toggle('now',!on)})},
   topics(e,rows){rows=rows.filter(r=>TOPICS[r.d.tp]);if(!rows.length)return emptyMsg(e,'بانتظار أول اختيار');
     sync(e,rows,r=>`<span class="av">${esc((r.n||'؟').trim()[0])}</span><b>${esc(r.n)}</b><small>${esc(TOPICS[r.d.tp].t)}</small>`,'tprow')}
 };

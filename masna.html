@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#083528">
+<title>مصنع الأوامر — حقيبتك التدريبية بالذكاء الاصطناعي</title>
+<style>
+@font-face{font-family:'SS';font-weight:400;font-display:swap;src:url(tot/fonts/ss-400.woff2) format('woff2')}
+@font-face{font-family:'SS';font-weight:700;font-display:swap;src:url(tot/fonts/ss-700.woff2) format('woff2')}
+@font-face{font-family:'SSP';font-weight:600;font-display:swap;src:url(tot/fonts/ssp-600.woff2) format('woff2')}
+:root{--cream:#FAF6EF;--card:#F3EDE1;--line:#D4C9B3;--orange:#D97706;--green:#083528;--body:#22362F;--muted:#6F6049;--g2:#1E7A46;--brick:#B4513E;--gold:#E9A94F;
+  --c1:#D97706;--c2:#1E7A46;--c3:#B4513E;--c4:#2E6F8E;--c5:#083528}
+*{margin:0;padding:0;box-sizing:border-box;font-synthesis:none;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--green)}
+body{font-family:'SS',serif;color:var(--body);font-size:18px;line-height:1.7;min-height:100dvh}
+button{font-family:inherit;cursor:pointer}
+header{color:var(--cream);padding:20px 20px 52px;position:relative;overflow:hidden;background:url(tot/img/stars.svg) 0 0/300px,radial-gradient(420px 300px at 0% 120%,rgba(69,20,120,.85),transparent 65%),linear-gradient(200deg,#083528 40%,#0B1F3F)}
+.wrap{max-width:780px;margin:0 auto}
+.br{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--gold)}
+.br i{width:22px;height:30px;background:currentColor;-webkit-mask:url(tot/img/logo.svg) center/contain no-repeat;mask:url(tot/img/logo.svg) center/contain no-repeat}
+.br .sd{background:#fff;border-radius:9px;height:34px;padding:3px 6px 2px;margin-inline-start:auto}.br .sd img{height:100%;display:block}
+h1{font-family:'SSP';font-weight:600;font-size:36px;line-height:1.4;margin-top:8px}
+header p{color:#C9D8CF;font-size:17.5px}
+main{background:var(--cream);border-radius:28px 28px 0 0;margin-top:-30px;padding:18px 16px 60px;position:relative}
+/* شريط التقدّم */
+#dots{position:sticky;top:0;z-index:5;background:linear-gradient(var(--cream) 82%,transparent);padding:8px 0 16px;display:flex;gap:8px;align-items:center}
+#dots b{font-size:15px;color:var(--muted);white-space:nowrap;margin-inline-end:4px}
+#dots a{flex:1;height:38px;border-radius:12px;border:2px solid var(--c);color:var(--c);background:#fff;display:grid;place-items:center;font-weight:700;font-size:19px;text-decoration:none;padding-top:3px;transition:.25s}
+#dots a.ok{background:var(--c);color:#fff}
+h2{font-family:'SSP';font-weight:600;font-size:27px;color:var(--green);line-height:1.5;margin-top:6px}
+.hint{font-size:16px;color:var(--muted);margin-bottom:10px}
+/* بطاقة الجلسة */
+#card{background:#fff;border:1.5px solid var(--line);border-radius:22px;padding:14px;display:grid;gap:9px}
+label{display:block;background:var(--cream);border:1.5px solid var(--line);border-radius:14px;padding:7px 12px 5px;border-inline-start:6px solid var(--c,var(--orange))}
+label b{display:block;font-size:14.5px;color:var(--c,var(--orange));line-height:1.35}
+label.c5 b{color:var(--green)}
+input,textarea{width:100%;border:none;outline:none;background:transparent;font-family:inherit;font-size:18px;color:var(--green);resize:none;line-height:1.6}
+textarea{field-sizing:content;min-height:1.6em}
+::placeholder{color:#B7AB95}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#fill{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px;color:var(--muted);margin-top:2px}
+#fill u{flex:1;height:10px;border-radius:99px;background:#EFE8DA;overflow:hidden;text-decoration:none}
+#fill u i{display:block;height:100%;width:0;background:var(--g2);border-radius:99px;transition:width .4s}
+/* القطع */
+.pc{background:#fff;border:1.5px solid var(--line);border-radius:22px;margin-top:14px;overflow:hidden;border-top:9px solid var(--c);scroll-margin-top:70px}
+.pc.ok{border-color:var(--c);box-shadow:0 0 0 2px var(--c)}
+.pc .hd{display:flex;align-items:center;gap:12px;padding:12px 14px 6px}
+.pc .hd i{font-style:normal;width:50px;height:50px;border-radius:50%;background:var(--c);color:#fff;font-weight:700;font-size:28px;display:grid;place-items:center;padding-top:4px;flex:none}
+.pc .hd h3{font-size:24px;color:var(--green);line-height:1.35}
+.pc .hd small{display:block;font-size:15.5px;color:var(--muted);font-weight:400}
+.pr{margin:4px 14px 0;background:#F6F1E6;border:1.5px dashed var(--line);border-radius:14px;padding:10px 14px 8px;font-size:15.5px;line-height:1.75;white-space:pre-wrap;max-height:132px;overflow:hidden;position:relative;color:#3A4B43;transition:max-height .4s}
+.pr::after{content:"";position:absolute;inset:auto 0 0 0;height:56px;background:linear-gradient(transparent,#F6F1E6)}
+.pr.open{max-height:2400px}.pr.open::after{display:none}
+.pr mark{background:#FDE7C3;color:#7A4302;border-radius:5px;padding:0 3px}
+.more{background:none;border:none;color:var(--c4);font-weight:700;font-size:15px;margin:4px 16px 0;text-decoration:underline}
+.acts{display:flex;gap:8px;padding:10px 14px 0;flex-wrap:wrap}
+.copy{flex:1;min-width:170px;background:var(--orange);color:#fff;border:none;border-radius:99px;font-weight:700;font-size:19px;padding:11px 20px 8px;box-shadow:0 12px 22px -12px rgba(217,119,6,.8);transition:.2s}
+.copy.done{background:var(--g2);box-shadow:none}
+.open{display:flex;gap:6px;align-items:center;font-size:15px;color:var(--muted);padding:8px 16px 0;flex-wrap:wrap}
+.open a{color:var(--green);font-weight:700;border:1.5px solid var(--line);border-radius:99px;padding:3px 14px 1px;text-decoration:none;background:var(--cream);direction:ltr}
+.chk{margin:10px 14px 0;font-size:16px;line-height:1.6;background:#E7F2EC;border-radius:14px;padding:8px 14px 6px;color:#0B3F2B}
+.chk b{color:var(--g2)}
+.fin{display:flex;align-items:center;gap:10px;width:calc(100% - 28px);margin:10px 14px 14px;background:#fff;border:2px solid var(--c);color:var(--c);border-radius:16px;font-weight:700;font-size:18px;padding:10px 16px 7px;transition:.2s}
+.fin::before{content:"";width:24px;height:24px;border-radius:7px;border:2px solid currentColor;flex:none}
+.pc.ok .fin{background:var(--c);color:#fff}
+.pc.ok .fin::before{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23083528' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7'/%3E%3C/svg%3E") center/78% no-repeat;border-color:#fff}
+.sub{border-top:1.5px dashed var(--line);margin-top:12px;padding-top:8px}
+.sub h4{font-size:18px;color:var(--c);padding:0 16px}
+/* جمل التعديل */
+.fix{display:grid;gap:8px;margin-top:8px}
+.fix button{text-align:right;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:9px 14px 6px;font-size:17px;line-height:1.6;color:var(--green);display:flex;justify-content:space-between;gap:10px;align-items:center}
+.fix button::after{content:"انسخ";font-size:13.5px;font-weight:700;color:#fff;background:var(--c4);border-radius:99px;padding:3px 12px 1px;flex:none}
+.fix button.done::after{content:"نُسخ ✓";background:var(--g2)}
+.warn{margin-top:16px;background:#FBEDE9;border:1.5px solid #E5B4A8;color:#6B2A1D;border-radius:16px;padding:10px 16px 7px;font-size:16.5px;line-height:1.65}
+.warn b{color:var(--brick)}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,90px);background:var(--green);color:#fff;font-weight:700;border-radius:99px;padding:10px 26px 7px;font-size:17px;transition:.35s;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);z-index:9;white-space:nowrap}
+#toast.on{transform:translate(-50%,0)}
+footer{text-align:center;font-size:14px;color:var(--muted);margin-top:26px}
+#clr{background:none;border:none;color:var(--muted);font-size:14px;text-decoration:underline;margin-top:6px}
+@media(max-width:560px){.two{grid-template-columns:1fr}h1{font-size:31px}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="br"><i></i>مدرّب معتمد ToT — اليوم الثاني<span class="sd"><img src="tot/img/sadeem-mark.png" alt="سديم"></span></div><h1>مصنع الأوامر</h1><p>اكتب بطاقة جلستك مرة واحدة، وخذ خمسة أوامر جاهزة للصق في مساعدك الذكي.</p></div></header>
+<main><div class="wrap">
+  <div id="dots"><b>حقيبتي:</b>
+    <a href="#p1" style="--c:var(--c1)">١</a><a href="#p2" style="--c:var(--c2)">٢</a><a href="#p3" style="--c:var(--c3)">٣</a><a href="#p4" style="--c:var(--c4)">٤</a><a href="#p5" style="--c:var(--c5)">٥</a></div>
+
+  <h2>أولاً: بطاقة جلستك</h2>
+  <p class="hint">انقلها من ورقة الأمس. كلما كانت أدقّ، جاء جواب المساعد أقرب إلى جلستك.</p>
+  <div id="card">
+    <div class="two"><label style="--c:var(--g2)"><b>اسمك</b><input data-k="n" placeholder="الاسم الأول واسم العائلة" maxlength="40"></label>
+      <label style="--c:var(--g2)"><b>عنوان الجلسة</b><input data-k="t" placeholder="المهارة التي ستدرّب عليها" maxlength="80"></label></div>
+    <label style="--c:var(--c4)"><b>الجمهور: مَن هم؟</b><textarea data-k="a1" placeholder="مثال: موظفون جدد، عشرة أشخاص، بلا خبرة سابقة"></textarea></label>
+    <label style="--c:var(--c4)"><b>الهدف: في نهاية الجلسة يستطيع المشارك أن…</b><textarea data-k="h" placeholder="فعل واحد يُرى"></textarea></label>
+    <label style="--c:var(--c1)"><b>١. بدايتي</b><textarea data-k="d1" placeholder="جملتك الأولى: سؤال، قصة قصيرة، أو شيء في يدك"></textarea></label>
+    <label style="--c:var(--c2)"><b>٢. أفكاري الثلاث والمثال الحي</b><textarea data-k="d2" placeholder="ثلاث أفكار فقط، والمثال الذي ستريهم إياه"></textarea></label>
+    <label style="--c:var(--c3)"><b>٣. النشاط: ماذا يفعل الحضور؟</b><textarea data-k="p3" placeholder="ماذا، مع مَن، وما الناتج الذي ستراه"></textarea></label>
+    <label style="--c:var(--c4)"><b>٤. كيف أتأكد أنهم تعلّموا؟</b><textarea data-k="d4" placeholder="الدليل الذي ستراه بعينك"></textarea></label>
+    <label class="c5" style="--c:var(--c5)"><b>٥. جملة الختام وخطوة الغد</b><textarea data-k="d5" placeholder="آخر جملة يأخذونها معهم"></textarea></label>
+    <div id="fill"><span>اكتمال البطاقة</span><u><i></i></u><span id="fillv">٠ / ٧</span></div>
+  </div>
+
+  <h2 style="margin-top:22px">ثانياً: خمس قطع، خمسة أوامر</h2>
+  <p class="hint">انسخ الأمر، الصقه في مساعدك، اقرأ الجواب، ثم عدّل. قطعة واحدة في كل مرة.</p>
+  <div id="pcs"></div>
+
+  <h2 style="margin-top:22px">ثالثاً: جُمل التعديل</h2>
+  <p class="hint">الجواب الأول مسودة. أرسل إحدى هذه الجمل في المحادثة نفسها حتى يقترب من أسلوبك.</p>
+  <div class="fix" id="fix"></div>
+
+  <div class="warn"><b>قبل أن تلصق:</b> لا تضع في المحادثة أسماء متدربيك ولا أرقامهم ولا أي ملف خاص بجهة عملك. وكل رقم أو دراسة يذكرها المساعد تتحقق منها بنفسك قبل أن تدخل حقيبتك.</div>
+  <footer>أ. حيدر المعاتيق — منصة سديم للتدريب<br><button id="clr">مسح البطاقة والبدء من جديد</button></footer>
+</div></main>
+<div id="toast"></div>
+<script src="tot/acts.js"></script>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const K='tot-khitta';let D={};try{D=JSON.parse(LS.get(K)||'{}')||{}}catch(e){}
+let uid=LS.get('tot-uid');if(!uid){uid=Math.random().toString(36).slice(2,10);LS.set('tot-uid',uid)}
+let P=[0,0,0,0,0];try{P=JSON.parse(LS.get('tot-haqiba')||'[0,0,0,0,0]')}catch(e){}
+if(!D.n&&LS.get('tot-name'))D.n=LS.get('tot-name');
+{const tp=LS.get('tot-topic');if(!D.t&&tp!=null&&tp!==''&&TOPICS[+tp])D.t=TOPICS[+tp].t}
+
+const NEED=['t','a1','h','d1','d2','p3','d4'];
+const HOLE={t:'عنوان الجلسة',a1:'مَن الجمهور',h:'الهدف',d1:'جملتك الأولى',d2:'أفكارك الثلاث ومثالك',p3:'ماذا يفعل الحضور',d4:'طريقة التأكد',d5:'جملة الختام'};
+const v=k=>{const s=(D[k]||'').trim();return s||'[اكتب هنا: '+HOLE[k]+']'};
+const goal=()=>{const s=(D.h||'').trim().replace(/^أن\s+/,'');return s||'[اكتب هنا: '+HOLE.h+']'};
+const ctx=()=>`أنت مصمّم تدريب خبير، وتساعدني في تجهيز حقيبة تدريبية لجلسة قصيرة أقدّمها حضورياً.
+
+بطاقة جلستي:
+• العنوان: ${v('t')}
+• الجمهور: ${v('a1')}
+• المدة: ٢٠ دقيقة
+• الهدف: في نهاية الجلسة يستطيع المشارك أن ${goal()}
+• بدايتي: ${v('d1')}
+• أفكاري الثلاث ومثالي: ${v('d2')}
+• النشاط (تسع دقائق يشتغل فيها الحضور): ${v('p3')}
+• طريقة التأكد: ${v('d4')}
+• جملة الختام: ${v('d5')}
+
+قواعد العمل: التزم ببطاقتي ولا تُضف أفكاراً من عندك. اكتب بعربية واضحة وجمل قصيرة تناسب جمهوراً في الكويت. ضع علامة (؟) بجانب كل رقم أو معلومة تحتاج إلى مراجعتي. وإن نقصتك معلومة فاسألني قبل أن تكتب.
+
+`;
+const PCS=[
+ {n:'دليل المدرّب',w:'لك أنت: ماذا تقول وتفعل في كل دقيقة',chk:'المجموع عشرون دقيقة؟ نصف الوقت للحضور؟ الكلام يشبه كلامك؟',
+  ask:`المطلوب الآن: دليل المدرّب لهذه الجلسة، في صفحة واحدة.
+١. جدول من خمسة صفوف بهذا الترتيب والدقائق: اجذبهم (٢)، اشرح وأرِهم (٥)، خلّهم يجرّبون (٩)، تأكّد (٢)، اختم (٢). أعمدة الجدول: الخطوة، الدقائق، ماذا أقول (بالنص كما سأنطقه)، ماذا يفعل الحضور، الأدوات.
+٢. قائمة تجهيز القاعة قبل الجلسة، في خمس نقاط على الأكثر.
+٣. ثلاثة أسئلة أتوقعها من الحضور، ولكل سؤال جواب في سطرين.
+٤. خطة بديلة في سطرين إذا ضاق الوقت وبقيت عشر دقائق فقط.`},
+ {n:'مذكّرة المتدرّب',w:'لهم: صفحتان يكتبون فيهما أثناء الجلسة',chk:'فيها مكان يكتب فيه المشارك؟ صفحتان فقط؟ المثال من حياة جمهورك؟',
+  ask:`المطلوب الآن: مذكّرة المتدرّب، صفحتان يكتب فيهما المشارك أثناء الجلسة.
+١. العنوان، وتحته الهدف بلغة المشارك: «ستستطيع أن…».
+٢. الأفكار الثلاث، كل فكرة في سطرين ومعها مثال واحد من حياة الجمهور.
+٣. مساحة التمرين: فراغات أو جدول يملؤه المشارك أثناء النشاط.
+٤. خانة «خطوتي غداً» في سطر واحد.
+٥. ثلاثة أسئلة قصيرة يراجع بها نفسه في البيت.
+اترك بياضاً كافياً للكتابة، واكتفِ بما يحتاجه المشارك أمامه على الورق.`},
+ {n:'العرض والصور',w:'للشاشة: ست شرائح، كل واحدة تُقرأ في ثلاث ثوانٍ',chk:'ست شرائح فقط؟ كل شريحة فيها سطر واحد وصورة؟ الكلام الطويل في الملاحظات؟',
+  ask:`المطلوب الآن: مخطّط عرض تقديمي من ست شرائح فقط.
+الشرائح: (١) البداية، (٢) الفكرة الأولى، (٣) الفكرة الثانية، (٤) الفكرة الثالثة، (٥) تعليمات النشاط في أربعة أسطر: ماذا؟ مع مَن؟ كم دقيقة؟ ما الناتج؟، (٦) الختام وخطوة الغد.
+لكل شريحة اكتب: عنواناً من خمس كلمات على الأكثر، وسطراً واحداً يظهر على الشاشة، ووصف صورة واحدة مناسبة، وما أقوله أنا في ملاحظات المتحدّث.
+الشاشة تحمل العنوان والسطر والصورة، والكلام الطويل مكانه ملاحظات المتحدّث.`,
+  sub:{h:'أمر إضافي: صورة شريحة البداية',ask:`المطلوب الآن: وصف صورة لشريحة البداية، ألصقه في مولّد صور.
+اكتب الوصف في ثلاثة أسطر: الموضوع (مَن في الصورة وماذا يفعل)، ثم الأسلوب (رسم مسطّح بسيط بألوان قليلة)، ثم الخلفية والإضاءة. الشخصيات بملامح ولباس من الكويت، والصورة خالية من أي كتابة.`}},
+ {n:'ورقة النشاط',w:'لأيديهم: الورقة التي يشتغلون عليها تسع دقائق',chk:'الأربع كلمات واضحة؟ الناتج شيء تراه بعينك؟ يكفيها الوقت؟',
+  ask:`المطلوب الآن: ورقة النشاط التي أوزّعها في خطوة «خلّهم يجرّبون»، في صفحة واحدة.
+١. التعليمات في أربعة أسطر: ماذا؟ مع مَن؟ كم دقيقة؟ ما الناتج؟
+٢. مساحة العمل: جدول أو فراغات يملؤها المشارك.
+٣. مثال محلول واحد يوضّح المطلوب.
+٤. نسخة أقصر من النشاط تكفيها أربع دقائق، أستعملها إذا ضاق الوقت.`},
+ {n:'أدوات التقييم',w:'للدليل: ما يثبت أنهم تعلّموا',chk:'الأسئلة تقيس هدفك؟ مفتاح الإجابة صحيح؟ القائمة تراقب أداءً يُرى؟',
+  ask:`المطلوب الآن: أدوات التقييم، وهي ثلاثة أشياء.
+١. اختبار واحد يُجاب قبل الجلسة وبعدها، من خمسة أسئلة، لكل سؤال ثلاثة بدائل، يقيس القدرة على التطبيق، ومعه مفتاح الإجابة.
+٢. قائمة فحص من ثلاث نقاط أراقب بها أداء كل مشارك في خطوة «تأكّد».
+٣. استبيان رضا من أربعة أسئلة بمقياس من خمس درجات، وسؤال مفتوح واحد.
+اكتب الأسئلة جاهزة للنسخ إلى نموذج إلكتروني.`}
+];
+const FIX=['اختصره إلى النصف، واحذف كل جملة عامة.','أعد كتابة «ماذا أقول» بلهجة كويتية بسيطة كما يتكلم الناس.','أعطني ثلاثة بدائل للبداية، كل بديل في سطر.','حوّله إلى جدول يصلح للطباعة في صفحة واحدة.','راجع ما كتبتَه: ما الذي قد يكون خطأً أو غير مناسب لجمهوري؟','اسألني ثلاثة أسئلة عن جمهوري قبل أن تعيد الكتابة.'];
+const TOOLS='<a href="https://chatgpt.com/" target="_blank" rel="noopener">ChatGPT</a><a href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini</a><a href="https://claude.ai/new" target="_blank" rel="noopener">Claude</a>';
+const C=['var(--c1)','var(--c2)','var(--c3)','var(--c4)','var(--c5)'];
+const mk=s=>esc(s).replace(/\[اكتب هنا: [^\]]+\]/g,m=>'<mark>'+m+'</mark>');
+
+$('#pcs').innerHTML=PCS.map((p,i)=>`<section class="pc" id="p${i+1}" style="--c:${C[i]}">
+  <div class="hd"><i>${ar(i+1)}</i><h3>${p.n}<small>${p.w}</small></h3></div>
+  <div class="pr" data-i="${i}"></div><button class="more">اعرض الأمر كاملاً</button>
+  <div class="acts"><button class="copy" data-i="${i}">انسخ الأمر</button></div>
+  <div class="open">الصقه في:${TOOLS}</div>
+  <div class="chk"><b>افحص الجواب:</b> ${p.chk}</div>
+  ${p.sub?`<div class="sub"><h4>${p.sub.h}</h4><div class="pr" data-i="${i}" data-sub="1" style="margin-top:6px"></div><div class="acts"><button class="copy" data-i="${i}" data-sub="1">انسخ أمر الصورة</button></div></div>`:''}
+  <button class="fin" data-i="${i}">هذه القطعة جاهزة في حقيبتي</button></section>`).join('');
+$('#fix').innerHTML=FIX.map(t=>`<button>${esc(t)}</button>`).join('');
+
+const text=(i,sub)=>ctx()+(sub?PCS[i].sub.ask:PCS[i].ask);
+function paint(){
+  $$('.pr').forEach(e=>e.innerHTML=mk(text(+e.dataset.i,e.dataset.sub)));
+  const n=NEED.filter(k=>(D[k]||'').trim()).length;$('#fill u i').style.width=(n/NEED.length*100)+'%';$('#fillv').textContent=ar(n)+' / '+ar(NEED.length);
+  $$('.pc').forEach((e,i)=>e.classList.toggle('ok',!!P[i]));$$('#dots a').forEach((e,i)=>e.classList.toggle('ok',!!P[i]));
+  $$('.fin').forEach((b,i)=>b.textContent=P[i]?'جاهزة في حقيبتي':'هذه القطعة جاهزة في حقيبتي');
+}
+let tT;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tT);tT=setTimeout(()=>e.classList.remove('on'),2200)}
+async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(e){const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(x){}a.remove();return ok}}
+let sT;function sync(){clearTimeout(sT);sT=setTimeout(()=>{const n=(D.n||'').trim();if(!n)return;LS.set('tot-name',n);
+  fsSet(`tot-${TOT.SES}-haqiba-${uid}`,{a:'haqiba',u:uid,n,d:{m:(D.t||'').trim(),p:P,f:NEED.filter(k=>(D[k]||'').trim()).length}}).catch(()=>{})},900)}
+
+$$('[data-k]').forEach(e=>{if(D[e.dataset.k]!=null)e.value=D[e.dataset.k];
+  e.addEventListener('input',()=>{D[e.dataset.k]=e.value;LS.set(K,JSON.stringify(D));paint();sync()})});
+$$('.more').forEach(b=>b.onclick=()=>{const p=b.previousElementSibling,o=p.classList.toggle('open');b.textContent=o?'أخفِ الأمر':'اعرض الأمر كاملاً'});
+$$('.copy').forEach(b=>b.onclick=async()=>{const ok=await copy(text(+b.dataset.i,b.dataset.sub));
+  if(ok){const o=b.textContent;b.classList.add('done');b.textContent='نُسخ ✓ الصقه في مساعدك';toast('نُسخ الأمر');setTimeout(()=>{b.classList.remove('done');b.textContent=o},2600)}else toast('تعذّر النسخ، اعرض الأمر وانسخه يدوياً')});
+$$('.fin').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;P[i]=P[i]?0:1;LS.set('tot-haqiba',JSON.stringify(P));paint();sync();
+  if(P[i])toast(P.every(Boolean)?'اكتملت حقيبتك! انظر إلى الشاشة':'ممتاز، القطعة '+ar(i+1)+' في الحقيبة');
+  if(!(D.n||'').trim()&&P[i])toast('اكتب اسمك في البطاقة حتى تظهر على الشاشة')});
+$$('#fix button').forEach(b=>b.onclick=async()=>{if(await copy(b.textContent)){b.classList.add('done');toast('نُسخت الجملة');setTimeout(()=>b.classList.remove('done'),2200)}});
+$('#clr').onclick=()=>{if(confirm('مسح كل ما كتبته في البطاقة؟')){LS.del(K);LS.del('tot-haqiba');location.reload()}};
+paint();if(P.some(Boolean)||NEED.some(k=>(D[k]||'').trim()))sync();
+</script>
+</body>
+</html>
